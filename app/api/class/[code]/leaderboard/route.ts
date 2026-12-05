@@ -11,6 +11,7 @@ type Ctx = { params: Promise<{ code: string }> };
 export async function GET(req: Request, { params }: Ctx) {
   return handle(async (): Promise<LeaderboardResponse> => {
     rateLimit(req, "class-leaderboard", 60);
+    requireStorage();
     const code = codeOrThrow((await params).code);
     const meta = await loadMeta(code);
     const week = weekKey();

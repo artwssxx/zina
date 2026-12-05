@@ -1,6 +1,6 @@
 import { getJSON } from "@/lib/blob";
 import type { Course } from "@/lib/types";
-import { handle, HttpError, isSafeId, rateLimit } from "../../../_lib/http";
+import { handle, HttpError, isSafeId, rateLimit, requireStorage } from "../../../_lib/http";
 import { codeOrThrow, coursePath, loadMeta } from "../../../_lib/class";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request, { params }: { params: Promise<{ code: string; courseId: string }> }) {
   return handle(async () => {
     rateLimit(req, "class-course-get", 60);
+    requireStorage();
     const p = await params;
     const code = codeOrThrow(p.code);
     if (!isSafeId(p.courseId)) throw new HttpError(400, "bad_request", "invalid_id");

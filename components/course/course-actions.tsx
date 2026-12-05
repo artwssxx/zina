@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useZina } from "@/lib/store";
+import { PublishButton } from "@/components/library/publish-button";
 import type { Course } from "@/lib/types";
 
 export function CourseActions({ course }: { course: Course }) {
@@ -12,6 +13,7 @@ export function CourseActions({ course }: { course: Course }) {
   const router = useRouter();
   return (
     <div className="flex items-center gap-2">
+      <PublishButton courseId={course.id} />
       <Button
         variant="ghost"
         size="icon-sm"

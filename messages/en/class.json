@@ -1,1 +1,172 @@
-{}
+{
+  "title": "Class",
+  "sub": "A teacher shares a course with a group and sees where students get stuck. Students learn on their own — only progress summaries go to the teacher, never answers.",
+  "tabs": {
+    "teacher": "I'm a teacher",
+    "student": "I'm a student"
+  },
+  "retry": "Retry",
+  "errors": {
+    "storage_unavailable": {
+      "title": "Classes are unavailable",
+      "body": "Shared storage isn't connected on this server yet."
+    },
+    "class_not_found": {
+      "title": "No class with this code",
+      "body": "Check the code with your teacher — it has 6 characters."
+    },
+    "bad_code": {
+      "title": "Check the code",
+      "body": "A class code has 6 characters: Latin letters and digits 2–9."
+    },
+    "forbidden": {
+      "title": "No access",
+      "body": "This browser doesn't have the teacher key for this class."
+    },
+    "too_large": {
+      "title": "The course is too large",
+      "body": "It doesn't fit into 400 KB, even with the material text trimmed."
+    },
+    "too_many_courses": {
+      "title": "Too many courses",
+      "body": "A class can have up to 20 courses. Remove one to add another."
+    },
+    "rate_limited": {
+      "title": "Too many requests",
+      "body": "Wait a minute and try again."
+    },
+    "network": {
+      "title": "No connection",
+      "body": "Check the internet and try again."
+    },
+    "not_found": {
+      "title": "Not found",
+      "body": "The teacher may have removed this course from the class."
+    },
+    "leaderboard_off": {
+      "title": "The leaderboard is off",
+      "body": "The teacher hasn't turned it on."
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "body": "Try again a little later."
+    }
+  },
+  "criteria": {
+    "accuracy": "Accuracy",
+    "reasoning": "Reasoning",
+    "evidence": "Evidence",
+    "own_words": "Own words",
+    "depth": "Depth"
+  },
+  "teacher": {
+    "codeAria": "Class code: {code}",
+    "copied": "Copied",
+    "copyCode": "Copy code",
+    "copyLink": "Copy invite link",
+    "createTitle": "Create a class",
+    "createSub": "You'll get a join code for your students. Then share one of your courses and follow the stuck map.",
+    "className": "Class name",
+    "classNamePlaceholder": "e.g. 9B · History",
+    "teacherName": "Your name (students will see it)",
+    "teacherNamePlaceholder": "e.g. Dilnoza Karimova",
+    "create": "Create class",
+    "cancel": "Cancel",
+    "noLocalCourses": "You don't have a ready course to share yet.",
+    "createCourse": "Create one from your material",
+    "pickCourse": "Share a course",
+    "pickPlaceholder": "Choose one of your courses…",
+    "alreadyShared": "already shared",
+    "updateShared": "Update in class",
+    "share": "Share with class",
+    "shareNote": "Students get their own copy; their answers stay with them. Only concepts with ready tasks are shared.",
+    "classLabel": "Class",
+    "teacherIs": "Teacher: {name}",
+    "members": "{n, plural, one {# student} other {# students}}",
+    "codeTitle": "Join code",
+    "codeHint": "Students open Class → «I'm a student» and enter this code.",
+    "keyNote": "Only this browser holds the teacher key for this class. Export your progress in Settings to keep a backup.",
+    "coursesTitle": "Class courses",
+    "coursesSub": "Courses your students can start.",
+    "conceptsN": "{n, plural, one {# concept} other {# concepts}}",
+    "notOnThisDevice": "not in this browser",
+    "removeCourse": "Remove «{title}» from the class",
+    "boardToggle": "Weekly class leaderboard",
+    "boardDesc": "Only students who opt in appear on it, ranked by XP from independent work this week. There is no global ranking.",
+    "mapTitle": "Stuck map",
+    "mapSub": "Which step each student is on, how many hints they used and which misconceptions keep coming back.",
+    "lastSync": "Last sync: {when}",
+    "refresh": "Refresh",
+    "noCourses": {
+      "title": "No courses in the class yet",
+      "body": "Share one of your courses above — then the map will show progress."
+    },
+    "forgetConfirm": "Remove this class from this browser? It stays on the server, but without the key you won't be able to manage it.",
+    "forgetYes": "Remove",
+    "forget": "Remove class from this browser",
+    "newClass": "New class",
+    "exportHint": "Keep your teacher keys safe: export progress in Settings"
+  },
+  "map": {
+    "legend": {
+      "none": "No data",
+      "step": "Step {n}",
+      "done": "All 3 steps",
+      "stuck": "Stuck"
+    },
+    "noMembers": {
+      "title": "No students yet",
+      "body": "Share the code. Students' progress appears here after they sync."
+    },
+    "caption": "Progress on «{title}»",
+    "concept": "Concept",
+    "stuckCol": "Stuck",
+    "cellLabel": "{name}: step {steps} of 3, hints: {hints}, misses: {fails}",
+    "cellNone": "{name}: hasn't started",
+    "cellHint": "The number in a cell is how many hints were used. Hover for details.",
+    "insightsTitle": "Where they get stuck",
+    "noInsights": "No common difficulties yet.",
+    "insightStats": "Stuck: {stuck} of {started} · hints: {hints} · average step: {avg}",
+    "misconceptions": "Common misconceptions",
+    "students": "{n, plural, one {# student} other {# students}}",
+    "weakCriteria": "Weakest criteria"
+  },
+  "board": {
+    "off": "The teacher hasn't turned on the leaderboard.",
+    "title": "Leaderboard of the week",
+    "week": "{week}",
+    "notIn": "You're not on the board — turn on participation above to appear.",
+    "empty": "Nobody has joined the leaderboard yet.",
+    "you": "you",
+    "xp": "{n} XP",
+    "rule": "Only XP from independent work this week counts. Hints never cost XP."
+  },
+  "student": {
+    "joinAnother": "Join another class",
+    "joinTitle": "Join a class",
+    "joinSub": "Enter the 6-character code from your teacher.",
+    "code": "Class code",
+    "codeHint": "Latin letters and digits; case doesn't matter.",
+    "yourName": "Your name",
+    "yourNamePlaceholder": "How your teacher knows you",
+    "nameHint": "The teacher will see this name next to your progress.",
+    "join": "Join",
+    "cancel": "Cancel",
+    "teacherIs": "Teacher: {name}",
+    "coursesTitle": "Courses",
+    "noCourses": "The teacher hasn't added courses yet.",
+    "courseMeta": "{concepts, plural, one {# concept} other {# concepts}} · {tasks, plural, one {# task} other {# tasks}}",
+    "continue": "Continue",
+    "start": "Start",
+    "syncing": "Sending progress…",
+    "syncedAt": "Progress sent at {time}",
+    "syncNote": "Your progress is sent to the teacher each time you open this page.",
+    "privacy": "The teacher sees steps, hint counts and types of mistakes — never your answers.",
+    "sync": "Sync my progress",
+    "optIn": "Show me on the class leaderboard",
+    "optInDesc": "Weekly, only XP from independent work. You can turn it off any time.",
+    "leaveConfirm": "Leave this class in this browser? Your copies of the courses stay.",
+    "leaveYes": "Leave",
+    "leave": "Leave class"
+  }
+}

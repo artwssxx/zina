@@ -1,1 +1,172 @@
-{}
+{
+  "title": "Sinf",
+  "sub": "O'qituvchi kursni guruh bilan ulashadi va o'quvchilar qayerda qiynalayotganini ko'radi. O'quvchilar mustaqil o'qiydi — o'qituvchiga javoblar emas, faqat natijalar xulosasi boradi.",
+  "tabs": {
+    "teacher": "Men o'qituvchiman",
+    "student": "Men o'quvchiman"
+  },
+  "retry": "Qayta urinish",
+  "errors": {
+    "storage_unavailable": {
+      "title": "Sinflar mavjud emas",
+      "body": "Bu serverda umumiy xotira hali ulanmagan."
+    },
+    "class_not_found": {
+      "title": "Bunday kodli sinf yo'q",
+      "body": "Kodni o'qituvchingiz bilan tekshiring — u 6 ta belgidan iborat."
+    },
+    "bad_code": {
+      "title": "Kodni tekshiring",
+      "body": "Sinf kodi 6 ta belgi: lotin harflari va 2–9 raqamlari."
+    },
+    "forbidden": {
+      "title": "Ruxsat yo'q",
+      "body": "Bu brauzerda ushbu sinf uchun o'qituvchi kaliti yo'q."
+    },
+    "too_large": {
+      "title": "Kurs juda katta",
+      "body": "Material matni qisqartirilganda ham u 400 KB ga sig'maydi."
+    },
+    "too_many_courses": {
+      "title": "Kurslar juda ko'p",
+      "body": "Sinfda 20 tagacha kurs bo'lishi mumkin. Yangisini qo'shish uchun bittasini olib tashlang."
+    },
+    "rate_limited": {
+      "title": "So'rovlar juda ko'p",
+      "body": "Bir daqiqa kutib, qayta urinib ko'ring."
+    },
+    "network": {
+      "title": "Aloqa yo'q",
+      "body": "Internetni tekshirib, qayta urinib ko'ring."
+    },
+    "not_found": {
+      "title": "Topilmadi",
+      "body": "Ehtimol, o'qituvchi bu kursni sinfdan olib tashlagan."
+    },
+    "leaderboard_off": {
+      "title": "Reyting o'chirilgan",
+      "body": "O'qituvchi uni yoqmagan."
+    },
+    "generic": {
+      "title": "Nimadir noto'g'ri ketdi",
+      "body": "Birozdan keyin urinib ko'ring."
+    }
+  },
+  "criteria": {
+    "accuracy": "Aniqlik",
+    "reasoning": "Mulohaza",
+    "evidence": "Dalillar",
+    "own_words": "O'z so'zlari",
+    "depth": "Chuqurlik"
+  },
+  "teacher": {
+    "codeAria": "Sinf kodi: {code}",
+    "copied": "Nusxalandi",
+    "copyCode": "Kodni nusxalash",
+    "copyLink": "Taklif havolasini nusxalash",
+    "createTitle": "Sinf yarating",
+    "createSub": "O'quvchilar uchun kod olasiz. So'ng kurslaringizdan birini ulashing va qiyinchiliklar xaritasini kuzating.",
+    "className": "Sinf nomi",
+    "classNamePlaceholder": "Masalan, 9B · Tarix",
+    "teacherName": "Ismingiz (o'quvchilar ko'radi)",
+    "teacherNamePlaceholder": "Masalan, Dilnoza Karimova",
+    "create": "Sinf yaratish",
+    "cancel": "Bekor qilish",
+    "noLocalCourses": "Sizda hali ulashish uchun tayyor kurs yo'q.",
+    "createCourse": "Uni o'z materialingizdan yarating",
+    "pickCourse": "Kursni ulashish",
+    "pickPlaceholder": "Kurslaringizdan birini tanlang…",
+    "alreadyShared": "allaqachon sinfda",
+    "updateShared": "Sinfda yangilash",
+    "share": "Sinfga yuborish",
+    "shareNote": "O'quvchilar o'z nusxasini oladi, javoblari o'zlarida qoladi. Faqat topshiriqlari tayyor tushunchalar ulashiladi.",
+    "classLabel": "Sinf",
+    "teacherIs": "O'qituvchi: {name}",
+    "members": "{n, plural, one {# ta o'quvchi} other {# ta o'quvchi}}",
+    "codeTitle": "Kirish kodi",
+    "codeHint": "O'quvchilar «Sinf» → «Men o'quvchiman» bo'limini ochib, shu kodni kiritadi.",
+    "keyNote": "Bu sinfning o'qituvchi kaliti faqat shu brauzerda. Zaxira nusxa uchun sozlamalarda natijalarni eksport qiling.",
+    "coursesTitle": "Sinf kurslari",
+    "coursesSub": "O'quvchilaringiz boshlashi mumkin bo'lgan kurslar.",
+    "conceptsN": "{n, plural, one {# ta tushuncha} other {# ta tushuncha}}",
+    "notOnThisDevice": "bu brauzerda yo'q",
+    "removeCourse": "«{title}» kursini sinfdan olib tashlash",
+    "boardToggle": "Sinfning haftalik reytingi",
+    "boardDesc": "Unda faqat qatnashishga rozi bo'lgan o'quvchilar — shu haftadagi mustaqil ish uchun XP bo'yicha. Umumiy reyting yo'q.",
+    "mapTitle": "Qiyinchiliklar xaritasi",
+    "mapSub": "Har bir o'quvchi qaysi pog'onada, nechta ishora olgan va qaysi xato tushunchalar takrorlanmoqda.",
+    "lastSync": "Oxirgi sinxronlash: {when}",
+    "refresh": "Yangilash",
+    "noCourses": {
+      "title": "Sinfda hali kurslar yo'q",
+      "body": "Yuqorida kurslaringizdan birini ulashing — shunda xaritada natijalar paydo bo'ladi."
+    },
+    "forgetConfirm": "Sinf shu brauzerdan olib tashlansinmi? U serverda qoladi, lekin kalitsiz uni boshqara olmaysiz.",
+    "forgetYes": "Olib tashlash",
+    "forget": "Sinfni shu brauzerdan olib tashlash",
+    "newClass": "Yangi sinf",
+    "exportHint": "O'qituvchi kalitlarini saqlang: sozlamalarda natijalarni eksport qiling"
+  },
+  "map": {
+    "legend": {
+      "none": "Ma'lumot yo'q",
+      "step": "{n}-pog'ona",
+      "done": "3 pog'onaning hammasi",
+      "stuck": "Qiynalmoqda"
+    },
+    "noMembers": {
+      "title": "Hali o'quvchilar yo'q",
+      "body": "Kodni tarqating. O'quvchilarning natijalari ular sinxronlagandan keyin shu yerda paydo bo'ladi."
+    },
+    "caption": "«{title}» kursi bo'yicha natijalar",
+    "concept": "Tushuncha",
+    "stuckCol": "Qiynalmoqda",
+    "cellLabel": "{name}: 3 dan {steps}-pog'ona, ishoralar: {hints}, xatolar: {fails}",
+    "cellNone": "{name}: hali boshlamagan",
+    "cellHint": "Katakdagi son — olingan ishoralar soni. Batafsil ko'rish uchun kursorni olib boring.",
+    "insightsTitle": "Qayerda qiynalishmoqda",
+    "noInsights": "Hozircha umumiy qiyinchiliklar yo'q.",
+    "insightStats": "Qiynalmoqda: {started} tadan {stuck} tasi · ishoralar: {hints} · o'rtacha pog'ona: {avg}",
+    "misconceptions": "Ko'p uchraydigan xato tushunchalar",
+    "students": "{n, plural, one {# ta o'quvchi} other {# ta o'quvchi}}",
+    "weakCriteria": "Eng zaif mezonlar"
+  },
+  "board": {
+    "off": "O'qituvchi reytingni yoqmagan.",
+    "title": "Hafta reytingi",
+    "week": "{week}",
+    "notIn": "Siz reytingda yo'qsiz — paydo bo'lish uchun yuqorida qatnashishni yoqing.",
+    "empty": "Reytingda hali hech kim yo'q.",
+    "you": "siz",
+    "xp": "{n} XP",
+    "rule": "Faqat shu haftadagi mustaqil ish uchun XP hisoblanadi. Ishoralar hech qachon XP ni kamaytirmaydi."
+  },
+  "student": {
+    "joinAnother": "Boshqa sinfga qo'shilish",
+    "joinTitle": "Sinfga qo'shilish",
+    "joinSub": "O'qituvchingiz bergan 6 belgili kodni kiriting.",
+    "code": "Sinf kodi",
+    "codeHint": "Lotin harflari va raqamlar, katta-kichik harf muhim emas.",
+    "yourName": "Ismingiz",
+    "yourNamePlaceholder": "O'qituvchi sizni qanday taniydi",
+    "nameHint": "O'qituvchi bu ismni natijalaringiz yonida ko'radi.",
+    "join": "Qo'shilish",
+    "cancel": "Bekor qilish",
+    "teacherIs": "O'qituvchi: {name}",
+    "coursesTitle": "Kurslar",
+    "noCourses": "O'qituvchi hali kurs qo'shmagan.",
+    "courseMeta": "{concepts, plural, one {# ta tushuncha} other {# ta tushuncha}} · {tasks, plural, one {# ta topshiriq} other {# ta topshiriq}}",
+    "continue": "Davom etish",
+    "start": "Boshlash",
+    "syncing": "Natijalar yuborilmoqda…",
+    "syncedAt": "Natijalar {time} da yuborildi",
+    "syncNote": "Bu sahifani har safar ochganingizda natijalaringiz o'qituvchiga yuboriladi.",
+    "privacy": "O'qituvchi pog'onalarni, ishoralar sonini va xato turlarini ko'radi — javoblaringizni hech qachon ko'rmaydi.",
+    "sync": "Natijalarni sinxronlash",
+    "optIn": "Meni sinf reytingida ko'rsatish",
+    "optInDesc": "Haftalik, faqat mustaqil ish uchun XP. Istalgan payt o'chirishingiz mumkin.",
+    "leaveConfirm": "Shu brauzerda sinfdan chiqilsinmi? Kurslarning nusxalari qoladi.",
+    "leaveYes": "Chiqish",
+    "leave": "Sinfdan chiqish"
+  }
+}

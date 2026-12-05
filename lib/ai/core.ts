@@ -41,8 +41,8 @@ export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
     });
     const ids =
       tier === "smart"
-        ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"])
-        : uniq([process.env.GEMINI_MODEL_FAST, "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-flash-latest"]);
+        ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"])
+        : uniq([process.env.GEMINI_MODEL_FAST, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview", "gemini-3.6-flash", "gemini-flash-lite-latest", "gemini-3.5-flash"]);
     return ids.map((id) => ({ id, model: google(id) }));
   }
   if (p === "anthropic") {
@@ -69,7 +69,8 @@ function thinkingOpts(id: string, tier: Tier) {
     return { providerOptions: { google: { thinkingConfig: { thinkingBudget: tier === "smart" ? 1024 : 0 } } } };
   }
   // "*-latest" aliases reject MINIMAL; explicit 3.x models accept it and answer in ~2s
-  const level = /latest/.test(id) ? "low" : tier === "smart" ? "low" : "minimal";
+  const minimalOk = /^gemini-(3\.5-flash|3\.6-flash|3-flash-preview|3\.1-flash-lite)/.test(id);
+  const level = tier === "smart" || !minimalOk ? "low" : "minimal";
   return { providerOptions: { google: { thinkingConfig: { thinkingLevel: level as "low" | "minimal" } } } };
 }
 

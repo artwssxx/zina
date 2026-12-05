@@ -29,7 +29,7 @@ function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => voi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors",
+        "inline-flex h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors",
         on ? "border-primary bg-primary text-primary-fg" : "border-line bg-card text-fg-muted hover:border-line-strong hover:text-fg",
       )}
     >

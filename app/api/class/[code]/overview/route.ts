@@ -1,4 +1,4 @@
-import { handle, rateLimit } from "../../_lib/http";
+import { handle, rateLimit, requireStorage } from "../../_lib/http";
 import { codeOrThrow, loadCourses, loadMembers, loadMeta, publicMeta, requireTeacher } from "../../_lib/class";
 import { isStuck, type ClassCourseSlim, type ConceptAggregate, type OverviewResponse } from "../../_lib/types";
 
@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request, { params }: { params: Promise<{ code: string }> }) {
   return handle(async (): Promise<OverviewResponse> => {
     rateLimit(req, "class-overview", 60);
+    requireStorage();
     const code = codeOrThrow((await params).code);
     const meta = await loadMeta(code);
     requireTeacher(req, meta);

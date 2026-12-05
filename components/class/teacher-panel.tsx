@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { SubjectIcon } from "@/components/site/hero-stairs";
 import { ClassError, JoinCode, Switch } from "./shared";
 import { StuckMap } from "./stuck-map";
+import { ClassLeaderboard } from "./leaderboard";
 
 function CreateClass({ onCreated, onCancel }: { onCreated: (code: string) => void; onCancel?: () => void }) {
   const t = useTranslations("class.teacher");
@@ -161,6 +162,7 @@ function TeacherClassView({ link }: { link: ClassLink }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [confirmForget, setConfirmForget] = useState(false);
+  const [boardVersion, setBoardVersion] = useState(0);
 
   const load = useCallback(async () => {
     if (!link.teacherKey) {
@@ -172,6 +174,7 @@ function TeacherClassView({ link }: { link: ClassLink }) {
     setError(null);
     try {
       setData(await classApi.overview(link.code, link.teacherKey));
+      setBoardVersion((v) => v + 1);
     } catch (e) {
       setError(errorCode(e));
     } finally {
@@ -190,6 +193,7 @@ function TeacherClassView({ link }: { link: ClassLink }) {
     try {
       const r = await classApi.setLeaderboard(link.code, link.teacherKey, enabled);
       setData({ ...data, meta: r.meta });
+      setBoardVersion((v) => v + 1);
     } catch (e) {
       setActionError(errorCode(e));
     } finally {
@@ -284,6 +288,11 @@ function TeacherClassView({ link }: { link: ClassLink }) {
               desc={t("boardDesc")}
             />
             {actionError && <ClassError code={actionError} className="mt-4" />}
+            {data.meta.leaderboard_enabled && (
+              <div className="mt-6 border-t border-line pt-6">
+                <ClassLeaderboard code={link.code} memberId="" optedIn version={boardVersion} />
+              </div>
+            )}
           </Card>
 
           <Card className="p-5 sm:p-7">
@@ -364,7 +373,7 @@ export function TeacherPanel() {
               aria-pressed={c.code === current.code}
               onClick={() => setSelected(c.code)}
               className={cn(
-                "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
+                "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
                 c.code === current.code ? "border-primary bg-primary-soft text-primary" : "border-line bg-card text-fg-muted hover:text-fg",
               )}
             >

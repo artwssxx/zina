@@ -44,6 +44,13 @@ function JoinForm({ initialCode, compact }: { initialCode?: string; compact?: bo
     }
   }, [initialCode]);
 
+  // after the first class is joined the form collapses into a "join another class" button
+  const wasCompact = useRef(compact);
+  useEffect(() => {
+    if (compact && !wasCompact.current) setOpen(false);
+    wasCompact.current = compact;
+  }, [compact]);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isValidCode(code)) {

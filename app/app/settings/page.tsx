@@ -15,7 +15,8 @@ import {
   Sun,
   Trash2,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import type { Locale } from "@/i18n/config";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { ChoiceGroup } from "@/components/site/choice";
@@ -160,6 +161,7 @@ function NameField() {
 
 function DangerZone() {
   const t = useTranslations("settings.data");
+  const locale = useLocale() as Locale;
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   return confirming ? (
@@ -173,6 +175,8 @@ function DangerZone() {
           variant="danger"
           onClick={() => {
             useZina.getState().resetAll();
+            // keep the interface language the user is looking at (the cookie survives the reset)
+            useZina.getState().setProfile({ ui_locale: locale });
             applyTheme("system");
             router.push("/");
           }}

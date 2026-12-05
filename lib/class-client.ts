@@ -96,7 +96,7 @@ export const classApi = {
 
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-/** Uppercases, drops separators and maps look-alike characters (O→0 is not in the alphabet, so we only strip). */
+/** Uppercases and drops separators/spaces; keeps at most 6 characters. */
 export function normalizeCodeInput(v: string): string {
   return v
     .toUpperCase()
@@ -251,4 +251,18 @@ export function patchClassLink(code: string, role: ClassLink["role"], patch: Par
 
 export function removeClassLink(code: string, role: ClassLink["role"]) {
   useZina.getState().setClasses((list) => list.filter((l) => !(l.code === code && l.role === role)));
+}
+
+let lastAutoSync = 0;
+
+/**
+ * Pushes this learner's progress to every class they joined (student role). Throttled to once a minute; errors are
+ * swallowed (the class page shows them). Safe to call after a task is solved.
+ */
+export async function syncAllClasses(opts: { force?: boolean } = {}): Promise<void> {
+  const now = Date.now();
+  if (!opts.force && now - lastAutoSync < 60_000) return;
+  lastAutoSync = now;
+  const links = useZina.getState().classes.filter((c) => c.role === "student");
+  await Promise.all(links.map((l) => syncClass(l).catch(() => undefined)));
 }

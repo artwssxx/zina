@@ -19,6 +19,7 @@ import { ExplainBack } from "@/components/methods/explain-back";
 import { api, ApiError, conceptCtx } from "@/lib/api";
 import { award, onTaskSolved, progressQuest, statusFor, XP } from "@/lib/game";
 import { conceptSteps, findTask, useZina } from "@/lib/store";
+import { syncAllClasses } from "@/lib/class-client";
 import { isThinking, type CheckResult, type Confidence } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -92,6 +93,7 @@ export default function TaskPage() {
     const status = statusFor(a.hints_used, a.walkthrough_used);
     const done = update(task, course.id, { status, score: res.score, rubric_scores: res.rubric_scores });
     const xp = onTaskSolved(course, concept, task, done);
+    void Promise.resolve(syncAllClasses()).catch(() => {});
     setXpGained(xp + (res.rubric_scores ? Object.values(res.rubric_scores).filter((v) => v === 2).length * XP.rubricMax : 0));
   }
 

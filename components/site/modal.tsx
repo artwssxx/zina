@@ -36,7 +36,10 @@ export function Modal({
     };
     document.addEventListener("keydown", onKey);
     const t = setTimeout(() => {
-      const el = ref.current?.querySelector<HTMLElement>("[data-autofocus], button, a, input, textarea, select");
+      const root = ref.current;
+      const el =
+        root?.querySelector<HTMLElement>("[data-autofocus]") ??
+        root?.querySelector<HTMLElement>("input, textarea, select, a[href], button:not([data-close])");
       el?.focus();
     }, 10);
     const overflow = document.body.style.overflow;
@@ -52,7 +55,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div className="absolute inset-0 bg-fg/30 backdrop-blur-[2px] animate-fade-up" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] animate-fade-up" onClick={onClose} aria-hidden />
       <div
         ref={ref}
         role="dialog"
@@ -65,6 +68,7 @@ export function Modal({
       >
         <button
           type="button"
+          data-close
           onClick={onClose}
           aria-label={closeLabel}
           className="absolute right-3 top-3 grid size-10 place-items-center rounded-xl text-fg-muted hover:bg-bg-soft hover:text-fg"

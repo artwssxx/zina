@@ -38,7 +38,7 @@ export function HintStairs({ used, className }: { used: number; className?: stri
           key={lv}
           className={cn(
             "w-7 rounded-md transition-all duration-500",
-            lv <= used ? "bg-accent animate-step-in" : "bg-bg-sunk border border-line",
+            lv <= used ? "bg-accent animate-step-in" : "bg-line/70 border border-line-strong",
           )}
           style={{ height: 10 + lv * 10 }}
         />

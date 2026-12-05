@@ -26,7 +26,7 @@ export function ConfidenceBet({ value, onChange, disabled }: { value?: Confidenc
           >
             <span className="flex items-end gap-0.5" aria-hidden>
               {[1, 2, 3].map((k) => (
-                <span key={k} className={cn("w-1.5 rounded-sm", k <= c ? (value === c ? "bg-primary" : "bg-fg-faint") : "bg-bg-sunk")} style={{ height: 4 + k * 4 }} />
+                <span key={k} className={cn("w-1.5 rounded-sm", k <= c ? (value === c ? "bg-primary" : "bg-fg-faint") : "bg-line-strong")} style={{ height: 4 + k * 4 }} />
               ))}
             </span>
             {t(`confidence.levels.${c}`)}
