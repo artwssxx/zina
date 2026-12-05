@@ -80,40 +80,53 @@ let pulled = false;
 let applying = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-async function push() {
+async function token(): Promise<string | null> {
   const sb = getSupabase();
-  const { userId, status } = useAuth.getState();
-  if (!sb || status !== "signed_in" || !userId) return;
+  if (!sb) return null;
+  const { data } = await sb.auth.getSession();
+  return data.session?.access_token ?? null;
+}
+
+async function push() {
+  const { status } = useAuth.getState();
+  if (status !== "signed_in") return;
+  const t = await token();
+  if (!t) return;
   useAuth.setState({ sync: "syncing" });
-  const snap = snapshot();
-  const now = new Date().toISOString();
-  const { error } = await sb.from("user_state").upsert({ user_id: userId, state: snap, updated_at: now });
-  if (!error) {
-    const p = snap.profile;
-    await sb
-      .from("profiles")
-      .upsert({ id: userId, name: p.name, ui_locale: p.ui_locale, role: p.role, daily_goal: p.daily_goal, xp: p.xp, floor: p.floor, streak: p.streak });
+  try {
+    const r = await fetch("/api/sync", {
+      method: "PUT",
+      headers: { "content-type": "application/json", authorization: `Bearer ${t}` },
+      body: JSON.stringify(snapshot()),
+    });
+    const j = (await r.json().catch(() => ({}))) as { at?: string };
+    useAuth.setState({ sync: r.ok ? "synced" : "error", lastSync: r.ok ? j.at : useAuth.getState().lastSync });
+  } catch {
+    useAuth.setState({ sync: "error" });
   }
-  useAuth.setState({ sync: error ? "error" : "synced", lastSync: error ? useAuth.getState().lastSync : now });
 }
 
 async function pullAndMerge() {
-  const sb = getSupabase();
-  const { userId } = useAuth.getState();
-  if (!sb || !userId) return;
+  const t = await token();
+  if (!t) return;
   useAuth.setState({ sync: "syncing" });
-  const { data, error } = await sb.from("user_state").select("state").eq("user_id", userId).maybeSingle();
-  if (error) {
+  try {
+    const r = await fetch("/api/sync", { headers: { authorization: `Bearer ${t}` } });
+    if (!r.ok) {
+      useAuth.setState({ sync: "error" });
+      return;
+    }
+    const j = (await r.json()) as { state: Partial<Snapshot> | null };
+    if (j.state) {
+      applying = true;
+      useZina.setState(mergeState(snapshot(), j.state));
+      applying = false;
+    }
+    pulled = true;
+    await push();
+  } catch {
     useAuth.setState({ sync: "error" });
-    return;
   }
-  if (data?.state) {
-    applying = true;
-    useZina.setState(mergeState(snapshot(), data.state as Partial<Snapshot>));
-    applying = false;
-  }
-  pulled = true;
-  await push();
 }
 
 function schedulePush() {
