@@ -23,7 +23,7 @@ export function MaterialPanel({
   const [open, setOpen] = useState(!!defaultOpen);
   const paragraphs = useMemo(() => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean), [text]);
   return (
-    <div className="rounded-2xl border border-line bg-card shadow-soft">
+    <div className="rounded-xl border-[1.5px] border-line-strong bg-card">
       <button type="button" onClick={() => setOpen(!open)} className="flex w-full items-center gap-3 p-4 text-left">
         <BookOpen className="size-5 text-primary" />
         <span className="flex-1">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Bot, CircleCheck, CircleDashed, HelpCircle, Play, Sparkles, Target, TrendingUp } from "lucide-react";
+import { Bot, CircleCheck, CircleDashed, HelpCircle, Play, ThumbsUp, Target, TrendingUp } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Markdown } from "@/components/markdown";
 import { Button } from "@/components/ui/button";
@@ -77,9 +77,9 @@ function IterationView({ it, n }: { it: Iteration; n: number }) {
   const t = useTranslations("types");
   return (
     <div className="animate-fade-up space-y-3">
-      <div className="rounded-2xl border border-line bg-bg-soft p-4">
+      <div className="rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-4">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <span className="grid size-7 place-items-center rounded-lg bg-card text-fg-muted shadow-soft">
+          <span className="grid size-7 place-items-center rounded-lg bg-card text-fg-muted ">
             <Bot className="size-4" aria-hidden />
           </span>
           <p className="text-sm font-bold">{t("prompt_lab.output", { n })}</p>
@@ -108,7 +108,7 @@ function IterationView({ it, n }: { it: Iteration; n: number }) {
       <div className="grid gap-2 sm:grid-cols-2">
         {it.grade.strongest_part && (
           <div className="flex items-start gap-2.5 rounded-xl border border-line bg-card p-3 text-sm">
-            <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            <ThumbsUp className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
             <p>
               <span className="font-semibold">{t("prompt_lab.strongest")}: </span>
               <span className="text-fg-muted">{it.grade.strongest_part}</span>
@@ -198,7 +198,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
   return (
     <div className="space-y-4">
       {/* goal */}
-      <div className="rounded-2xl border border-line bg-card p-4 shadow-soft">
+      <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-4">
         <div className="flex items-start gap-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
             <Target className="size-4.5" aria-hidden />
@@ -242,7 +242,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
                   "grid h-8 min-w-8 place-items-center rounded-full px-2 text-xs font-bold tabular-nums transition-colors disabled:cursor-default",
                   it
                     ? view === i
-                      ? "bg-primary text-primary-fg shadow-soft"
+                      ? "bg-primary text-primary-fg "
                       : "border border-line-strong bg-card text-fg hover:border-primary/50"
                     : "border border-dashed border-line-strong text-fg-faint",
                   isBest && its.length > 1 && view !== i && "border-accent",
@@ -263,7 +263,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
 
       {/* composer */}
       {!disabled && left > 0 && (
-        <div className="rounded-2xl border border-line-strong bg-card p-3 shadow-soft focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
+        <div className="rounded-2xl border border-line-strong bg-card p-3  focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
           <label htmlFor={id} className="mb-1 block px-1 text-sm font-bold">
             {its.length ? t("prompt_lab.improveLabel") : t("prompt_lab.promptLabel")}
           </label>
@@ -297,7 +297,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
       {error && !busy && <AiErrorNote code={error} onRetry={run} />}
 
       {busy && (
-        <div className="space-y-2 rounded-2xl border border-line bg-bg-soft p-4" aria-live="polite">
+        <div className="space-y-2 rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-4" aria-live="polite">
           <p className="flex items-center gap-2 text-sm text-fg-muted">
             <Bot className="size-4 animate-pulse" aria-hidden /> {t("prompt_lab.thinking")}
           </p>

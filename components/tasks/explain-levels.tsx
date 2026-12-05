@@ -48,7 +48,7 @@ function Card({
 }) {
   const id = useId();
   return (
-    <div className="flex flex-col rounded-2xl border border-line bg-card p-4 shadow-soft">
+    <div className="flex flex-col rounded-xl border-[1.5px] border-line-strong bg-card p-4">
       <div className="mb-3 flex items-start gap-3">
         <span
           className={cn(

@@ -109,7 +109,7 @@ function View({ task, value, onChange, disabled, result }: TaskViewProps<A>) {
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
         {/* left column */}
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-faint">{t("match.leftTitle")}</p>
+          <p className="mb-2 font-mono text-[11px] font-bold uppercase text-fg-faint">{t("match.leftTitle")}</p>
           <ul className="space-y-2">
             {left.map((l, i) => {
               const j = map[i];
@@ -126,7 +126,7 @@ function View({ task, value, onChange, disabled, result }: TaskViewProps<A>) {
                     className={cn(
                       cardBase,
                       isSel
-                        ? "border-primary bg-primary-soft shadow-soft ring-3 ring-primary/15"
+                        ? "border-primary bg-primary-soft  ring-3 ring-primary/15"
                         : j >= 0
                           ? "shadow-soft"
                           : "border-line-strong bg-card hover:border-primary/50 hover:bg-bg-soft",
@@ -158,7 +158,7 @@ function View({ task, value, onChange, disabled, result }: TaskViewProps<A>) {
 
         {/* right column */}
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-faint">{t("match.rightTitle")}</p>
+          <p className="mb-2 font-mono text-[11px] font-bold uppercase text-fg-faint">{t("match.rightTitle")}</p>
           <ul className="space-y-2">
             {right.map((r, j) => {
               const i = leftOfRight(j);
@@ -176,7 +176,7 @@ function View({ task, value, onChange, disabled, result }: TaskViewProps<A>) {
                     className={cn(
                       cardBase,
                       isSel
-                        ? "border-primary bg-primary-soft shadow-soft ring-3 ring-primary/15"
+                        ? "border-primary bg-primary-soft  ring-3 ring-primary/15"
                         : i >= 0
                           ? "shadow-soft"
                           : cn("border-line-strong bg-card hover:border-primary/50 hover:bg-bg-soft", target && "border-dashed border-primary/50"),

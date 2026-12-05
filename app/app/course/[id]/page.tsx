@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  ArrowRight, Baby, BrainCircuit, CheckCircle2, Circle, Languages, Loader2, MessagesSquare, Sparkles, Swords,
-  Lightbulb, ListChecks, Telescope,
+  ArrowRight, Baby, BrainCircuit, CheckCircle2, Circle, FlaskConical, Languages, Loader2, MessagesSquare, Swords,
+  Lightbulb, ListChecks,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -45,14 +45,14 @@ function Staircase({ course, selected, onSelect }: { course: Course; selected: s
               type="button"
               onClick={() => onSelect(c.id)}
               className={cn(
-                "group relative flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-all",
-                active ? "border-primary bg-primary-soft shadow-soft" : "border-line bg-card hover:border-line-strong hover:shadow-soft",
+                "group relative flex w-full items-center gap-3 rounded-xl border-[1.5px] p-3 text-left transition-[transform,box-shadow,border-color] duration-150 animate-fade-up",
+                active ? "border-fg bg-card shadow-[4px_4px_0_0_var(--step)] -translate-x-0.5 -translate-y-0.5" : "border-line-strong bg-card/60 hover:border-fg hover:bg-card",
               )}
             >
               <span
                 className={cn(
-                  "grid size-9 shrink-0 place-items-center rounded-xl text-sm font-extrabold",
-                  steps === 3 ? "bg-accent text-[#3d2c00]" : active ? "bg-primary text-primary-fg" : "bg-bg-sunk text-fg-muted",
+                  "grid size-9 shrink-0 place-items-center rounded-lg border-[1.5px] font-display text-sm font-bold",
+                  steps === 3 ? "border-fg bg-accent text-[#2b1f00]" : active ? "border-fg bg-primary text-primary-fg" : "border-line-strong text-fg-muted",
                 )}
               >
                 {i + 1}
@@ -103,9 +103,10 @@ function TaskList({ course, concept }: { course: Course; concept: Concept }) {
           <Link
             key={task.id}
             href={`/app/task/${task.id}`}
-            className="group flex items-start gap-3 rounded-2xl border border-line bg-card p-4 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift"
+            className="step-card group flex items-start gap-3 rounded-xl bg-card p-4 animate-fade-up"
+            style={{ animationDelay: `${i * 70}ms` }}
           >
-            <span className={cn("mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg", solved ? "bg-accent text-[#3d2c00]" : "bg-bg-sunk text-fg-faint")}>
+            <span className={cn("mt-0.5 grid size-8 shrink-0 place-items-center rounded-md border-[1.5px] font-mono text-xs font-bold", solved ? "border-fg bg-accent text-[#2b1f00]" : "border-line-strong text-fg-faint")}>
               {solved ? <CheckCircle2 className="size-4" /> : <Circle className="size-4" />}
             </span>
             <span className="min-w-0 flex-1">
@@ -132,39 +133,40 @@ function TaskList({ course, concept }: { course: Course; concept: Concept }) {
 function ThinkModes({ concept, course }: { concept: Concept; course: Course }) {
   const t = useTranslations("course");
   const modes = [
-    { kind: "newbie", icon: Baby, tone: "bg-accent-soft text-[#7a5600] dark:text-accent" },
-    { kind: "socratic", icon: MessagesSquare, tone: "bg-primary-soft text-primary" },
-    { kind: "debate", icon: Swords, tone: "bg-error-soft text-error" },
+    { kind: "newbie", icon: Baby, tone: "text-[#b07a00] dark:text-accent" },
+    { kind: "socratic", icon: MessagesSquare, tone: "text-primary" },
+    { kind: "debate", icon: Swords, tone: "text-error" },
     ...(course.subject === "ai_prompting" || concept.tasks.some((x) => x.type === "prompt_lab")
-      ? [{ kind: "prompt_lab", icon: Sparkles, tone: "bg-info-soft text-info" }]
+      ? [{ kind: "prompt_lab", icon: FlaskConical, tone: "text-info" }]
       : []),
   ] as const;
   return (
     <div className="space-y-6">
       <div className="grid gap-2.5 sm:grid-cols-2">
-        {modes.map((m) => {
+        {modes.map((m, mi) => {
           const Icon = m.icon;
           return (
             <Link
               key={m.kind}
               href={`/app/dialog/${m.kind}/${concept.id}`}
-              className="group flex items-start gap-3 rounded-2xl border border-line bg-card p-4 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift"
+              className="step-card group flex flex-col gap-2 rounded-xl bg-card p-4"
             >
-              <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", m.tone)}>
-                <Icon className="size-5" />
+              <span className="flex items-center justify-between">
+                <span className="font-mono text-[11px] font-bold uppercase text-fg-faint">{String(mi + 1).padStart(2, "0")}</span>
+                <Icon className={cn("size-5", m.tone)} />
               </span>
               <span>
-                <span className="block font-bold">{t(`modes.${m.kind}.title`)}</span>
+                <span className="block font-display text-[17px] font-semibold">{t(`modes.${m.kind}.title`)}</span>
                 <span className="block text-sm text-fg-muted">{t(`modes.${m.kind}.body`)}</span>
               </span>
             </Link>
           );
         })}
       </div>
-      <div className="rounded-2xl border border-line bg-card p-4 shadow-soft md:p-5">
+      <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-4 md:p-5">
         <ReverseQuestion concept={concept} />
       </div>
-      <div className="rounded-2xl border border-line bg-card p-4 shadow-soft md:p-5">
+      <div className="rounded-xl border-[1.5px] border-dashed border-line-strong bg-card/60 p-4 md:p-5">
         <Muddiest conceptId={concept.id} />
       </div>
     </div>
@@ -180,26 +182,25 @@ function Understand({ course, concept, openExplain }: { course: Course; concept:
   return (
     <div className="space-y-6">
       {notes?.first_guess && notes.first_guess !== "—" && (
-        <div className="flex items-start gap-2.5 rounded-xl bg-accent-soft/60 px-4 py-3 text-sm">
+        <div className="flex items-start gap-2.5 rounded-lg border-l-4 border-accent bg-accent-soft/60 px-4 py-3 text-sm">
           <Lightbulb className="mt-0.5 size-4 shrink-0 text-[#9a5b00] dark:text-accent" />
           <p>
             <span className="font-semibold">{t("yourGuess")}: </span>
             {notes.first_guess}
-            <span className="text-fg-muted"> — {t("guessCompare")}</span>
+            <span className="text-fg-muted"> · {t("guessCompare")}</span>
           </p>
         </div>
       )}
-      <article className="rounded-2xl border border-line bg-card p-5 shadow-soft md:p-6">
+      <article className="rounded-xl border-[1.5px] border-line-strong bg-card p-5 animate-fade-up md:p-7">
         <Markdown>{concept.explanation}</Markdown>
       </article>
-      <div className="rounded-2xl border border-line bg-card p-4 shadow-soft md:p-5" id="explain">
+      <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-4 md:p-5" id="explain">
         <ExplainMenu course={course} concept={concept} defaultOpen={openExplain} />
       </div>
-      <div className="rounded-2xl border border-primary/25 bg-card p-4 shadow-soft md:p-5">
+      <div className="rounded-xl border-[1.5px] border-fg bg-card p-4 shadow-[4px_4px_0_0_var(--step)] md:p-5">
         <div className="mb-3 flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary"><Telescope className="size-5" /></span>
           <div>
-            <p className="font-bold">{t("ownWordsTitle")}</p>
+            <p className="font-display text-lg font-semibold">{t("ownWordsTitle")}</p>
             <p className="text-sm text-fg-muted">{t("ownWordsBody")}</p>
           </div>
         </div>
@@ -220,7 +221,7 @@ function Understand({ course, concept, openExplain }: { course: Course; concept:
           }}
         />
       </div>
-      <div className="rounded-2xl border border-line bg-card p-4 shadow-soft md:p-5 empty:hidden">
+      <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-4 md:p-5 empty:hidden">
         <BeforeAfter concept={concept} />
       </div>
     </div>
@@ -273,13 +274,14 @@ export default function CoursePage() {
   return (
     <div>
       <header
-        className="relative mb-6 overflow-hidden rounded-3xl border border-line p-5 md:p-7"
+        className="relative mb-8 overflow-hidden rounded-2xl border-[1.5px] border-fg p-5 shadow-[6px_6px_0_0_var(--step)] md:p-8"
         style={{ ["--tint" as string]: meta.tint, ["--tint-dark" as string]: meta.darkTint, ["--ink" as string]: meta.ink }}
       >
-        <div className="absolute inset-0 bg-[var(--tint)] opacity-70 dark:bg-[var(--tint-dark)]" />
+        <div className="absolute inset-0 bg-[var(--tint)] dark:bg-[var(--tint-dark)]" />
+        <div className="tile-pattern absolute inset-y-0 right-0 w-1/3 opacity-70 [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="relative">
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-card/80 px-3 py-1 text-xs font-bold text-[var(--ink)] dark:text-fg">
+            <span className="inline-flex items-center gap-1.5 rounded-md border-[1.5px] border-fg bg-card px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[var(--ink)] dark:text-fg">
               <Icon className="size-3.5" /> {tc(`subjects.${course.subject}`)}
             </span>
             <Chip>
@@ -287,9 +289,9 @@ export default function CoursePage() {
             </Chip>
             {course.origin === "sample" && <Chip>{t("sample")}</Chip>}
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">{course.title}</h1>
+          <h1 className="max-w-4xl text-[28px] font-bold md:text-[42px] md:leading-[1.06]">{course.title}</h1>
           {course.summary && <p className="mt-2 max-w-3xl text-fg-muted">{course.summary}</p>}
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[13px]">
             <span className="font-semibold">{t("conceptsN", { n: course.concepts.length })}</span>
             <span className="font-semibold">{t("tasksN", { n: allTasks.length })}</span>
             {allTasks.length > 0 && (
@@ -313,8 +315,8 @@ export default function CoursePage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-bold">{t("staircase")}</h2>
-            <span className="text-xs text-fg-faint">{t("bottomUp")}</span>
+            <h2 className="text-lg font-semibold">{t("staircase")}</h2>
+            <span className="font-mono text-[11px] uppercase text-fg-faint">{t("bottomUp")} ↑</span>
           </div>
           <div className="lg:sticky lg:top-24">
             <Staircase course={course} selected={concept?.id ?? ""} onSelect={(id) => { setSelected(id); setTab("understand"); }} />
@@ -324,10 +326,10 @@ export default function CoursePage() {
         {concept && (
           <section className="min-w-0">
             <div className="mb-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("stepN", { n: concept.order + 1 })}</p>
-              <h2 className="text-xl font-extrabold md:text-2xl">{concept.title}</h2>
+              <p className="font-mono text-xs font-bold uppercase text-primary">{t("stepN", { n: concept.order + 1 })} / {course.concepts.length}</p>
+              <h2 className="mt-1 text-2xl font-bold md:text-[28px] md:leading-tight">{concept.title}</h2>
             </div>
-            <div className="mb-5 inline-flex w-full rounded-xl border border-line bg-bg-soft p-1 sm:w-auto" role="tablist">
+            <div className="mb-5 inline-flex w-full rounded-xl border-[1.5px] border-fg bg-card p-1 sm:w-auto" role="tablist">
               {(["understand", "tasks", "think"] as Tab[]).map((k) => (
                 <button
                   key={k}
@@ -336,7 +338,7 @@ export default function CoursePage() {
                   onClick={() => setTab(k)}
                   className={cn(
                     "h-10 flex-1 rounded-lg px-4 text-sm font-bold transition-colors sm:flex-none",
-                    tab === k ? "bg-card text-fg shadow-soft" : "text-fg-muted hover:text-fg",
+                    tab === k ? "bg-fg text-bg" : "text-fg-muted hover:text-fg",
                   )}
                 >
                   {t(`tabs.${k}`)}

@@ -15,7 +15,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
   const flagged = v.flagged ?? [];
   return (
     <div className="space-y-3">
-      <div className="rounded-2xl border border-line bg-bg-soft p-4">
+      <div className="rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-4">
         <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg-muted">
           <span className="grid size-7 place-items-center rounded-full bg-card"><UserRound className="size-4" /></span>
           {t("find_error.otherStudent")}

@@ -20,8 +20,8 @@ export function StepMeter({ steps, className, size = 28 }: { steps: number; clas
             width={sw - 1.5}
             height={sh - 1.5}
             rx={2.5}
-            className={cn("transition-colors duration-500", filled ? "fill-accent" : "fill-line stroke-line-strong")}
-            strokeWidth={filled ? 0 : 1}
+            className={cn("transition-colors duration-500", filled ? "fill-accent stroke-fg" : "fill-transparent stroke-line-strong")}
+            strokeWidth={1.25}
           />
         );
       })}
@@ -37,8 +37,8 @@ export function HintStairs({ used, className }: { used: number; className?: stri
         <div
           key={lv}
           className={cn(
-            "w-7 rounded-md transition-all duration-500",
-            lv <= used ? "bg-accent animate-step-in" : "bg-line/70 border border-line-strong",
+            "w-7 rounded-[4px] border-[1.5px] transition-all duration-500",
+            lv <= used ? "border-fg bg-accent animate-step-in" : "border-line-strong bg-transparent",
           )}
           style={{ height: 10 + lv * 10 }}
         />
@@ -49,11 +49,11 @@ export function HintStairs({ used, className }: { used: number; className?: stri
 
 export function FloorGlyph({ floor, className }: { floor: number; className?: string }) {
   return (
-    <span className={cn("relative inline-grid size-9 place-items-center rounded-xl bg-primary text-primary-fg", className)}>
-      <svg viewBox="0 0 24 24" className="absolute inset-0 m-auto size-6 opacity-25" aria-hidden>
-        <path d="M3 20h5v-5h5v-5h5V5h3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+    <span className={cn("relative inline-grid size-10 place-items-center overflow-hidden rounded-lg border-[1.5px] border-fg bg-primary text-primary-fg", className)}>
+      <svg viewBox="0 0 24 24" className="absolute -bottom-0.5 -right-0.5 size-7 opacity-30" aria-hidden>
+        <path d="M2 22h6v-6h6v-6h6V4h4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="miter" />
       </svg>
-      <span className="relative text-sm font-extrabold tabular-nums">{floor}</span>
+      <span className="relative font-display text-base font-bold tabular-nums">{floor}</span>
     </span>
   );
 }

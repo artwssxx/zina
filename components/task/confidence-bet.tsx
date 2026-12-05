@@ -20,13 +20,13 @@ export function ConfidenceBet({ value, onChange, disabled }: { value?: Confidenc
             disabled={disabled}
             onClick={() => onChange(c)}
             className={cn(
-              "flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-bold transition-all",
-              value === c ? "border-primary bg-primary-soft text-primary" : "border-line bg-card text-fg-muted hover:bg-bg-soft",
+              "flex h-12 items-center justify-center gap-2 rounded-lg border-[1.5px] text-sm font-bold transition-all duration-150",
+              value === c ? "border-fg bg-fg text-bg -translate-y-0.5 shadow-[3px_3px_0_0_var(--primary)]" : "border-line-strong bg-card text-fg-muted hover:border-fg hover:text-fg",
             )}
           >
             <span className="flex items-end gap-0.5" aria-hidden>
               {[1, 2, 3].map((k) => (
-                <span key={k} className={cn("w-1.5 rounded-sm", k <= c ? (value === c ? "bg-primary" : "bg-fg-faint") : "bg-line-strong")} style={{ height: 4 + k * 4 }} />
+                <span key={k} className={cn("w-1.5 rounded-sm", k <= c ? (value === c ? "bg-accent" : "bg-fg-faint") : "bg-line-strong")} style={{ height: 4 + k * 4 }} />
               ))}
             </span>
             {t(`confidence.levels.${c}`)}

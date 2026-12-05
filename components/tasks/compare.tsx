@@ -72,7 +72,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
         </div>
         <p className="mb-3 text-xs text-fg-muted">{t("compare.tableHint")}</p>
 
-        <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-soft">
+        <div className="overflow-hidden rounded-xl border-[1.5px] border-line-strong bg-card">
           {/* header (tablet+) */}
           <div className="hidden grid-cols-[minmax(9rem,0.8fr)_1fr_1fr_2.5rem] gap-3 border-b border-line bg-bg-soft px-4 py-2.5 text-xs font-bold text-fg-muted md:grid">
             <span>{t("compare.criterion")}</span>

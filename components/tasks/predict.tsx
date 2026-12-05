@@ -41,7 +41,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
   return (
     <div className="space-y-4">
       {(setup || question) && (
-        <div className="rounded-2xl border border-line bg-bg-soft px-4 py-3.5 sm:px-5">
+        <div className="rounded-xl border-[1.5px] border-line-strong bg-bg-soft px-4 py-3.5 sm:px-5">
           {setup && <p className="text-[15px] leading-relaxed text-fg">{setup}</p>}
           {question && (
             <p className={cn("flex items-start gap-2 text-[15px] font-bold leading-snug", setup && "mt-2.5")}>
@@ -99,8 +99,8 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
       {/* phase 2 — reveal + explanation */}
       {locked ? (
         <section className="space-y-3" aria-labelledby={`${eid}-h`}>
-          <div className="animate-fade-up rounded-2xl border border-primary/30 bg-primary-soft/60 px-4 py-3.5 shadow-soft sm:px-5">
-            <p className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary">
+          <div className="animate-fade-up rounded-2xl border border-primary/30 bg-primary-soft/60 px-4 py-3.5  sm:px-5">
+            <p className="mb-1.5 flex items-center gap-2 font-mono text-[11px] font-bold uppercase text-primary">
               <Eye className="size-4" aria-hidden />
               {t("predict.revealTitle")}
             </p>

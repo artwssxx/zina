@@ -145,7 +145,7 @@ function View({ task, value, onChange, disabled, result }: TaskViewProps<A>) {
               <div
                 className={cn(
                   "flex min-h-14 flex-1 items-center gap-1 rounded-xl rounded-l-md border bg-card py-1.5 pl-1 pr-1.5 transition-[box-shadow,border-color]",
-                  dragging ? "border-primary shadow-lift ring-3 ring-primary/15" : "border-line-strong shadow-soft",
+                  dragging ? "border-primary shadow-[4px_4px_0_0_var(--step)] ring-3 ring-primary/15" : "border-line-strong ",
                 )}
               >
                 {!disabled && (

@@ -40,7 +40,7 @@ function View({ task, value, onChange, disabled, locale }: TaskViewProps<A>) {
       </label>
       <div
         className={cn(
-          "flex items-stretch overflow-hidden rounded-2xl border bg-card shadow-soft transition-[border-color,box-shadow]",
+          "flex items-stretch overflow-hidden rounded-2xl border bg-card  transition-[border-color,box-shadow]",
           "focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15",
           invalid ? "border-error/60" : "border-line-strong",
           disabled && "opacity-70",

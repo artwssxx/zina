@@ -39,18 +39,28 @@ function isActive(path: string, href: string) {
 function XpBar() {
   const t = useTranslations("common");
   const profile = useZina((s) => s.profile);
+  const filled = Math.floor(floorProgress(profile.xp) * 10);
   return (
-    <div className="flex items-center gap-3">
-      <FloorGlyph floor={profile.floor} />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between text-xs">
-          <span className="font-bold">{t("floor", { n: profile.floor })}</span>
-          <span className="tabular-nums text-fg-muted">
+    <div>
+      <div className="flex items-center gap-3">
+        <FloorGlyph floor={profile.floor} />
+        <div className="min-w-0 flex-1 leading-tight">
+          <p className="text-sm font-bold">{t("floor", { n: profile.floor })}</p>
+          <p className="font-mono text-[11px] tabular-nums text-fg-muted">
             {profile.xp % XP_PER_FLOOR}/{XP_PER_FLOOR} XP
-          </span>
+          </p>
         </div>
-        <Progress value={floorProgress(profile.xp)} tone="accent" className="mt-1.5 h-1.5" />
       </div>
+      <div className="mt-3 flex items-end gap-[3px]" aria-hidden>
+        {Array.from({ length: 10 }, (_, i) => (
+          <span
+            key={i}
+            className={cn("flex-1 rounded-[2px] transition-colors duration-500", i < filled ? "bg-accent" : "bg-fg/10")}
+            style={{ height: 4 + i * 1.2 }}
+          />
+        ))}
+      </div>
+      <Progress value={floorProgress(profile.xp)} tone="accent" className="sr-only" />
     </div>
   );
 }
@@ -60,7 +70,7 @@ function Streak() {
   const streak = useZina((s) => s.profile.streak);
   return (
     <span
-      className={cn("inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-sm font-bold tabular-nums", streak ? "bg-accent-soft text-[#9a5b00] dark:text-accent" : "text-fg-faint")}
+      className={cn("inline-flex h-9 items-center gap-1 rounded-lg border-[1.5px] px-2.5 font-mono text-sm font-bold tabular-nums", streak ? "border-fg bg-accent text-accent-fg dark:text-[#2b1f00]" : "border-line-strong text-fg-faint")}
       title={t("streakTitle", { n: streak })}
     >
       <Flame className="size-4" /> {streak}
@@ -75,7 +85,7 @@ function GuestBanner() {
   useEffect(() => setHidden(sessionStorage.getItem("zina-guest-ok") === "1"), []);
   if (hidden || authStatus === "signed_in" || authStatus === "loading") return null;
   return (
-    <div className="flex items-center gap-2 border-b border-line bg-info-soft px-4 py-2 text-xs text-fg md:text-sm">
+    <div className="flex items-center gap-2 border-b-[1.5px] border-fg/10 bg-info-soft px-4 py-2 text-xs text-fg md:text-sm">
       <Info className="size-4 shrink-0 text-info" />
       <span className="flex-1">{t("guestBanner")}</span>
       <button
@@ -101,7 +111,7 @@ function CourseList() {
   if (!courses.length) return null;
   return (
     <div className="mt-6">
-      <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wide text-fg-faint">{t("myCourses")}</p>
+      <p className="mb-2 px-3 font-mono text-[11px] font-bold uppercase text-fg-faint">{t("myCourses")}</p>
       <div className="space-y-0.5">
         {courses.slice(0, 8).map((c) => {
           const meta = SUBJECT_META[c.subject] ?? SUBJECT_META.other;
@@ -113,7 +123,7 @@ function CourseList() {
               href={`/app/course/${c.id}`}
               className={cn(
                 "flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors",
-                active ? "bg-bg-soft font-semibold text-fg" : "text-fg-muted hover:bg-bg-soft hover:text-fg",
+                active ? "bg-fg/[0.07] font-semibold text-fg" : "text-fg-muted hover:bg-fg/[0.05] hover:text-fg",
               )}
             >
               <Icon className="size-4 shrink-0" style={{ color: meta.ink }} />
@@ -138,22 +148,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[264px_1fr]">
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-bg px-3 py-5 md:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r-[1.5px] border-fg/10 bg-bg px-3 py-5 md:flex">
         <Link href="/" className="px-3">
           <Logo />
         </Link>
-        <div className="mt-6 rounded-2xl border border-line bg-bg-soft p-3">{hydrated ? <XpBar /> : <Skeleton className="h-9" />}</div>
+        <div className="mt-6 rounded-xl border-[1.5px] border-fg bg-card p-3 shadow-[3px_3px_0_0_var(--step)]">{hydrated ? <XpBar /> : <Skeleton className="h-14" />}</div>
         <nav className="mt-5 space-y-0.5 overflow-y-auto scrollbar-thin">
           {NAV.map(({ href, key, icon: Icon }) => (
             <Link
               key={href}
               href={href}
               className={cn(
-                "flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-semibold transition-colors",
-                isActive(path, href) ? "bg-primary-soft text-primary" : "text-fg-muted hover:bg-bg-soft hover:text-fg",
+                "group relative flex h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-150",
+                isActive(path, href) ? "bg-fg text-bg" : "text-fg-muted hover:translate-x-0.5 hover:bg-fg/[0.06] hover:text-fg",
               )}
             >
-              <Icon className="size-5" />
+              <Icon className={cn("size-5", isActive(path, href) && "text-accent")} />
               {t(`nav.${key}`)}
             </Link>
           ))}
@@ -166,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-line bg-bg/85 px-4 backdrop-blur md:h-16 md:px-8">
+        <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b-[1.5px] border-fg/10 bg-bg px-4 md:h-16 md:px-8">
           <Link href="/app" className="md:hidden">
             <Logo className="[&_span:last-child]:text-lg" />
           </Link>
@@ -174,7 +184,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {hydrated && <CloudBadge />}
           {hydrated && <Streak />}
           {hydrated && (
-            <span className="hidden items-center gap-1 rounded-xl bg-bg-soft px-2.5 py-1.5 text-sm font-bold tabular-nums md:inline-flex">
+            <span className="hidden h-9 items-center gap-1.5 rounded-lg border-[1.5px] border-line-strong px-2.5 font-mono text-sm font-bold tabular-nums md:inline-flex">
               <BookOpenCheck className="size-4 text-primary" />
               <TodayCount />
             </span>
@@ -186,16 +196,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
         <GuestBanner />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 md:px-8 md:pb-12 md:pt-8">
-          {hydrated ? children : <PageSkeleton />}
+          {hydrated ? (
+            <div key={path} className="page-enter">
+              {children}
+            </div>
+          ) : (
+            <PageSkeleton />
+          )}
         </main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t-[1.5px] border-fg bg-bg pb-[env(safe-area-inset-bottom)] md:hidden">
         {NAV.filter((n) => (MOBILE_NAV as readonly string[]).includes(n.key)).map(({ href, key, icon: Icon }) => (
           <Link
             key={href}
             href={href}
-            className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold", isActive(path, href) ? "text-primary" : "text-fg-muted")}
+            className={cn(
+              "relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold",
+              isActive(path, href) ? "text-fg after:absolute after:inset-x-5 after:top-0 after:h-[3px] after:rounded-b after:bg-accent" : "text-fg-muted",
+            )}
           >
             <Icon className="size-5" />
             {t(`navShort.${key}`)}

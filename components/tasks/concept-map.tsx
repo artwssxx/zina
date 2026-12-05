@@ -163,7 +163,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
       {/* canvas */}
       <div
         ref={wrapRef}
-        className="bg-grid relative h-[340px] touch-manipulation overflow-hidden rounded-2xl border border-line bg-bg-soft sm:h-[400px]"
+        className="bg-grid relative h-[340px] touch-manipulation overflow-hidden rounded-xl border-[1.5px] border-line-strong bg-bg-soft sm:h-[400px]"
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             setFrom(null);
@@ -230,7 +230,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
                 disabled={disabled}
                 onClick={() => openDraft({ from: nodes.indexOf(e.from), to: nodes.indexOf(e.to), label: e.label, edit: k })}
                 className={cn(
-                  "absolute z-10 max-w-[7.5rem] -translate-x-1/2 -translate-y-1/2 truncate rounded-full border bg-card px-2 py-0.5 text-[11px] font-semibold leading-4 shadow-soft transition-colors disabled:cursor-default",
+                  "absolute z-10 max-w-[7.5rem] -translate-x-1/2 -translate-y-1/2 truncate rounded-full border bg-card px-2 py-0.5 text-[11px] font-semibold leading-4  transition-colors disabled:cursor-default",
                   draft?.edit === k ? "border-primary text-primary" : "border-line text-fg-muted hover:border-primary/50 hover:text-fg",
                 )}
                 style={{ left: g.mid.x, top: g.mid.y }}
@@ -258,10 +258,10 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
               onClick={() => clickNode(i)}
               aria-pressed={isFrom}
               className={cn(
-                "absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-xl border px-2.5 py-2 text-center text-[13px] font-semibold leading-tight shadow-soft transition-[background-color,border-color,box-shadow,opacity] duration-150 disabled:cursor-default sm:text-sm",
+                "absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-xl border px-2.5 py-2 text-center text-[13px] font-semibold leading-tight  transition-[background-color,border-color,box-shadow,opacity] duration-150 disabled:cursor-default sm:text-sm",
                 ready ? "opacity-100" : "opacity-0",
                 isFrom
-                  ? "border-primary bg-primary text-primary-fg shadow-lift ring-4 ring-primary/20"
+                  ? "border-primary bg-primary text-primary-fg shadow-[4px_4px_0_0_var(--step)] ring-4 ring-primary/20"
                   : inDraft
                     ? "border-primary bg-primary-soft text-fg ring-3 ring-primary/15"
                     : linked
@@ -278,7 +278,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
 
       {/* link editor ("popover" under the canvas — comfortable on phones) */}
       {draft && !disabled && (
-        <div className="animate-fade-up rounded-2xl border border-primary/40 bg-card p-3.5 shadow-lift" role="dialog" aria-label={t("concept_map.nameLink")}>
+        <div className="animate-fade-up rounded-2xl border border-primary/40 bg-card p-3.5 shadow-[4px_4px_0_0_var(--step)]" role="dialog" aria-label={t("concept_map.nameLink")}>
           <div className="mb-2.5 flex flex-wrap items-center gap-1.5 text-sm font-semibold">
             <span className="rounded-lg bg-bg-soft px-2 py-1">{nodes[draft.from]}</span>
             <ArrowRight className="size-4 text-primary" aria-hidden />

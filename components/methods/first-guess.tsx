@@ -15,7 +15,7 @@ export function FirstGuess({ concept, onDone }: { concept: Concept; onDone: () =
   const [text, setText] = useState("");
   const setNotes = useZina((s) => s.setNotes);
   return (
-    <div className="rounded-2xl border border-accent/50 bg-accent-soft/60 p-5">
+    <div className="tile-pattern rounded-xl border-[1.5px] border-fg bg-accent-soft p-5 shadow-[4px_4px_0_0_var(--step)] animate-rise">
       <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#7a5600] dark:text-accent">
         <Lightbulb className="size-4" /> {t("firstGuess.badge")}
       </div>

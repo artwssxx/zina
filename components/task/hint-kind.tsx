@@ -25,7 +25,7 @@ export function HintKindLabel({ kind, className }: { kind: HintKind; className?:
   const t = useTranslations("hints");
   const Icon = HINT_ICONS[kind] ?? CircleHelp;
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary", className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-md border-[1.5px] border-primary/40 bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary", className)}>
       <Icon className="size-3.5" />
       {t(`kinds.${kind}`)}
     </span>

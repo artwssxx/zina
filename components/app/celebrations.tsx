@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, Flag, Sparkles, Target } from "lucide-react";
+import { ArrowUpRight, Award, Flag, Target } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { useZina, type Celebration } from "@/lib/store";
@@ -16,14 +16,14 @@ function Toast({ c }: { c: Celebration }) {
   }, [c, pop]);
   if (c.type === "xp")
     return (
-      <div className="animate-pop rounded-full bg-accent px-4 py-2 text-sm font-extrabold text-[#3d2c00] shadow-lift tabular-nums">
+      <div className="animate-pop rounded-lg border-[1.5px] border-fg bg-accent px-4 py-2 font-display text-sm font-bold text-[#2b1f00] shadow-[3px_3px_0_0_var(--step)] tabular-nums">
         +{c.amount} XP
       </div>
     );
   if (c.type === "badge")
     return (
-      <div className="flex animate-fade-up items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 shadow-lift">
-        <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-[#7a5600] dark:text-accent"><Award className="size-5" /></span>
+      <div className="flex animate-fade-up items-center gap-3 rounded-xl border-[1.5px] border-fg bg-card px-4 py-3 shadow-[4px_4px_0_0_var(--step)]">
+        <span className="grid size-9 place-items-center rounded-lg border-[1.5px] border-fg bg-accent text-[#2b1f00]"><Award className="size-5" /></span>
         <div>
           <p className="text-xs font-semibold text-fg-muted">{t("newBadge")}</p>
           <p className="font-bold">{t(`badges.${c.key}.name`)}</p>
@@ -32,8 +32,8 @@ function Toast({ c }: { c: Celebration }) {
     );
   if (c.type === "quest")
     return (
-      <div className="flex animate-fade-up items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 shadow-lift">
-        <span className="grid size-9 place-items-center rounded-xl bg-primary-soft text-primary"><Flag className="size-5" /></span>
+      <div className="flex animate-fade-up items-center gap-3 rounded-xl border-[1.5px] border-fg bg-card px-4 py-3 shadow-[4px_4px_0_0_var(--step)]">
+        <span className="grid size-9 place-items-center rounded-lg border-[1.5px] border-fg bg-primary text-primary-fg"><Flag className="size-5" /></span>
         <div>
           <p className="text-xs font-semibold text-fg-muted">{t("questDone")}</p>
           <p className="font-bold">{t(`quests.${c.key}`, { n: 1 })}</p>
@@ -42,8 +42,8 @@ function Toast({ c }: { c: Celebration }) {
     );
   if (c.type === "goal")
     return (
-      <div className="flex animate-fade-up items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 shadow-lift">
-        <span className="grid size-9 place-items-center rounded-xl bg-primary-soft text-primary"><Target className="size-5" /></span>
+      <div className="flex animate-fade-up items-center gap-3 rounded-xl border-[1.5px] border-fg bg-card px-4 py-3 shadow-[4px_4px_0_0_var(--step)]">
+        <span className="grid size-9 place-items-center rounded-lg border-[1.5px] border-fg bg-primary text-primary-fg"><Target className="size-5" /></span>
         <p className="font-bold">{t("goalDone")}</p>
       </div>
     );
@@ -55,12 +55,12 @@ function FloorUp({ c }: { c: Extract<Celebration, { type: "floor" }> }) {
   const pop = useZina((s) => s.popCelebration);
   return (
     <div className="fixed inset-0 z-[70] grid place-items-center bg-bg/70 p-6 backdrop-blur-sm" role="dialog" aria-modal>
-      <div className="w-full max-w-sm animate-pop rounded-3xl border border-line bg-card p-8 text-center shadow-lift">
+      <div className="tile-pattern w-full max-w-sm animate-pop rounded-2xl border-[1.5px] border-fg bg-card p-8 text-center shadow-[8px_8px_0_0_var(--step)]">
         <div className="relative mx-auto mb-6 h-36 w-48">
           {[0, 1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="absolute rounded-md bg-accent animate-step-in"
+              className="absolute rounded-[4px] border-[1.5px] border-fg bg-accent animate-step-in"
               style={{ left: i * 34, bottom: 0, width: 32, height: 22 + i * 26, animationDelay: `${i * 90}ms`, opacity: 0.35 + i * 0.16 }}
             />
           ))}
@@ -68,11 +68,11 @@ function FloorUp({ c }: { c: Extract<Celebration, { type: "floor" }> }) {
             <LogoMark className="size-7" />
           </div>
         </div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t("floorUp")}</p>
-        <p className="mt-1 text-4xl font-extrabold">{t("floorN", { n: c.floor })}</p>
+        <p className="font-mono text-xs font-bold uppercase text-primary">{t("floorUp")}</p>
+        <p className="mt-1 font-display text-4xl font-bold">{t("floorN", { n: c.floor })}</p>
         <p className="mt-2 text-fg-muted">{t("floorUpBody")}</p>
         <Button className="mt-6 w-full" onClick={() => pop(c.id)}>
-          <Sparkles /> {t("continue")}
+          <ArrowUpRight /> {t("continue")}
         </Button>
       </div>
     </div>

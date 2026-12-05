@@ -49,7 +49,7 @@ export function ReverseQuestion({ concept }: { concept: Concept }) {
   return (
     <div>
       <div className="mb-3 flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-info-soft text-info"><Repeat2 className="size-5" /></span>
+        <Repeat2 className="size-6 shrink-0 text-info" />
         <div>
           <p className="font-bold">{t("reverse.title")}</p>
           <p className="text-sm text-fg-muted">{t("reverse.body")}</p>
@@ -72,7 +72,7 @@ export function ReverseQuestion({ concept }: { concept: Concept }) {
                 key={l}
                 className={cn(
                   "flex-1 rounded-lg px-2 py-1.5 text-center text-xs font-bold",
-                  levels.indexOf(l) <= levels.indexOf(res.level) ? "bg-accent text-[#3d2c00]" : "bg-bg-sunk text-fg-faint",
+                  levels.indexOf(l) <= levels.indexOf(res.level) ? "border-[1.5px] border-fg bg-accent text-[#2b1f00] animate-step-in" : "border-[1.5px] border-line-strong text-fg-faint",
                 )}
               >
                 {t(`reverse.levels.${l}`)}

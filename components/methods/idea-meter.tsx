@@ -25,7 +25,7 @@ export function IdeaMeter({
   const t = useTranslations("methods");
   const done = points.filter((p) => confirmed.includes(p.id)).length;
   return (
-    <div className={cn("rounded-2xl border border-line bg-bg-soft p-3", className)}>
+    <div className={cn("rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-3", className)}>
       <div className="mb-2 flex items-center justify-between text-xs font-semibold text-fg-muted">
         <span>{t("ideaMeter.title")}</span>
         <span className="tabular-nums">{t("ideaMeter.count", { done, total: points.length })}</span>
@@ -39,7 +39,7 @@ export function IdeaMeter({
               <div
                 className={cn(
                   "rounded-md transition-all duration-500",
-                  ok ? "bg-accent" : warm ? "bg-primary/45" : "bg-bg-sunk border border-line",
+                  ok ? "bg-accent border-[1.5px] border-fg" : warm ? "bg-primary/45 border-[1.5px] border-primary" : "border-[1.5px] border-dashed border-line-strong",
                 )}
                 style={{ height: 10 + (i + 1) * (compact ? 5 : 8) }}
               />
@@ -57,7 +57,7 @@ export function IdeaMeter({
                 <span
                   className={cn(
                     "mt-0.5 grid size-5 shrink-0 place-items-center rounded-md text-[10px] font-bold",
-                    ok ? "bg-accent text-[#3d2c00]" : warm ? "bg-primary-soft text-primary" : "bg-bg-sunk text-fg-faint",
+                    ok ? "border-[1.5px] border-fg bg-accent text-[#2b1f00]" : warm ? "bg-primary-soft text-primary" : "bg-bg-sunk text-fg-faint",
                   )}
                 >
                   {ok ? <Check className="size-3" strokeWidth={3} /> : i + 1}

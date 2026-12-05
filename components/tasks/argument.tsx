@@ -8,7 +8,7 @@ type A = { thesis: string; reasons: [string, string]; evidence: string };
 
 function Part({ n, label, hint, children }: { n: string; label: string; hint: string; children: React.ReactNode }) {
   return (
-    <div className="relative rounded-2xl border border-line bg-card p-3 pl-12 shadow-soft">
+    <div className="relative rounded-xl border-[1.5px] border-line-strong bg-card p-3 pl-12 ">
       <span className="absolute left-3 top-3 grid size-7 place-items-center rounded-lg bg-primary-soft text-xs font-extrabold text-primary">{n}</span>
       <p className="text-sm font-bold">{label}</p>
       <p className="mb-2 text-xs text-fg-muted">{hint}</p>

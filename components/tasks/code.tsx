@@ -140,7 +140,7 @@ function TestTable({ fn, results, stale }: { fn: string; results: CodeRunResult 
   const fatal = "fatal" in results ? results.fatal : undefined;
   const stdout = "stdout" in results ? results.stdout : undefined;
   return (
-    <div className={cn("rounded-2xl border border-line bg-card p-4 shadow-soft transition-opacity", stale && "opacity-60")}>
+    <div className={cn("rounded-xl border-[1.5px] border-line-strong bg-card p-4 transition-opacity", stale && "opacity-60")}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-sm font-bold">
           <FlaskConical className="size-4 text-primary" aria-hidden />
@@ -267,7 +267,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
 
   return (
     <div className="space-y-3">
-      <div className="overflow-hidden rounded-2xl border border-line-strong shadow-soft focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
+      <div className="overflow-hidden rounded-2xl border border-line-strong  focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
         <div className="flex items-center gap-2 border-b border-line bg-card px-3 py-2">
           <span className="flex gap-1" aria-hidden>
             <span className="size-2.5 rounded-full bg-line-strong" />

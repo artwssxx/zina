@@ -68,8 +68,8 @@ export function ExplainMenu({ course, concept, defaultOpen = false }: { course: 
               type="button"
               onClick={() => load(m)}
               className={cn(
-                "flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-semibold transition-colors",
-                mode === m ? "border-primary bg-primary-soft text-primary" : "border-line bg-card hover:bg-bg-soft",
+                "flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-3 py-2 text-left text-sm font-semibold transition-colors",
+                mode === m ? "border-fg bg-fg text-bg" : "border-line-strong bg-card hover:border-fg",
               )}
             >
               <Icon className="size-4 shrink-0" />
@@ -79,9 +79,9 @@ export function ExplainMenu({ course, concept, defaultOpen = false }: { course: 
         })}
       </div>
       {mode && (
-        <div className="mt-4 rounded-2xl border border-line bg-card p-4 shadow-soft animate-fade-up md:p-5">
+        <div className="mt-4 rounded-xl border-[1.5px] border-line-strong bg-card p-4 animate-fade-up md:p-5">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t(`modes.${mode}`)}</span>
+            <span className="font-mono text-[11px] font-bold uppercase text-fg-faint">{t(`modes.${mode}`)}</span>
             <Button variant="ghost" size="icon-sm" aria-label="close" onClick={() => setMode(null)}>
               <X />
             </Button>
@@ -99,7 +99,7 @@ export function ExplainMenu({ course, concept, defaultOpen = false }: { course: 
             <>
               <Markdown>{data.content}</Markdown>
               <div className="mt-5 border-t border-line pt-4">
-                <p className="mb-1 text-xs font-bold uppercase tracking-wide text-primary">{t("nowYou")}</p>
+                <p className="mb-1 font-mono text-[11px] font-bold uppercase text-primary">{t("nowYou")}</p>
                 <p className="mb-3 font-semibold">{data.check_question}</p>
                 {doneFor[key] ? (
                   <p className="text-sm font-semibold text-primary">{t("accepted")}</p>

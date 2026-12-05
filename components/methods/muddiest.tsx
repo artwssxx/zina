@@ -17,7 +17,7 @@ export function Muddiest({ conceptId }: { conceptId: string }) {
   return (
     <div>
       <div className="mb-3 flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-bg-sunk text-fg-muted"><CloudFog className="size-5" /></span>
+        <CloudFog className="size-6 shrink-0 text-fg-faint" />
         <div>
           <p className="font-bold">{t("muddiest.title")}</p>
           <p className="text-sm text-fg-muted">{t("muddiest.body")}</p>

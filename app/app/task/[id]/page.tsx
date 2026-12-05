@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Baby, BrainCircuit, CheckCircle2, CircleDot, ListChecks, MessageCircleQuestion, Search, Sparkles, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, Baby, BrainCircuit, CheckCircle2, CircleDot, ListChecks, MessageCircleQuestion, Search, ThumbsUp, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -155,7 +155,7 @@ export default function TaskPage() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
         <div className="min-w-0 space-y-5">
-          <section className="rounded-3xl border border-line bg-card p-5 shadow-soft md:p-7">
+          <section className="rounded-2xl border-[1.5px] border-fg bg-card p-5 shadow-[6px_6px_0_0_var(--step)] md:p-7">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <Chip tone={thinking ? "primary" : "neutral"}>
                 {thinking ? <BrainCircuit /> : <ListChecks />} {tt(`names.${task.type}`)}
@@ -209,7 +209,7 @@ export default function TaskPage() {
           </section>
 
           {result && (
-            <section ref={resultRef} className={cn("rounded-3xl border p-5 shadow-soft animate-fade-up md:p-6", result.correct ? "border-accent/60 bg-accent-soft/40" : "border-line bg-card")}>
+            <section ref={resultRef} className={cn("rounded-2xl border-[1.5px] p-5 animate-rise md:p-6", result.correct ? "border-fg bg-accent-soft shadow-[6px_6px_0_0_var(--step)]" : "border-line-strong bg-card")}>
               {result.own_words_violation ? (
                 <div className="flex gap-3">
                   <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#9a5b00] dark:text-accent" />
@@ -218,12 +218,12 @@ export default function TaskPage() {
               ) : (
                 <>
                   <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-xl font-extrabold">{result.correct ? t("correctTitle") : t("almostTitle")}</p>
+                    <p className="font-display text-2xl font-bold">{result.correct ? t("correctTitle") : t("almostTitle")}</p>
                     {result.correct && xpGained > 0 && (
-                      <span className="animate-pop rounded-full bg-accent px-3 py-1 text-sm font-extrabold text-[#3d2c00]">+{xpGained} XP</span>
+                      <span className="animate-pop rounded-md border-[1.5px] border-fg bg-accent px-3 py-1 font-display text-sm font-bold text-[#2b1f00] shadow-[2px_2px_0_0_var(--step)]">+{xpGained} XP</span>
                     )}
                     {typeof result.total === "number" && (
-                      <span className="ml-auto text-sm font-bold tabular-nums text-fg-muted">{result.total}/{result.max}</span>
+                      <span className="ml-auto font-display text-3xl font-bold tabular-nums">{result.total}<span className="text-base text-fg-faint">/{result.max}</span></span>
                     )}
                   </div>
                   {!result.correct && <p className="mt-1 text-fg-muted">{t("almostBody")}</p>}
@@ -235,7 +235,7 @@ export default function TaskPage() {
                   {result.rubric_scores && <RubricBars scores={result.rubric_scores} className="mt-4" />}
                   {result.strongest_part && (
                     <div className="mt-4 flex gap-2.5 rounded-xl bg-primary-soft px-4 py-3 text-sm">
-                      <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <ThumbsUp className="mt-0.5 size-4 shrink-0 text-primary" />
                       <p><span className="font-bold">{t("strongest")}: </span>{result.strongest_part}</p>
                     </div>
                   )}
@@ -249,7 +249,7 @@ export default function TaskPage() {
                     <div className="mt-3 flex gap-2.5 rounded-xl border border-primary/25 px-4 py-3">
                       <MessageCircleQuestion className="mt-0.5 size-5 shrink-0 text-primary" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wide text-primary">{t("goDeeper")}</p>
+                        <p className="font-mono text-[11px] font-bold uppercase text-primary">{t("goDeeper")}</p>
                         <p className="font-semibold">{result.one_question_to_go_deeper}</p>
                       </div>
                     </div>

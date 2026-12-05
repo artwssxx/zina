@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, FileText, Landmark, Sparkles, ShieldCheck, Languages, Percent, Code2, Upload, X, Wand2 } from "lucide-react";
+import { ArrowRight, FileText, Landmark, MessageSquareText, ShieldCheck, Languages, Percent, Code2, Upload, X, Hammer } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 const SAMPLE_ICON: Record<SampleId, typeof Landmark> = {
   silk_road: Landmark,
-  prompting: Sparkles,
+  prompting: MessageSquareText,
   sources: ShieldCheck,
   present_perfect: Languages,
   percent: Percent,
@@ -36,8 +36,8 @@ function BuildingStairs({ stage }: { stage: number }) {
           <div
             key={s}
             className={cn(
-              "w-14 rounded-lg transition-all duration-700",
-              i < stage ? "bg-accent" : i === stage ? "animate-pulse bg-primary/70" : "bg-bg-sunk",
+              "w-14 rounded-md border-[1.5px] transition-all duration-700",
+              i < stage ? "border-fg bg-accent" : i === stage ? "animate-pulse border-fg bg-primary" : "border-line-strong",
             )}
             style={{ height: 28 + i * 28 }}
           />
@@ -135,7 +135,7 @@ export default function NewCoursePage() {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">{t("title")}</h1>
+        <h1 className="text-[32px] font-bold leading-[1.05] md:text-5xl">{t("title")}</h1>
         <p className="mt-2 max-w-2xl text-fg-muted">{t("subtitle")}</p>
       </div>
 
@@ -147,7 +147,7 @@ export default function NewCoursePage() {
           <span className="text-xs text-fg-faint">{t("samplesNote")}</span>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SAMPLES.map((s) => {
+          {SAMPLES.map((s, si) => {
             const meta = SUBJECT_META[s.subject];
             const Icon = SAMPLE_ICON[s.id];
             const has = !!existingSample(s.id);
@@ -156,10 +156,10 @@ export default function NewCoursePage() {
                 key={s.id}
                 type="button"
                 onClick={() => build({ sample: s.id })}
-                style={{ ["--tint" as string]: meta.tint, ["--tint-dark" as string]: meta.darkTint, ["--ink" as string]: meta.ink }}
-                className="group flex items-center gap-3 rounded-2xl border border-line bg-card p-3.5 text-left shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                style={{ ["--tint" as string]: meta.tint, ["--tint-dark" as string]: meta.darkTint, ["--ink" as string]: meta.ink, animationDelay: `${si * 60}ms` }}
+                className="step-card group flex items-center gap-3 rounded-xl bg-card p-3.5 text-left animate-fade-up"
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--tint)] text-[var(--ink)] dark:bg-[var(--tint-dark)]">
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg border-[1.5px] border-fg bg-[var(--tint)] text-[var(--ink)] dark:bg-[var(--tint-dark)]">
                   <Icon className="size-5" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -173,7 +173,7 @@ export default function NewCoursePage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-line bg-card p-5 shadow-soft md:p-7">
+      <section className="rounded-2xl border-[1.5px] border-fg bg-card p-5 shadow-[6px_6px_0_0_var(--step)] md:p-7">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-bold">{t("ownTitle")}</h2>
           <div className="flex items-center gap-2 text-sm text-fg-muted">
@@ -183,7 +183,7 @@ export default function NewCoursePage() {
         </div>
 
         {file ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-line bg-bg-soft p-4">
+          <div className="flex items-center gap-3 rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-4">
             <FileText className="size-8 text-primary" />
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{file.name}</p>
@@ -246,7 +246,7 @@ export default function NewCoursePage() {
             <Upload /> {t("upload")}
           </Button>
           <Button size="lg" onClick={() => build()} disabled={!file && text.trim().length < 1}>
-            <Wand2 /> {t("build")}
+            <Hammer /> {t("build")}
           </Button>
         </div>
         <p className="mt-3 text-xs text-fg-faint">{t("languageNote", { lang: localeNames[locale] })}</p>

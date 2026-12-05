@@ -86,7 +86,7 @@ export function HintLadder({
   const priorAi = shown.map((h) => h.text);
 
   return (
-    <div className="rounded-2xl border border-line bg-card p-4 shadow-soft md:p-5">
+    <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-4 md:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <p className="font-bold">{t("title")}</p>

@@ -21,7 +21,7 @@ function Field({ k, icon: Icon, value, disabled, onChange }: { k: Key; icon: Luc
   const t = useTranslations("types");
   const id = useId();
   return (
-    <div className="rounded-2xl border border-line bg-card p-3.5 shadow-soft">
+    <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-3.5">
       <label htmlFor={id} className="flex items-center gap-2 text-sm font-bold">
         <span className="grid size-7 place-items-center rounded-lg bg-primary-soft text-primary">
           <Icon className="size-4" aria-hidden />
@@ -45,9 +45,9 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
 
   return (
     <div className="space-y-4">
-      <figure className="relative overflow-hidden rounded-2xl border border-line border-l-4 border-l-accent bg-bg-soft px-5 py-4 shadow-soft sm:px-6 sm:py-5">
+      <figure className="relative overflow-hidden rounded-2xl border border-line border-l-4 border-l-accent bg-bg-soft px-5 py-4  sm:px-6 sm:py-5">
         <Quote className="absolute right-4 top-3 size-10 text-line-strong" aria-hidden />
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-faint">{t("source_analysis.source")}</p>
+        <p className="mb-2 font-mono text-[11px] font-bold uppercase text-fg-faint">{t("source_analysis.source")}</p>
         <blockquote className="relative whitespace-pre-line font-serif text-[16.5px] leading-relaxed text-fg">{source}</blockquote>
         <figcaption className="mt-3 text-sm text-fg-muted">— {attribution || t("source_analysis.unknownAttribution")}</figcaption>
       </figure>

@@ -3,54 +3,59 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Zina identity — «Ступени».
+ * Warm paper, deep ink, emerald + saffron, lapis from Samarkand tiles.
+ * Shapes are blocky (small radii), important things stand on a hard ink "step" shadow and press down when clicked.
+ */
 :root {
-  --bg: #ffffff;
-  --bg-soft: #f5f8f6;
-  --bg-sunk: #eef3f0;
-  --card: #ffffff;
-  --fg: #13201c;
-  --fg-muted: #55665f;
-  --fg-faint: #8a9a93;
-  --line: #e2e9e5;
-  --line-strong: #cbd7d1;
-  --primary: #0e7c66;
-  --primary-strong: #0a6553;
-  --primary-soft: #e3f3ee;
-  --primary-fg: #ffffff;
-  --accent: #ffc83d;
-  --accent-soft: #fff4d6;
-  --accent-fg: #3d2c00;
-  --error: #ff6b5a;
-  --error-soft: #ffece9;
-  --info: #3b82c4;
-  --info-soft: #e6f0fa;
-  --shadow-color: 160 30% 20%;
-  --ring: #0e7c66;
+  --bg: #f4f0e6;
+  --bg-soft: #ece6d8;
+  --bg-sunk: #e4ddcc;
+  --card: #fffcf5;
+  --fg: #16201b;
+  --fg-muted: #4f5a53;
+  --fg-faint: #858c85;
+  --line: #ddd5c4;
+  --line-strong: #c4baa5;
+  --primary: #0f6e57;
+  --primary-strong: #0a5443;
+  --primary-soft: #dcebdf;
+  --primary-fg: #fffcf5;
+  --accent: #ffc23d;
+  --accent-soft: #fbe8b5;
+  --accent-fg: #2b1f00;
+  --error: #d4512a;
+  --error-soft: #f7dccf;
+  --info: #2e5bba;
+  --info-soft: #dde4f3;
+  --step: #16201b;
+  --ring: #0f6e57;
 }
 
 .dark {
-  --bg: #0f1412;
-  --bg-soft: #141b18;
-  --bg-sunk: #0b0f0d;
-  --card: #161e1b;
-  --fg: #e8f0ec;
-  --fg-muted: #a5b5ad;
-  --fg-faint: #6f8079;
-  --line: #24302b;
-  --line-strong: #31403a;
-  --primary: #22a689;
-  --primary-strong: #34c3a3;
-  --primary-soft: #133029;
-  --primary-fg: #04130f;
-  --accent: #ffc83d;
-  --accent-soft: #3a2f12;
+  --bg: #111613;
+  --bg-soft: #171d19;
+  --bg-sunk: #0c100e;
+  --card: #1a211d;
+  --fg: #efeadf;
+  --fg-muted: #a9b2aa;
+  --fg-faint: #737d75;
+  --line: #29322d;
+  --line-strong: #3a453f;
+  --primary: #3fb58f;
+  --primary-strong: #5ccba6;
+  --primary-soft: #16302a;
+  --primary-fg: #0c1410;
+  --accent: #ffc23d;
+  --accent-soft: #3b3014;
   --accent-fg: #fff4d6;
-  --error: #ff7d6e;
-  --error-soft: #3a1d19;
-  --info: #6aa9e0;
-  --info-soft: #17293a;
-  --shadow-color: 160 40% 2%;
-  --ring: #34c3a3;
+  --error: #f07a55;
+  --error-soft: #3a1f17;
+  --info: #7c9cf0;
+  --info-soft: #18223a;
+  --step: #000000;
+  --ring: #5ccba6;
 }
 
 @theme inline {
@@ -74,16 +79,25 @@
   --color-error-soft: var(--error-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
+  --color-step: var(--step);
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-onest), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --radius-xl: 14px;
-  --radius-2xl: 20px;
-  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 4px 16px -4px hsl(var(--shadow-color) / 0.1);
-  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 12px 32px -8px hsl(var(--shadow-color) / 0.18);
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
+  --radius-3xl: 18px;
+  /* flat by default: depth comes from the hard "step" shadow, not from blur */
+  --shadow-soft: 0 1px 0 0 color-mix(in srgb, var(--fg) 6%, transparent);
+  --shadow-lift: 4px 4px 0 0 var(--step);
+  --shadow-step: 3px 3px 0 0 var(--step);
+  --shadow-step-lg: 6px 6px 0 0 var(--step);
+  --ease-step: cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-step-in: step-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-  --animate-fade-up: fade-up 320ms ease-out both;
+  --animate-fade-up: fade-up 360ms var(--ease-step) both;
   --animate-pop: pop 380ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
   --animate-glow: glow 1.6s ease-in-out infinite;
+  --animate-rise: rise 600ms var(--ease-step) both;
 }
 
 @keyframes step-in {
@@ -91,44 +105,110 @@
   to { transform: none; opacity: 1; }
 }
 @keyframes fade-up {
-  from { transform: translateY(8px); opacity: 0; }
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes rise {
+  from { transform: translateY(28px); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
 @keyframes pop {
   0% { transform: scale(0.6); opacity: 0; }
-  60% { transform: scale(1.08); opacity: 1; }
+  60% { transform: scale(1.06); opacity: 1; }
   100% { transform: scale(1); }
 }
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
   50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
 }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 @keyframes climb {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(var(--climb-x, 0), var(--climb-y, 0)); }
+  0%, 12% { transform: translate(0, 0); }
+  25%, 37% { transform: translate(var(--sx), calc(var(--sy) * -1)); }
+  50%, 62% { transform: translate(calc(var(--sx) * 2), calc(var(--sy) * -2)); }
+  75%, 100% { transform: translate(calc(var(--sx) * 3), calc(var(--sy) * -3)); }
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--accent) 55%, transparent);
-  color: var(--fg);
+/* paper grain — a quiet texture so the page doesn't look like a flat template */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+.dark body::before { mix-blend-mode: screen; opacity: 0.18; }
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+h1 { line-height: 1.08; }
+
+::selection { background: var(--accent); color: var(--accent-fg); }
 
 :focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 2.5px solid var(--ring);
   outline-offset: 2px;
-  border-radius: 10px;
+  border-radius: 6px;
 }
+
+/* the "step": a hard ink shadow, lifts on hover, presses on click */
+.step-card {
+  border: 1.5px solid var(--fg);
+  box-shadow: var(--shadow-step);
+  transition: transform 160ms var(--ease-step), box-shadow 160ms var(--ease-step);
+}
+a.step-card:hover, button.step-card:hover, .step-card.is-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--step);
+}
+a.step-card:active, button.step-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--step);
+}
+
+/* Samarkand-tile ornament (8-point star lattice), used sparingly */
+.tile-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230f6e57' stroke-opacity='.18' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 28h8M48 28h8M28 0v8M28 48v8'/%3E%3C/g%3E%3C/svg%3E");
+}
+.dark .tile-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%233fb58f' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 28h8M48 28h8M28 0v8M28 48v8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* stepped underline for key words */
+.step-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 100% 0.32em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.06em;
+}
+
+/* scroll reveal (see components/motion.tsx) */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 600ms var(--ease-step), transform 600ms var(--ease-step); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.page-enter { animation: page-in 320ms var(--ease-step) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -137,25 +217,26 @@ body {
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }
 
 /* Markdown content from AI (rendered via react-markdown, never raw HTML) */
 .prose-zina { line-height: 1.65; font-size: 1rem; }
 .prose-zina > * + * { margin-top: 0.75em; }
-.prose-zina h1, .prose-zina h2, .prose-zina h3 { font-weight: 700; line-height: 1.3; margin-top: 1.2em; }
+.prose-zina h1, .prose-zina h2, .prose-zina h3 { font-family: var(--font-sans); font-weight: 700; line-height: 1.3; margin-top: 1.2em; letter-spacing: 0; }
 .prose-zina h1 { font-size: 1.25rem; }
 .prose-zina h2 { font-size: 1.125rem; }
 .prose-zina h3 { font-size: 1rem; }
 .prose-zina ul { list-style: disc; padding-left: 1.25rem; }
 .prose-zina ol { list-style: decimal; padding-left: 1.25rem; }
 .prose-zina li + li { margin-top: 0.25em; }
-.prose-zina strong { font-weight: 650; }
-.prose-zina code { font-family: var(--font-mono); font-size: 0.875em; background: var(--bg-sunk); padding: 0.1em 0.35em; border-radius: 6px; }
-.prose-zina pre { background: var(--bg-sunk); padding: 0.9rem 1rem; border-radius: 12px; overflow-x: auto; }
+.prose-zina strong { font-weight: 650; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 45%, transparent) 62%); }
+.prose-zina code { font-family: var(--font-mono); font-size: 0.875em; background: var(--bg-sunk); padding: 0.1em 0.35em; border-radius: 4px; }
+.prose-zina pre { background: var(--bg-sunk); padding: 0.9rem 1rem; border-radius: 8px; overflow-x: auto; }
 .prose-zina pre code { background: none; padding: 0; }
 .prose-zina blockquote { border-left: 3px solid var(--accent); padding-left: 0.9rem; color: var(--fg-muted); }
 .prose-zina table { width: 100%; border-collapse: collapse; font-size: 0.925rem; display: block; overflow-x: auto; }
-.prose-zina th, .prose-zina td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.prose-zina th, .prose-zina td { border: 1px solid var(--line-strong); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
 .prose-zina th { background: var(--bg-soft); font-weight: 600; }
 .prose-zina a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .prose-zina .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }

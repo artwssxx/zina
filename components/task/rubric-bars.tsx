@@ -13,11 +13,11 @@ export function RubricBars({ scores, className }: { scores: RubricScores; classN
     <div className={cn("grid grid-cols-5 gap-2", className)}>
       {KEYS.map((k) => (
         <div key={k} className="text-center">
-          <div className="mx-auto flex h-14 w-full max-w-12 items-end justify-center gap-1 rounded-lg bg-bg-sunk p-1.5">
+          <div className="mx-auto flex h-14 w-full max-w-12 items-end justify-center gap-1 rounded-md border-[1.5px] border-line-strong bg-card p-1.5">
             {[1, 2].map((lv) => (
               <span
                 key={lv}
-                className={cn("w-3 rounded-sm transition-all duration-500", scores[k] >= lv ? "bg-accent" : "bg-line-strong/50")}
+                className={cn("w-3 rounded-sm transition-all duration-500", scores[k] >= lv ? "border-[1.5px] border-fg bg-accent" : "border-[1.5px] border-dashed border-line-strong")}
                 style={{ height: lv === 1 ? "50%" : "100%" }}
               />
             ))}

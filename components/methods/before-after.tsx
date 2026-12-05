@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Footprints } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -43,12 +43,12 @@ export function BeforeAfter({ concept }: { concept: Concept }) {
       <p className="mb-3 font-bold">{t("beforeAfter.title")}</p>
       <div className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr]">
         <div className="rounded-xl border border-line bg-bg-soft p-3.5">
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-fg-faint">{t("beforeAfter.before")}</p>
+          <p className="mb-1 font-mono text-[11px] font-bold uppercase text-fg-faint">{t("beforeAfter.before")}</p>
           <p className="text-sm">{notes.first_guess}</p>
         </div>
         <ArrowRight className="mx-auto hidden size-5 self-center text-accent md:block" />
         <div className="rounded-xl border border-primary/30 bg-primary-soft p-3.5">
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-primary">{t("beforeAfter.after")}</p>
+          <p className="mb-1 font-mono text-[11px] font-bold uppercase text-primary">{t("beforeAfter.after")}</p>
           <p className="text-sm">{notes.explain_back}</p>
         </div>
       </div>
@@ -59,7 +59,7 @@ export function BeforeAfter({ concept }: { concept: Concept }) {
         </div>
       ) : (
         <Button variant="secondary" size="sm" className="mt-3" onClick={reflect} loading={busy}>
-          <Sparkles /> {t("beforeAfter.reflect")}
+          <Footprints /> {t("beforeAfter.reflect")}
         </Button>
       )}
       {err && <AiErrorNote className="mt-3" code={err} onRetry={reflect} />}

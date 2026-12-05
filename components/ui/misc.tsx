@@ -11,7 +11,7 @@ export function Chip({
   ...props
 }: React.HTMLAttributes<HTMLSpanElement> & { tone?: "neutral" | "primary" | "accent" | "error" | "info" }) {
   const tones = {
-    neutral: "bg-bg-soft text-fg-muted border-line",
+    neutral: "bg-bg-soft text-fg-muted border-line-strong/60",
     primary: "bg-primary-soft text-primary border-transparent",
     accent: "bg-accent-soft text-[#7a5600] dark:text-accent border-transparent",
     error: "bg-error-soft text-error border-transparent",
@@ -19,7 +19,7 @@ export function Chip({
   };
   return (
     <span
-      className={cn("inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold [&_svg]:size-3.5", tones[tone], className)}
+      className={cn("inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-semibold [&_svg]:size-3.5", tones[tone], className)}
       {...props}
     />
   );
@@ -81,9 +81,9 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong px-6 py-12 text-center", className)}>
-      {icon && <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-primary-soft text-primary [&_svg]:size-7">{icon}</div>}
-      <h3 className="text-lg font-bold">{title}</h3>
+    <div className={cn("tile-pattern flex flex-col items-center justify-center rounded-2xl border-[1.5px] border-dashed border-line-strong px-6 py-12 text-center", className)}>
+      {icon && <div className="mb-4 grid size-14 place-items-center rounded-xl border-[1.5px] border-fg bg-accent text-accent-fg shadow-[3px_3px_0_0_var(--step)] [&_svg]:size-7">{icon}</div>}
+      <h3 className="font-display text-lg font-semibold">{title}</h3>
       {body && <p className="mt-1 max-w-md text-fg-muted">{body}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -104,7 +104,7 @@ export function Segmented<T extends string | number>({
   size?: "sm" | "md";
 }) {
   return (
-    <div className={cn("inline-flex rounded-xl border border-line bg-bg-soft p-1", className)} role="radiogroup">
+    <div className={cn("inline-flex rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-1", className)} role="radiogroup">
       {options.map((o) => (
         <button
           key={String(o.value)}
@@ -115,7 +115,7 @@ export function Segmented<T extends string | number>({
           className={cn(
             "rounded-lg px-3 font-semibold transition-colors",
             size === "sm" ? "h-8 text-xs" : "h-9 text-sm",
-            o.value === value ? "bg-card text-fg shadow-soft" : "text-fg-muted hover:text-fg",
+            o.value === value ? "bg-fg text-bg" : "text-fg-muted hover:text-fg",
           )}
         >
           {o.label}

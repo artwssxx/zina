@@ -46,10 +46,10 @@ export function HonestExit({ task, attempt, onClose, onReturn }: { task: Task; a
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-bg/70 backdrop-blur-sm md:items-center md:p-6" role="dialog" aria-modal>
-      <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-3xl border border-line bg-card shadow-lift md:rounded-3xl animate-fade-up">
+      <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-3xl border border-line bg-card shadow-[4px_4px_0_0_var(--step)] md:rounded-3xl animate-fade-up">
         <div className="flex items-center justify-between border-b border-line p-4 md:p-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#9a5b00] dark:text-accent">{t("exit.badge")}</p>
+            <p className="font-mono text-[11px] font-bold uppercase text-[#9a5b00] dark:text-accent">{t("exit.badge")}</p>
             <p className="text-lg font-bold">{t("exit.title")}</p>
           </div>
           <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="close">
@@ -68,7 +68,7 @@ export function HonestExit({ task, attempt, onClose, onReturn }: { task: Task; a
           {data && (
             <>
               <div className="mb-4 rounded-xl bg-bg-soft p-4">
-                <p className="mb-1 text-xs font-bold uppercase tracking-wide text-fg-faint">{t("exit.similar")}</p>
+                <p className="mb-1 font-mono text-[11px] font-bold uppercase text-fg-faint">{t("exit.similar")}</p>
                 <Markdown>{data.prompt}</Markdown>
               </div>
               <p className="mb-3 text-sm text-fg-muted">{t("exit.fadedNote")}</p>
@@ -105,7 +105,7 @@ export function HonestExit({ task, attempt, onClose, onReturn }: { task: Task; a
               </ol>
               {finished && (
                 <div className="mt-4 rounded-xl bg-accent-soft/70 p-4 animate-fade-up">
-                  <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[#7a5600] dark:text-accent">{t("exit.result")}</p>
+                  <p className="mb-1 font-mono text-[11px] font-bold uppercase text-[#7a5600] dark:text-accent">{t("exit.result")}</p>
                   <Markdown>{data.answer_summary}</Markdown>
                 </div>
               )}

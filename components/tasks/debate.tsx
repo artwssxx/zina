@@ -28,7 +28,7 @@ function ZinaBubble({ children, typing }: { children?: string; typing?: boolean 
   const t = useTranslations("types");
   return (
     <div className="flex items-end gap-2 pr-6 sm:pr-14">
-      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line bg-card shadow-soft" aria-hidden>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line bg-card " aria-hidden>
         <LogoMark className="size-5" />
       </span>
       <div className="min-w-0 rounded-2xl rounded-bl-md border border-line bg-bg-soft px-4 py-2.5 text-[15px]">
@@ -51,7 +51,7 @@ function UserBubble({ children, n }: { children: string; n: number }) {
   const t = useTranslations("types");
   return (
     <div className="flex justify-end pl-8 sm:pl-16">
-      <div className="min-w-0 rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-[15px] leading-relaxed text-primary-fg shadow-soft">
+      <div className="min-w-0 rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-[15px] leading-relaxed text-primary-fg ">
         <p className="mb-0.5 text-[11px] font-bold uppercase tracking-wide opacity-75">{t("debate.yourTurnN", { n, total: TURNS })}</p>
         <p className="whitespace-pre-wrap break-words">{children}</p>
       </div>
@@ -168,8 +168,8 @@ function View({ task, value, onChange, disabled, concept, material }: TaskViewPr
   return (
     <div className="space-y-4">
       {/* position */}
-      <div className="rounded-2xl border border-line bg-card p-4 shadow-soft">
-        {topic && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-faint">{topic}</p>}
+      <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-4">
+        {topic && <p className="mb-2 font-mono text-[11px] font-bold uppercase text-fg-faint">{topic}</p>}
         <div className="flex items-start gap-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
             <Swords className="size-4.5" aria-hidden />
@@ -220,7 +220,7 @@ function View({ task, value, onChange, disabled, concept, material }: TaskViewPr
 
       {/* step 0 — steelman */}
       {!started && (
-        <div className="rounded-2xl border border-primary/30 bg-card p-4 shadow-soft">
+        <div className="rounded-2xl border border-primary/30 bg-card p-4 ">
           <div className="mb-1 flex items-center gap-2">
             <Scale className="size-4 text-primary" aria-hidden />
             <label htmlFor={rid} className="text-sm font-bold">
@@ -318,7 +318,7 @@ function View({ task, value, onChange, disabled, concept, material }: TaskViewPr
             </div>
           ) : (
             !disabled && (
-              <div className="rounded-2xl border border-line-strong bg-card p-2 shadow-soft focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
+              <div className="rounded-2xl border border-line-strong bg-card p-2  focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
                 <label htmlFor={`${rid}-msg`} className="sr-only">
                   {t("debate.composerLabel", { n: userTurns + 1, total: TURNS })}
                 </label>

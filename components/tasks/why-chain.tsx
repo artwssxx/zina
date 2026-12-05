@@ -34,9 +34,9 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
       <ol className="space-y-1">
         {links.map((l, i) => (
           <li key={i}>
-            <div className="rounded-2xl border border-line bg-card p-3 shadow-soft">
+            <div className="rounded-xl border-[1.5px] border-line-strong bg-card p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("why_chain.link", { n: i + 1 })}</span>
+                <span className="font-mono text-[11px] font-bold uppercase text-fg-faint">{t("why_chain.link", { n: i + 1 })}</span>
                 {links.length > 2 && !disabled && (
                   <button type="button" className="grid size-8 place-items-center rounded-lg text-fg-faint hover:bg-bg-soft hover:text-error" onClick={() => onChange({ links: links.filter((_, k) => k !== i) })} aria-label={t("why_chain.remove")}>
                     <Trash2 className="size-4" />
