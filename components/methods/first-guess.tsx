@@ -15,8 +15,8 @@ export function FirstGuess({ concept, onDone }: { concept: Concept; onDone: () =
   const [text, setText] = useState("");
   const setNotes = useZina((s) => s.setNotes);
   return (
-    <div className="tile-pattern rounded-xl border-[1.5px] border-fg bg-accent-soft p-5 shadow-[4px_4px_0_0_var(--step)] animate-rise">
-      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#7a5600] dark:text-accent">
+    <div className="rounded-xl border-[1.5px] border-fg bg-accent-soft p-5 shadow-[4px_4px_0_0_var(--step)] animate-rise">
+      <div className="mb-3 flex items-center gap-2 font-mono text-xs font-bold uppercase text-[#7a5600] dark:text-accent">
         <Lightbulb className="size-4" /> {t("firstGuess.badge")}
       </div>
       <p className="text-lg font-bold leading-snug">{concept.hook_question}</p>

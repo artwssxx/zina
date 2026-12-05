@@ -303,7 +303,7 @@ export default function CoursePage() {
               <StepMeter steps={Math.round((totalSteps / Math.max(1, course.concepts.length * 3)) * 3)} size={18} />
               {t("stepsDone", { done: totalSteps, total: course.concepts.length * 3 })}
             </span>
-            <div className="ml-auto">
+            <div className="ml-auto font-sans">
               <CourseActions course={course} />
             </div>
           </div>
