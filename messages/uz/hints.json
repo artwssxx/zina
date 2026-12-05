@@ -1,0 +1,37 @@
+{
+  "kinds": {
+    "socratic": "Yo'naltiruvchi savol",
+    "focus": "Diqqat",
+    "decompose": "Qadamlarga bo'l",
+    "analogy": "O'xshatish",
+    "counterexample": "Qarshi misol",
+    "contrast": "Solishtir",
+    "perspective": "Boshqa nigoh bilan",
+    "misconception_mirror": "Xato oynasi",
+    "scaffold": "Gap boshi",
+    "source_pointer": "Matndagi tayanch",
+    "similar_example": "O'xshash misol"
+  },
+  "title": "Yordam zinapoyasi",
+  "level": "{n}-zina",
+  "levelNames": {
+    "1": "Yengil turtki",
+    "2": "Kuchliroq",
+    "3": "Deyarli misol"
+  },
+  "take": "{n}-zinaga ko'tarilish",
+  "another": "Boshqa ishora",
+  "noPenalty": "Ishoralar XP olib qo'ymaydi — yordam so'rash normal.",
+  "explainFirst": "Avval: o'z so'zlaring bilan nimani tushunding?",
+  "explainPlaceholder": "O'z so'zlaring bilan: topshiriq haqida nimani tushunding va qayerda to'xtading…",
+  "explainCheck": "Tushunishni tekshirish",
+  "explainOk": "Qabul qilindi — zina ochildi",
+  "explainNo": "Hozircha yetarli emas — batafsilroq aytib ko'r",
+  "thinkFirst": "Avval o'zing o'ylab ko'r",
+  "thinkTimer": "Zina {s} soniyadan so'ng yoki birinchi urinishdan keyin ochiladi",
+  "honestExit": "Halol chiqish",
+  "honestExitBody": "O'XSHASH topshiriqni qadamma-qadam ko'rib chiqamiz, keyin o'zingnikiga — toza varaqdan qaytamiz.",
+  "honestExitLocked": "3 ta ishora yoki 3 ta urinishdan keyin ochiladi",
+  "fallback": "Shartni qayta o'qi va materialda topshiriqning asosiy tushunchasi haqida gapirilgan xatboshini top. U yerda nima sabab va oqibat bilan bog'langan?",
+  "ownWords": "Matnning nusxasiga o'xshaydi ({p}% moslik). O'z so'zlaring bilan qayta ayt — fikr shunda mustahkamlanadi."
+}

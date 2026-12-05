@@ -1,0 +1,87 @@
+{
+  "newBadge": "New badge",
+  "questDone": "Quest complete",
+  "goalDone": "Today's goal reached!",
+  "floorUp": "Level up!",
+  "floorN": "Floor {n}",
+  "floorUpBody": "You climbed to a new floor of your staircase. The thinking is working.",
+  "continue": "Continue",
+  "quests": {
+    "no_hints": "Solve a task without hints",
+    "explain_newbie": "Explain a topic to a newbie",
+    "close_weak": "Close a weak spot",
+    "socratic": "Finish a Socratic dialog",
+    "own_words": "Explain in your own words twice",
+    "debate": "Hold a debate",
+    "reverse_question": "Invent a reverse question",
+    "thinking_task": "Solve 2 thinking tasks",
+    "honest_bet": "Make 3 honest confidence bets"
+  },
+  "badges": {
+    "self_teacher": {
+      "name": "Self-taught",
+      "desc": "5 tasks in a row without hints"
+    },
+    "newbie_teacher": {
+      "name": "Newbie teacher",
+      "desc": "Explained a topic to a newbie 3 times"
+    },
+    "explain_simple": {
+      "name": "Keep it simple",
+      "desc": "The 10-year-old newbie understood 3 times"
+    },
+    "socrates": {
+      "name": "Socrates",
+      "desc": "5 Socratic dialogs"
+    },
+    "devils_advocate": {
+      "name": "Devil's advocate",
+      "desc": "3 debates"
+    },
+    "detective": {
+      "name": "Detective",
+      "desc": "5 errors found"
+    },
+    "historian": {
+      "name": "Historian",
+      "desc": "3 source analyses"
+    },
+    "prompt_engineer": {
+      "name": "Prompt engineer",
+      "desc": "A prompt scoring 9+/10"
+    },
+    "comeback": {
+      "name": "Comeback",
+      "desc": "Closed a weak spot"
+    },
+    "polyglot": {
+      "name": "Polyglot",
+      "desc": "Studied in 2+ languages"
+    },
+    "erudite": {
+      "name": "Erudite",
+      "desc": "Courses in 3+ subjects"
+    },
+    "first_floor": {
+      "name": "First floor",
+      "desc": "Reached floor 2 (200 XP)"
+    },
+    "week_streak": {
+      "name": "Week streak",
+      "desc": "A 7-day streak"
+    }
+  },
+  "xpKinds": {
+    "task_solved": "Task solved",
+    "rubric_max": "Maxed rubric criteria",
+    "explanation_ok": "Own-words explanation",
+    "newbie_passed": "The newbie understood",
+    "socratic_done": "Socratic dialog",
+    "debate_good": "Strong debate arguments",
+    "prompt_improved": "Prompt improved",
+    "review": "Review",
+    "reverse_question": "Reverse question",
+    "first_guess": "First guess",
+    "honest_bet": "Honest bet"
+  }
+}

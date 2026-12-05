@@ -1,0 +1,51 @@
+{
+  "retry": "Qayta urinish",
+  "generic": {
+    "title": "Nimadir xato ketdi",
+    "body": "Bir daqiqadan so'ng qayta urinib ko'ring."
+  },
+  "ai_unavailable": {
+    "title": "AI hozir mavjud emas",
+    "body": "Model xizmati javob bermadi. Biz to'qib chiqarilgan javoblarni bermaymiz — qayta urinib ko'ring."
+  },
+  "ai_quota": {
+    "title": "Bepul AI limiti tugadi",
+    "body": "Gemini bepul kvotasi shu daqiqa yoki kun uchun tugadi. Biroz kuting va qayta urining."
+  },
+  "ai_key": {
+    "title": "AI sozlanmagan",
+    "body": "Serverda model kaliti (GEMINI_API_KEY) yo'q. Kalit qo'shilmaguncha topshiriqlar va tekshiruvlar ishlamaydi."
+  },
+  "ai_billing": {
+    "title": "AI shlyuzi faollashtirilmagan",
+    "body": "AI Gateway uchun Vercel'da bepul kreditlarni faollashtirish kerak."
+  },
+  "ai_invalid": {
+    "title": "Model noto'g'ri formatda javob berdi",
+    "body": "So'rovni takrorladik, lekin javob yana tekshiruvdan o'tmadi. Qayta urinib ko'ring."
+  },
+  "rate_limited": {
+    "title": "So'rovlar juda ko'p",
+    "body": "Qisqa tanaffus qiling va qayta urining."
+  },
+  "network": {
+    "title": "Aloqa yo'q",
+    "body": "Internetni tekshiring va qayta urining."
+  },
+  "timeout": {
+    "title": "Javob juda uzoq davom etdi",
+    "body": "Qayta urinib ko'ring — ba'zan model sekin javob beradi."
+  },
+  "bad_request": {
+    "title": "So'rovni qayta ishlab bo'lmadi",
+    "body": "Kiritilgan ma'lumotlarni tekshiring."
+  },
+  "material_too_short": {
+    "title": "Material kam",
+    "body": "Kamida bir-ikki xatboshi qo'shing — Zina ulardan yo'l quradi."
+  },
+  "file_too_large": {
+    "title": "Fayl juda katta",
+    "body": "10 MB gacha fayl yuklang yoki matnni joylang."
+  }
+}

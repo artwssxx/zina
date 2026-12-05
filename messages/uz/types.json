@@ -1,0 +1,57 @@
+{
+  "names": {
+    "short": "Qisqa javob",
+    "numeric": "Son",
+    "mcq": "Javob tanlash",
+    "order": "Tartib bo'yicha",
+    "match": "Juftliklar",
+    "code": "Kod",
+    "open": "Nega ekanini tushuntir",
+    "why_chain": "Sabablar zanjiri",
+    "argument": "Dalil",
+    "compare": "Taqqoslash",
+    "source_analysis": "Manba tahlili",
+    "what_if": "Agar… bo'lganda",
+    "find_error": "Xatoni top",
+    "explain_levels": "Ikki daraja",
+    "concept_map": "Tushunchalar xaritasi",
+    "predict": "Bashorat qil",
+    "debate": "Bahs",
+    "prompt_lab": "Prompt-laboratoriya"
+  },
+  "thinking": "Fikrlash topshirig'i",
+  "warmup": "Qizdirish",
+  "short": {
+    "placeholder": "Javobing — so'z, atama yoki sana"
+  },
+  "mcq": {
+    "multiple": "Bu yerda bir nechta to'g'ri variant bo'lishi mumkin."
+  },
+  "open": {
+    "placeholder": "O'z so'zlaring bilan tushuntir: nima bo'lyapti va nega. 2–5 gap.",
+    "counter": "Gaplar: {n}"
+  },
+  "why_chain": {
+    "start": "Boshlang'ich nuqta",
+    "link": "{n}-bo'g'in",
+    "cause": "Sabab",
+    "effect": "Oqibat",
+    "because": "Nega biri ikkinchisiga olib keladi? Bog'liqlikni tushuntir",
+    "add": "Bo'g'in qo'shish",
+    "remove": "Bo'g'inni olib tashlash"
+  },
+  "argument": {
+    "thesis": "Tezis",
+    "thesisHint": "Pozitsiyang bir gapda",
+    "reason": "{n}-dalil",
+    "reasonHint": "Nega shunday? «chunki» so'zidan foydalan",
+    "evidence": "Misol yoki isbot",
+    "evidenceHint": "Materialdan fakt yoki ibora. Uni o'ngdagi matnda belgilash mumkin"
+  },
+  "find_error": {
+    "otherStudent": "Boshqa o'quvchining javobi",
+    "tapHint": "Sening fikringcha xato bor gapni bos",
+    "whatsWrong": "Xato nimada?",
+    "why": "Nega bu xato va aslida qanday?"
+  }
+}

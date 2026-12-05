@@ -1,26 +1,171 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --bg-soft: #f5f8f6;
+  --bg-sunk: #eef3f0;
+  --card: #ffffff;
+  --fg: #13201c;
+  --fg-muted: #55665f;
+  --fg-faint: #8a9a93;
+  --line: #e2e9e5;
+  --line-strong: #cbd7d1;
+  --primary: #0e7c66;
+  --primary-strong: #0a6553;
+  --primary-soft: #e3f3ee;
+  --primary-fg: #ffffff;
+  --accent: #ffc83d;
+  --accent-soft: #fff4d6;
+  --accent-fg: #3d2c00;
+  --error: #ff6b5a;
+  --error-soft: #ffece9;
+  --info: #3b82c4;
+  --info-soft: #e6f0fa;
+  --shadow-color: 160 30% 20%;
+  --ring: #0e7c66;
+}
+
+.dark {
+  --bg: #0f1412;
+  --bg-soft: #141b18;
+  --bg-sunk: #0b0f0d;
+  --card: #161e1b;
+  --fg: #e8f0ec;
+  --fg-muted: #a5b5ad;
+  --fg-faint: #6f8079;
+  --line: #24302b;
+  --line-strong: #31403a;
+  --primary: #22a689;
+  --primary-strong: #34c3a3;
+  --primary-soft: #133029;
+  --primary-fg: #04130f;
+  --accent: #ffc83d;
+  --accent-soft: #3a2f12;
+  --accent-fg: #fff4d6;
+  --error: #ff7d6e;
+  --error-soft: #3a1d19;
+  --info: #6aa9e0;
+  --info-soft: #17293a;
+  --shadow-color: 160 40% 2%;
+  --ring: #34c3a3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-bg-sunk: var(--bg-sunk);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 4px 16px -4px hsl(var(--shadow-color) / 0.1);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 12px 32px -8px hsl(var(--shadow-color) / 0.18);
+  --animate-step-in: step-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-fade-up: fade-up 320ms ease-out both;
+  --animate-pop: pop 380ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  --animate-glow: glow 1.6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes step-in {
+  from { transform: translateY(10px) scaleY(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fade-up {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@keyframes climb {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(var(--climb-x, 0), var(--climb-y, 0)); }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Markdown content from AI (rendered via react-markdown, never raw HTML) */
+.prose-zina { line-height: 1.65; font-size: 1rem; }
+.prose-zina > * + * { margin-top: 0.75em; }
+.prose-zina h1, .prose-zina h2, .prose-zina h3 { font-weight: 700; line-height: 1.3; margin-top: 1.2em; }
+.prose-zina h1 { font-size: 1.25rem; }
+.prose-zina h2 { font-size: 1.125rem; }
+.prose-zina h3 { font-size: 1rem; }
+.prose-zina ul { list-style: disc; padding-left: 1.25rem; }
+.prose-zina ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-zina li + li { margin-top: 0.25em; }
+.prose-zina strong { font-weight: 650; }
+.prose-zina code { font-family: var(--font-mono); font-size: 0.875em; background: var(--bg-sunk); padding: 0.1em 0.35em; border-radius: 6px; }
+.prose-zina pre { background: var(--bg-sunk); padding: 0.9rem 1rem; border-radius: 12px; overflow-x: auto; }
+.prose-zina pre code { background: none; padding: 0; }
+.prose-zina blockquote { border-left: 3px solid var(--accent); padding-left: 0.9rem; color: var(--fg-muted); }
+.prose-zina table { width: 100%; border-collapse: collapse; font-size: 0.925rem; display: block; overflow-x: auto; }
+.prose-zina th, .prose-zina td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.prose-zina th { background: var(--bg-soft); font-weight: 600; }
+.prose-zina a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.prose-zina .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; }
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
 }

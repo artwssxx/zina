@@ -1,0 +1,37 @@
+{
+  "kinds": {
+    "socratic": "Guiding question",
+    "focus": "Focus",
+    "decompose": "Break it down",
+    "analogy": "Analogy",
+    "counterexample": "Counterexample",
+    "contrast": "Contrast",
+    "perspective": "Another's eyes",
+    "misconception_mirror": "Mistake mirror",
+    "scaffold": "Sentence starter",
+    "source_pointer": "Anchor in the text",
+    "similar_example": "Similar example"
+  },
+  "title": "Hint staircase",
+  "level": "Step {n}",
+  "levelNames": {
+    "1": "Light nudge",
+    "2": "Stronger",
+    "3": "Almost an example"
+  },
+  "take": "Climb to step {n}",
+  "another": "Another hint",
+  "noPenalty": "Hints never cost XP — asking for help is normal.",
+  "explainFirst": "First: what have you understood, in your own words?",
+  "explainPlaceholder": "In your own words: what you already understand about the task and where you're stuck…",
+  "explainCheck": "Check my understanding",
+  "explainOk": "Accepted — next step unlocked",
+  "explainNo": "Not quite yet — try saying a bit more",
+  "thinkFirst": "Think on your own first",
+  "thinkTimer": "The step unlocks in {s}s — or after your first attempt",
+  "honestExit": "Honest exit",
+  "honestExitBody": "We'll walk through a SIMILAR task step by step, then return to yours with a clean slate.",
+  "honestExitLocked": "Unlocks after 3 hints or 3 attempts",
+  "fallback": "Re-read the task and find the paragraph in the material about the task's key concept. What is linked by cause and effect there?",
+  "ownWords": "This looks copied from the text ({p}% overlap). Retell it in your own words — that's how the idea sticks."
+}

@@ -1,0 +1,57 @@
+{
+  "names": {
+    "short": "Short answer",
+    "numeric": "Number",
+    "mcq": "Multiple choice",
+    "order": "Put in order",
+    "match": "Match pairs",
+    "code": "Code",
+    "open": "Explain why",
+    "why_chain": "Why-chain",
+    "argument": "Argument",
+    "compare": "Compare",
+    "source_analysis": "Source analysis",
+    "what_if": "What if…",
+    "find_error": "Find the error",
+    "explain_levels": "Two levels",
+    "concept_map": "Concept map",
+    "predict": "Predict",
+    "debate": "Debate",
+    "prompt_lab": "Prompt lab"
+  },
+  "thinking": "Thinking task",
+  "warmup": "Warm-up",
+  "short": {
+    "placeholder": "Your answer — a word, term or date"
+  },
+  "mcq": {
+    "multiple": "More than one option may be correct here."
+  },
+  "open": {
+    "placeholder": "Explain in your own words: what happens and why. 2–5 sentences.",
+    "counter": "Sentences: {n}"
+  },
+  "why_chain": {
+    "start": "Starting point",
+    "link": "Link {n}",
+    "cause": "Cause",
+    "effect": "Effect",
+    "because": "Why does one lead to the other? Explain the link",
+    "add": "Add a link",
+    "remove": "Remove link"
+  },
+  "argument": {
+    "thesis": "Thesis",
+    "thesisHint": "Your position in one sentence",
+    "reason": "Reason {n}",
+    "reasonHint": "Why is it so? Use “because”",
+    "evidence": "Example or evidence",
+    "evidenceHint": "A fact or phrase from the material. You can mark it in the text on the right"
+  },
+  "find_error": {
+    "otherStudent": "Another student's answer",
+    "tapHint": "Tap the sentence where you think the error is",
+    "whatsWrong": "What's the error?",
+    "why": "Why is it wrong, and what's actually true?"
+  }
+}

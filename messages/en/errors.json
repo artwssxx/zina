@@ -1,0 +1,51 @@
+{
+  "retry": "Retry",
+  "generic": {
+    "title": "Something went wrong",
+    "body": "Please try again in a minute."
+  },
+  "ai_unavailable": {
+    "title": "AI is unavailable right now",
+    "body": "The model service didn't respond. We never fake answers — please try again."
+  },
+  "ai_quota": {
+    "title": "Free AI limit reached",
+    "body": "The free Gemini quota ran out for this minute or day. Wait a bit and retry."
+  },
+  "ai_key": {
+    "title": "AI is not configured",
+    "body": "The server has no working model key (GEMINI_API_KEY). Tasks and checks won't work until it's added."
+  },
+  "ai_billing": {
+    "title": "AI gateway is not activated",
+    "body": "AI Gateway needs free credits activated in Vercel."
+  },
+  "ai_invalid": {
+    "title": "The model replied in a wrong format",
+    "body": "We retried, but the answer failed validation again. Please try again."
+  },
+  "rate_limited": {
+    "title": "Too many requests",
+    "body": "Take a short pause and try again."
+  },
+  "network": {
+    "title": "No connection",
+    "body": "Check your internet and retry."
+  },
+  "timeout": {
+    "title": "The answer took too long",
+    "body": "Try again — the model is sometimes slow."
+  },
+  "bad_request": {
+    "title": "Couldn't process the request",
+    "body": "Please check what you entered."
+  },
+  "material_too_short": {
+    "title": "Not enough material",
+    "body": "Add at least a couple of paragraphs — Zina builds the path from them."
+  },
+  "file_too_large": {
+    "title": "File is too large",
+    "body": "Upload a file up to 10 MB or paste the text."
+  }
+}

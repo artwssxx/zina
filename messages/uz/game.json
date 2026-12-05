@@ -1,0 +1,87 @@
+{
+  "newBadge": "Yangi nishon",
+  "questDone": "Kvest bajarildi",
+  "goalDone": "Bugungi maqsad bajarildi!",
+  "floorUp": "Ko'tarilish!",
+  "floorN": "{n}-qavat",
+  "floorUpBody": "Zinapoyangning yangi qavatiga ko'tarilding. Fikrlash yaxshi ketyapti.",
+  "continue": "Davom",
+  "quests": {
+    "no_hints": "Topshiriqni yordamsiz yech",
+    "explain_newbie": "Mavzuni yangi boshlovchiga tushuntir",
+    "close_weak": "Zaif joyni yop",
+    "socratic": "Suqrot bilan suhbatdan o't",
+    "own_words": "2 marta o'z so'zlaring bilan tushuntir",
+    "debate": "Bahs o'tkaz",
+    "reverse_question": "Teskari savol o'ylab top",
+    "thinking_task": "2 ta fikrlash topshirig'ini yech",
+    "honest_bet": "3 ta halol ishonch tikishini qil"
+  },
+  "badges": {
+    "self_teacher": {
+      "name": "O'zimga o'zim ustoz",
+      "desc": "Ketma-ket 5 ta topshiriq yordamsiz"
+    },
+    "newbie_teacher": {
+      "name": "Yangilar ustozi",
+      "desc": "3 marta «yangi boshlovchi»ga tushuntirdi"
+    },
+    "explain_simple": {
+      "name": "Oddiy tushuntiraman",
+      "desc": "«Bola-yangi boshlovchi» 3 marta tushundi"
+    },
+    "socrates": {
+      "name": "Suqrot",
+      "desc": "5 ta suqrotona suhbat"
+    },
+    "devils_advocate": {
+      "name": "Shayton advokati",
+      "desc": "3 ta bahs"
+    },
+    "detective": {
+      "name": "Detektiv",
+      "desc": "5 ta topilgan xato"
+    },
+    "historian": {
+      "name": "Tarixchi",
+      "desc": "3 ta manba tahlili"
+    },
+    "prompt_engineer": {
+      "name": "Prompt-muhandis",
+      "desc": "Rubrika bo'yicha 10 dan 9+ ball"
+    },
+    "comeback": {
+      "name": "Qaytish",
+      "desc": "Zaif joyni yopdi"
+    },
+    "polyglot": {
+      "name": "Poliglot",
+      "desc": "2+ tilda o'qidi"
+    },
+    "erudite": {
+      "name": "Bilimdon",
+      "desc": "3+ fan bo'yicha kurslar"
+    },
+    "first_floor": {
+      "name": "Birinchi qavat",
+      "desc": "2-qavatga ko'tarildi (200 XP)"
+    },
+    "week_streak": {
+      "name": "Bir hafta ketma-ket",
+      "desc": "7 kunlik ketma-ketlik"
+    }
+  },
+  "xpKinds": {
+    "task_solved": "Topshiriq yechildi",
+    "rubric_max": "Rubrika maksimal",
+    "explanation_ok": "O'z so'zlari bilan tushuntirish",
+    "newbie_passed": "Yangi boshlovchi tushundi",
+    "socratic_done": "Suqrot bilan suhbat",
+    "debate_good": "Bahsda kuchli dalillar",
+    "prompt_improved": "Prompt yaxshilandi",
+    "review": "Takrorlash",
+    "reverse_question": "Teskari savol",
+    "first_guess": "Birinchi taxmin",
+    "honest_bet": "Halol tikish"
+  }
+}

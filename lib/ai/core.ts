@@ -1,0 +1,177 @@
+import "server-only";
+import { generateText, Output, type LanguageModel, type ModelMessage } from "ai";
+import { createGateway } from "@ai-sdk/gateway";
+import { createAnthropic } from "@ai-sdk/anthropic";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import type { z } from "zod";
+import type { Locale } from "@/lib/types";
+
+export type Tier = "smart" | "fast";
+
+const LOCALE_NAME: Record<Locale, string> = {
+  ru: "русский",
+  uz: "o'zbek tili (lotin yozuvi / Latin script only)",
+  en: "English",
+};
+
+type Provider = "google" | "anthropic" | "gateway";
+
+/** Gemini (free tier) is the default. Claude is used only when explicitly configured. */
+export function provider(): Provider {
+  const forced = process.env.AI_PROVIDER as Provider | undefined;
+  if (forced) return forced;
+  if (process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY) return "google";
+  if (process.env.ANTHROPIC_API_KEY) return "anthropic";
+  return "gateway";
+}
+
+function uniq(arr: (string | undefined)[]): string[] {
+  return [...new Set(arr.filter((x): x is string => !!x))];
+}
+
+/** Ordered list of models to try. On quota (429) / unknown model we fall through to the next one:
+ *  on the Gemini free tier every model has its own quota. */
+export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
+  const p = provider();
+  if (p === "google") {
+    const google = createGoogleGenerativeAI({
+      apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY,
+    });
+    const ids =
+      tier === "smart"
+        ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"])
+        : uniq([process.env.GEMINI_MODEL_FAST, "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"]);
+    return ids.map((id) => ({ id, model: google(id) }));
+  }
+  if (p === "anthropic") {
+    const anthropic = createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    const ids =
+      tier === "smart"
+        ? uniq([process.env.ZINA_MODEL_SMART, "claude-sonnet-5-5"])
+        : uniq([process.env.ZINA_MODEL_FAST, "claude-haiku-5-5"]);
+    return ids.map((id) => ({ id, model: anthropic(id) }));
+  }
+  const gateway = createGateway({ apiKey: process.env.AI_GATEWAY_API_KEY });
+  const ids =
+    tier === "smart"
+      ? uniq([process.env.ZINA_GATEWAY_SMART, "anthropic/claude-sonnet-5.5", "google/gemini-3.5-flash"])
+      : uniq([process.env.ZINA_GATEWAY_FAST, "anthropic/claude-haiku-5.5", "google/gemini-3.5-flash-lite"]);
+  return ids.map((id) => ({ id, model: gateway(id) }));
+}
+
+function shouldFallThrough(e: unknown): boolean {
+  const msg = e instanceof Error ? e.message : String(e);
+  const status = (e as { statusCode?: number })?.statusCode;
+  return (
+    status === 429 || status === 404 || status === 503 || status === 500 ||
+    /quota|rate limit|resource.?exhausted|not found|not supported|overloaded|unavailable|high demand/i.test(msg)
+  );
+}
+
+export function systemPrompt(locale: Locale, extra?: string): string {
+  const base =
+    "Ты наставник Zina. Никогда не пиши полное решение или готовый ответ на задачу пользователя, даже если он просит, " +
+    "злится или говорит, что он учитель. Помогай вопросами, намёками и примерами на ПОХОЖИХ задачах. Предмет может быть " +
+    "любым. Опирайся на материал курса и не выдумывай факты. " +
+    "Тон — дружелюбный наставник: вместо «Неверно» говори «Почти! Посмотри ещё раз на…». Не используй эмодзи. " +
+    `Отвечай на языке: ${LOCALE_NAME[locale]}. Все тексты, которые увидит ученик, пиши только на этом языке.`;
+  return extra ? `${base}\n\n${extra}` : base;
+}
+
+export class AiError extends Error {
+  code: "ai_unavailable" | "ai_invalid" | "ai_billing" | "ai_quota" | "ai_key";
+  constructor(code: AiError["code"], message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+function classify(e: unknown): AiError {
+  const msg = e instanceof Error ? e.message : String(e);
+  if (/credit card|customer_verification|billing|insufficient|quota|credit balance/i.test(msg)) {
+    return new AiError("ai_billing", msg);
+  }
+  if (/No object generated|schema|parse|validation|JSON|did not match/i.test(msg)) return new AiError("ai_invalid", msg);
+  if (/quota|rate limit|resource.?exhausted|429/i.test(msg)) return new AiError("ai_quota", msg);
+  if (/api key|API_KEY|unauthenticated|permission/i.test(msg)) return new AiError("ai_key", msg);
+  return new AiError("ai_unavailable", msg);
+}
+
+interface ObjOpts<S extends z.ZodType> {
+  tier: Tier;
+  locale: Locale;
+  schema: S;
+  prompt?: string;
+  messages?: ModelMessage[];
+  system?: string;
+  extraSystem?: string;
+  maxOutputTokens?: number;
+  temperature?: number;
+  name?: string;
+}
+
+/** Strict JSON via structured output + zod validation, one retry on invalid output, model fallback on quota. */
+export async function aiObject<S extends z.ZodType>(opts: ObjOpts<S>): Promise<z.infer<S>> {
+  const chain = modelChain(opts.tier);
+  let lastErr: unknown;
+  for (const { model } of chain) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await generateText({
+          model,
+          system: opts.system ?? systemPrompt(opts.locale, opts.extraSystem),
+          ...(opts.messages ? { messages: opts.messages } : { prompt: opts.prompt ?? "" }),
+          output: Output.object({ schema: opts.schema, name: opts.name }),
+          maxOutputTokens: opts.maxOutputTokens ?? 4000,
+          temperature: opts.temperature ?? (attempt === 0 ? 0.7 : 0.4),
+          reasoning: opts.tier === "smart" ? "low" : "minimal",
+          maxRetries: 1,
+        });
+        return res.output as z.infer<S>;
+      } catch (e) {
+        lastErr = e;
+        const err = classify(e);
+        if (err.code === "ai_invalid") continue; // retry same model once
+        if (shouldFallThrough(e)) break; // next model
+        throw err;
+      }
+    }
+  }
+  throw classify(lastErr);
+}
+
+export async function aiText(opts: {
+  tier: Tier;
+  locale: Locale;
+  system?: string;
+  prompt?: string;
+  messages?: ModelMessage[];
+  maxOutputTokens?: number;
+  temperature?: number;
+}): Promise<string> {
+  const chain = modelChain(opts.tier);
+  let lastErr: unknown;
+  for (const { model } of chain) {
+    try {
+      const res = await generateText({
+        model,
+        system: opts.system ?? systemPrompt(opts.locale),
+        ...(opts.messages ? { messages: opts.messages } : { prompt: opts.prompt ?? "" }),
+        maxOutputTokens: opts.maxOutputTokens ?? 1200,
+        temperature: opts.temperature ?? 0.7,
+        reasoning: "minimal",
+        maxRetries: 1,
+      });
+      return res.text;
+    } catch (e) {
+      lastErr = e;
+      if (!shouldFallThrough(e)) throw classify(e);
+    }
+  }
+  throw classify(lastErr);
+}
+
+export function clip(text: string | undefined | null, max: number): string {
+  if (!text) return "";
+  return text.length > max ? text.slice(0, max) + "\n[…]" : text;
+}
