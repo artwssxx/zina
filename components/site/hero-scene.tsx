@@ -144,7 +144,11 @@ export function HeroScene({ className }: { className?: string }) {
                   >
                     <span className="flex items-center gap-1 font-mono text-[10px] font-semibold leading-none opacity-80">
                       0{i + 1}
-                      {state === "done" && <Check className="size-3" aria-hidden />}
+                      {state === "done" && (
+                        <span className="zs-a inline-flex" style={{ animation: `zs-fade 200ms ease ${T_DONE[i]}ms both` }}>
+                          <Check className="size-3" aria-hidden />
+                        </span>
+                      )}
                       {state === "locked" && <Lock className="size-3" aria-hidden />}
                     </span>
                     <span className="text-[11px] font-semibold leading-tight [hyphens:auto] [overflow-wrap:anywhere] sm:text-[12.5px]">
@@ -191,7 +195,7 @@ function TaskCard({ courseKey, hints, scores }: { courseKey: CourseKey; hints: 0
 
   return (
     <div
-      className="zs-a relative z-10 -mt-6 ml-5 rounded-2xl border-[1.5px] border-fg bg-card p-4 shadow-[6px_6px_0_0_var(--step)] sm:ml-12 sm:p-5 md:-ml-[6%] md:mt-14 md:w-[46%]"
+      className="zs-a relative z-10 -mt-6 ml-5 rounded-2xl border-[1.5px] border-fg bg-card p-4 shadow-[6px_6px_0_0_var(--step)] sm:ml-12 sm:p-5 md:-ml-[6%] md:mt-24 md:w-[46%]"
       style={{ animation: `rise 600ms ${EASE} ${T_CARD}ms both` }}
     >
       <div className="flex items-center justify-between gap-2">
@@ -250,7 +254,7 @@ function TaskCard({ courseKey, hints, scores }: { courseKey: CourseKey; hints: 0
                   </span>
                 ))}
               </div>
-              <p className="mt-1 truncate text-[10px] leading-tight text-fg-muted">{t(`rubric.${k}`)}</p>
+              <p className="mt-1 flex min-h-[2.3em] items-start justify-center text-[10px] leading-[1.15] text-fg-muted [overflow-wrap:anywhere]">{t(`rubric.${k}`)}</p>
               <p className="zs-a font-mono text-[11px] font-semibold" style={{ animation: `zs-fade 200ms ease ${tRubric + i * 150 + 120}ms both` }}>
                 {scores[i]}/2
               </p>

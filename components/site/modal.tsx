@@ -55,14 +55,14 @@ export function Modal({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] animate-fade-up" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-black/45 animate-fade-up" onClick={onClose} aria-hidden />
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={id}
         className={cn(
-          "relative w-full max-w-md rounded-t-2xl border border-line bg-card p-6 shadow-lift animate-fade-up sm:rounded-2xl sm:p-7",
+          "relative w-full max-w-md rounded-t-2xl border-[1.5px] border-fg bg-card p-6 animate-fade-up sm:rounded-2xl sm:p-7 sm:shadow-[6px_6px_0_0_var(--step)]",
           className,
         )}
       >
@@ -71,12 +71,12 @@ export function Modal({
           data-close
           onClick={onClose}
           aria-label={closeLabel}
-          className="absolute right-3 top-3 grid size-10 place-items-center rounded-xl text-fg-muted hover:bg-bg-soft hover:text-fg"
+          className="absolute right-3 top-3 grid size-11 place-items-center rounded-xl text-fg-muted hover:bg-fg/[0.06] hover:text-fg"
         >
           <X className="size-5" />
         </button>
-        {icon && <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary [&_svg]:size-6">{icon}</div>}
-        <h2 id={id} className="pr-8 text-xl font-bold tracking-tight">
+        {icon && <div className="mb-4 grid size-12 place-items-center rounded-lg border-[1.5px] border-fg bg-accent text-[#2b1f00] [&_svg]:size-6">{icon}</div>}
+        <h2 id={id} className="pr-10 text-2xl font-bold leading-tight tracking-[-0.03em]">
           {title}
         </h2>
         <div className="mt-3 text-fg-muted">{children}</div>

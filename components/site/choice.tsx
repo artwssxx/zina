@@ -39,17 +39,17 @@ export function ChoiceGroup<T extends string | number>({
             disabled={disabled}
             onClick={() => onChange(o.value)}
             className={cn(
-              "relative flex min-h-14 items-center gap-3 rounded-xl border px-4 py-3 text-left transition-[border-color,background,box-shadow] duration-150 disabled:opacity-60",
+              "relative flex min-h-14 items-center gap-3 rounded-xl border-[1.5px] px-4 py-3 text-left transition-[border-color,background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(.2,.8,.2,1)] disabled:opacity-60",
               on
-                ? "border-primary bg-primary-soft/60 shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_14%,transparent)]"
-                : "border-line-strong bg-card hover:border-primary/50 hover:bg-bg-soft",
+                ? "border-fg bg-primary-soft shadow-[3px_3px_0_0_var(--step)]"
+                : "border-line-strong bg-card hover:border-fg/60",
             )}
           >
             {o.icon && (
               <span
                 className={cn(
-                  "grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5",
-                  on ? "bg-primary text-primary-fg" : "bg-bg-soft text-fg-muted",
+                  "grid size-10 shrink-0 place-items-center rounded-lg [&_svg]:size-5",
+                  on ? "bg-fg text-bg" : "bg-bg-soft text-fg-muted",
                 )}
               >
                 {o.icon}
@@ -61,8 +61,8 @@ export function ChoiceGroup<T extends string | number>({
             </span>
             <span
               className={cn(
-                "grid size-5 shrink-0 place-items-center rounded-full border transition-colors",
-                on ? "border-primary bg-primary text-primary-fg" : "border-line-strong",
+                "grid size-5 shrink-0 place-items-center rounded-md border-[1.5px] transition-colors",
+                on ? "border-fg bg-accent text-[#2b1f00]" : "border-line-strong",
               )}
               aria-hidden
             >

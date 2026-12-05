@@ -1,120 +1,165 @@
 {
   "nav": {
     "home": "Zina home",
-    "main": "Main",
+    "main": "Main menu",
+    "how": "How it works",
     "methods": "Methods",
+    "teachers": "For teachers",
     "pricing": "Pricing",
     "library": "Library",
-    "login": "Sign in",
+    "login": "Log in",
     "start": "Start",
     "menu": "Open menu",
     "closeMenu": "Close menu"
   },
   "hero": {
-    "eyebrow": "Self-study that trains thinking · SDG 4",
-    "title": "Zina makes you <em>think</em>",
-    "sub": "Upload any material — a textbook chapter, an article, lecture notes. Zina turns it into a staircase of concepts and tasks that make you reason. It never hands you the answer: only questions, hints and similar examples.",
-    "cta": "Start learning",
+    "line1": "No answers.",
+    "line2": "Only <em>steps</em>.",
+    "sub": "Upload any text. Zina turns it into a staircase of questions, and you climb to the answer yourself.",
+    "cta": "Start",
     "secondary": "How it works",
-    "note1": "Free during beta",
-    "note2": "No sign-up: progress stays in your browser",
-    "note3": "Русский · O'zbekcha · English",
-    "stairsLabel": "Subjects Zina works with",
-    "hintLabel": "Hint 2 of 3",
-    "hintText": "A caravan and a ship: which one carries more — and through how many hands?",
-    "betLabel": "Before checking: how sure are you?",
-    "bet1": "Guessing",
-    "bet2": "Think so",
-    "bet3": "Sure"
+    "facts": [
+      "Free during beta",
+      "No sign-up needed",
+      "Text, .md, .pdf",
+      "RU · UZ · EN"
+    ]
   },
-  "universal": {
-    "eyebrow": "Any subject",
-    "title": "One method for every subject",
-    "sub": "Thinking looks different in history and in math, so the tasks differ too: source analysis, debate, prediction, explaining to a beginner. Here is what they can look like.",
-    "note": "Examples are illustrative. Real tasks are built from your own material.",
-    "items": {
+  "scene": {
+    "tabs": "Sample courses",
+    "concepts": "4 concepts",
+    "here": "you are here",
+    "taskNo": "task 2 of 3",
+    "hintsUsed": "{n, plural, =0 {no hints} one {# hint of 3} other {# hints of 3}}",
+    "selfNote": "Solved without hints. Working it out alone earns the most.",
+    "hintStep": "Step {n}",
+    "rubricTitle": "Thinking rubric",
+    "rubric": {
+      "accuracy": "accuracy",
+      "reasoning": "logic",
+      "evidence": "evidence",
+      "own_words": "own words",
+      "depth": "depth"
+    },
+    "xpWhy": "{hints, plural, =0 {on your own} one {# hint} other {# hints}} + {max, plural, one {# scale} other {# scales}} at 2/2",
+    "courses": {
       "history": {
-        "task": "Two chroniclers describe the same battle differently. Whose account do you trust more — and what in the text makes you say so?",
-        "kind": "Source analysis"
-      },
-      "literature": {
-        "task": "Why does the hero stay silent in the final scene? Defend your reading with two lines from the text.",
-        "kind": "Argument"
-      },
-      "social_law": {
-        "task": "Your neighbour's apple tree drops fruit into your yard. Whose apples are they? Build the argument, then attack it yourself.",
-        "kind": "Debate"
-      },
-      "economics": {
-        "task": "What happens to the price of bread if the tax on flour doubles? Predict first, then trace the chain.",
-        "kind": "Prediction"
-      },
-      "philosophy_critical_thinking": {
-        "task": "Find the hidden assumption in: «Everyone does it, so it must be fine».",
-        "kind": "Find the error"
-      },
-      "ai_prompting": {
-        "task": "Rewrite a vague prompt so the model explains photosynthesis to a 12-year-old in 100 words.",
-        "kind": "Prompt lab"
-      },
-      "language": {
-        "task": "Explain to a classmate why it's «I have seen this film» and not «I saw this film» — without grammar terms.",
-        "kind": "Explain to a newbie"
+        "tab": "History",
+        "title": "The Silk Road",
+        "c1": "Routes and hubs",
+        "c2": "Caravan inns",
+        "c3": "Resale",
+        "c4": "Rich cities",
+        "kind": "Why-chain",
+        "q": "Chinese silk sold in Rome for many times its price. Where did the difference go?",
+        "hintKind": "Question",
+        "hint": "How many times did a bale of silk change hands on the way?"
       },
       "math": {
-        "task": "A shop gives 20% off, then another 20% off. Is that 40% off? Explain why or why not.",
-        "kind": "Why chain"
+        "tab": "Math",
+        "title": "Percentages",
+        "c1": "Parts and percent",
+        "c2": "Percent of a number",
+        "c3": "Discounts in a row",
+        "c4": "Compound interest",
+        "kind": "Find the error",
+        "q": "“20% off, then another 20%: that's 40% off.” Where does the reasoning break?"
       },
-      "science": {
-        "task": "What if Earth's axis had no tilt? Trace three consequences step by step.",
-        "kind": "What if"
-      },
-      "programming": {
-        "task": "Predict what a loop prints before running it — and name the step where most people slip.",
-        "kind": "Prediction"
+      "law": {
+        "tab": "Law",
+        "title": "Property",
+        "c1": "Things and owners",
+        "c2": "Property lines",
+        "c3": "Fruits of a thing",
+        "c4": "Neighbour disputes",
+        "kind": "Argument",
+        "q": "Your neighbour's apple tree drops apples into your yard. Whose apples are they? Build an argument.",
+        "hintKind": "Counterexample",
+        "hint": "If the wind blows your shirt into the neighbour's yard, is it theirs now?"
       }
     }
+  },
+  "ticker": {
+    "label": "Subjects and thinking tasks",
+    "subjects": [
+      "History",
+      "Literature",
+      "Law",
+      "Economics",
+      "Philosophy",
+      "AI prompting",
+      "Languages",
+      "Math",
+      "Science",
+      "Programming"
+    ],
+    "kinds": [
+      "Why-chain",
+      "Argument",
+      "Compare",
+      "Source analysis",
+      "What if…",
+      "Find the error",
+      "Two levels",
+      "Concept map",
+      "Predict",
+      "Debate",
+      "Prompt lab"
+    ]
   },
   "how": {
-    "eyebrow": "How it works",
-    "title": "How Zina makes you think",
-    "sub": "Three steps — and none of them is copying.",
+    "label": "How it works",
+    "title": "Three steps. You climb each one.",
+    "sub": "You bring a text, Zina builds the stairs, you climb. No ready answer at any step.",
+    "step": "Step",
     "steps": {
       "upload": {
-        "title": "Upload anything",
-        "body": "A PDF chapter, an article, lecture notes or pasted text — in Russian, Uzbek or English. Or start with a ready sample."
+        "title": "Bring your material",
+        "body": "A textbook chapter, an article, lecture notes or your own notes. Paste text or upload .md and .pdf in Russian, Uzbek or English.",
+        "files": [
+          "chapter-5.pdf",
+          "lecture.md",
+          "or paste text"
+        ]
+      },
+      "build": {
+        "title": "Zina builds the staircase",
+        "body": "The text becomes three to six concepts, from simple to hard. Each comes with tasks, and at least half of them ask you to reason, not recall.",
+        "concepts": "3–6 concepts",
+        "thinking": "≥ ½ thinking tasks"
       },
       "climb": {
-        "title": "Climb the staircase of concepts",
-        "body": "Zina splits the material into key concepts, from simple to complex. Each concept has three steps: understand it, apply it, explain it in your own words."
-      },
-      "think": {
-        "title": "Think, don't copy",
-        "body": "Hints are questions, never answers. If you're truly stuck, Zina shows a worked example of a similar task — not of yours."
+        "title": "You climb on your own",
+        "body": "Stuck? The hint arrives as a question. Really stuck? You get a worked example of a similar task, and you still solve yours.",
+        "note": "a hint is a question, not an answer"
       }
     }
   },
-  "demo": {
-    "eyebrow": "Try it right here",
-    "title": "Feel the difference in one minute",
-    "sub": "Two small pieces of Zina, working on an example from history. Nothing here is sent anywhere.",
-    "example": "Example",
-    "task": "Why did cities like Samarkand and Bukhara grow rich on the Silk Road?",
+  "methods": {
+    "label": "Methods",
+    "title": "Methods that won't let you copy",
+    "sub": "A chatbot will happily answer for you. Every mode in Zina is built so that you do the thinking. Try four of them right here: they run in your browser and send nothing anywhere.",
+    "taskLabel": "Task · History",
+    "task": "Why did Samarkand and Bukhara grow rich on the Silk Road?",
     "meter": {
       "title": "Live idea meter",
+      "body": "You explain in your own words and the key ideas unlock one by one. No peeking: they stay hidden until you say them.",
       "placeholder": "Explain in your own words…",
-      "count": "{n} of {total} key ideas",
+      "count": "{n} of {total} ideas",
+      "hidden": "Hidden idea",
       "ideas": {
-        "crossroads": "Routes crossed there, goods changed hands",
+        "crossroads": "Routes crossed here and goods changed hands",
         "inns": "Caravanserais: rest, water, trade and news",
-        "markup": "Every resale raised the price — part of the profit stayed in the city"
+        "markup": "Every resale raised the price, and part of the profit stayed in the city"
       },
-      "note": "Ideas light up as you mention them. The words are yours — there is nothing to copy.",
+      "note": "Write the way you think. An idea unlocks when you name it.",
       "done": "All three ideas are there. In a real course Zina would now check the meaning, not just the words."
     },
     "hints": {
-      "title": "Hint staircase",
-      "level": "{n, plural, =0 {No hints yet — try on your own} other {Hints used: # of 3}}",
+      "title": "Hint ladder",
+      "body": "Three steps, 11 kinds of hints. First a “think on your own” timer, and at the end an honest exit: a worked example of a similar task.",
+      "timer": "Think on your own",
+      "level": "{n, plural, =0 {No hints yet} other {Step # of 3}}",
       "step": "Step {n}",
       "kinds": {
         "socratic": "Question",
@@ -123,91 +168,188 @@
       },
       "h1": "Merchants almost never travelled the whole route. So where did the goods change owners?",
       "h2": "Compare a town on the route with a town 100 km away from it. What does the first one get every week that the second doesn't?",
-      "h3": "Fill in the gaps: «Every caravan that stopped there needed ___, and every resale ___ the price.»",
+      "h3": "Fill in the gaps: “Every caravan that stopped there needed ___, and every resale ___ the price.”",
       "thinkFirst": "Think first · {s}s",
-      "get": "Get a hint",
-      "next": "Next hint",
-      "last": "That was the last hint. The answer is still yours to find.",
-      "exit": "Honest exit: a similar example",
-      "exitLabel": "Worked example of a SIMILAR task",
+      "get": "Take a hint",
+      "next": "Next step",
+      "last": "No more hints. The answer is still yours to find.",
+      "exit": "Honest exit",
+      "exitLabel": "Worked example of a similar task",
       "exitTask": "Why did Dubai's airport become a giant hub?",
-      "ex1": "Many flights connect there instead of flying direct — people change planes in Dubai.",
-      "ex2": "While they wait, passengers eat, shop and stay in hotels — the money stays in the city.",
+      "ex1": "Many flights connect there instead of flying direct, so people change planes in Dubai.",
+      "ex2": "While they wait, passengers eat, shop and stay in hotels. The money stays in the city.",
       "yourTurn": "Step 3 is yours: apply the same logic to Samarkand.",
-      "reset": "Start over"
-    }
-  },
-  "methods": {
-    "eyebrow": "Methods",
-    "title": "Methods you won't get by prompting a chatbot",
-    "sub": "A chatbot is happy to answer for you. Zina is built the other way round: every mode is designed so that you do the thinking.",
-    "items": {
-      "bet": {
-        "title": "Confidence bet",
-        "body": "Before checking, you bet: guessing, think so or sure. Over time a calibration map shows where you know what you know — and where you only feel you do."
+      "reset": "Start over",
+      "allKinds": "All 11 kinds:",
+      "kindList": [
+        "question",
+        "focus",
+        "break it down",
+        "analogy",
+        "counterexample",
+        "contrast",
+        "another viewpoint",
+        "misconception mirror",
+        "scaffold",
+        "where to look in the text",
+        "similar example"
+      ]
+    },
+    "bet": {
+      "title": "Confidence bet",
+      "body": "Before checking you bet: guessing, I think so, or sure. The calibration map shows your danger zone: where you're sure but wrong.",
+      "counter": "Statement {n} of {total}",
+      "answerLabel": "Is it true?",
+      "true": "True",
+      "false": "False",
+      "betLabel": "How sure are you?",
+      "levels": {
+        "1": "Guessing",
+        "2": "I think so",
+        "3": "Sure"
       },
-      "firstGuess": {
-        "title": "First guess",
-        "body": "Answer before reading the explanation. At the end you see «I used to think → now I think»."
+      "check": "Check",
+      "next": "Next one",
+      "again": "Start over",
+      "right": "Right.",
+      "wrong": "Not quite.",
+      "deeper": "A question to dig deeper:",
+      "questions": {
+        "q1": {
+          "text": "20% off and then another 20% off is the same as 40% off.",
+          "deeper": "What amount is the second 20% taken from?"
+        },
+        "q2": {
+          "text": "Summer is warm because the Earth is closer to the Sun at that time.",
+          "deeper": "Then why is it winter in Australia in July?"
+        },
+        "q3": {
+          "text": "Samarkand and Bukhara stood on the Great Silk Road.",
+          "deeper": "What did a city get from a caravan besides goods?"
+        }
       },
-      "ideaMeter": {
-        "title": "Live idea meter",
-        "body": "While you explain in your own words, the key ideas light up one by one."
-      },
-      "newbie": {
-        "title": "Explain to a newbie",
-        "body": "Teach the concept to a curious kid, a classmate or a skeptic who keeps asking follow-up questions."
-      },
-      "socratic": {
-        "title": "Socratic dialog",
-        "body": "Only questions, 5–7 turns — and you reach the conclusion yourself."
-      },
-      "honestExit": {
-        "title": "Honest exit",
-        "body": "Truly stuck? You get a faded worked example of a similar task, not the answer to yours."
-      },
-      "hintStairs": {
-        "title": "Hint staircase",
-        "body": "Three steps from a gentle nudge to a scaffold, built from 11 kinds of hints. A short «think first» timer comes before the first one."
-      },
-      "steelman": {
-        "title": "Steelman before a debate",
-        "body": "Before arguing, restate the opposing view so well that its author would sign it."
-      },
-      "reverse": {
-        "title": "Reverse question",
-        "body": "You get the answer — invent the question it answers. Deep questions earn more."
-      },
-      "findError": {
-        "title": "Find the error",
-        "body": "Another student's answer looks convincing. Find the flaw and explain it."
+      "map": {
+        "title": "Calibration map",
+        "right": "Right",
+        "wrong": "Wrong",
+        "sure": "Sure",
+        "unsure": "Unsure",
+        "sureRight": "Know it, sure of it",
+        "sureWrong": "Danger zone",
+        "unsureRight": "Hidden knowledge",
+        "unsureWrong": "Growth zone",
+        "empty": "Place a bet and a dot appears here."
       }
     },
-    "hintKinds": {
-      "socratic": "Socratic question",
-      "focus": "Focus",
-      "decompose": "Break it down",
-      "analogy": "Analogy",
-      "counterexample": "Counterexample",
-      "contrast": "Contrast",
-      "perspective": "Another perspective",
-      "misconception_mirror": "Misconception mirror",
-      "scaffold": "Scaffold",
-      "source_pointer": "Where to look in the source",
-      "similar_example": "Similar example"
+    "steelman": {
+      "title": "Steelman before you argue",
+      "body": "Before you argue, restate the other side so well that its author would sign it. Zina scores how fair you were.",
+      "claimLabel": "Your opponent's position",
+      "claim": "Homework should be abolished in schools.",
+      "pick": "Which restatement would the author sign?",
+      "signature": "Author's signature",
+      "choose": "pick one",
+      "signed": "signed",
+      "signHere": "signature",
+      "options": {
+        "a": {
+          "text": "Homework takes time that could be spent resting.",
+          "feedback": "Closer, but the main argument is missing: why homework gets in the way of learning."
+        },
+        "b": {
+          "text": "Homework often repeats the lesson mechanically, and conditions at home differ a lot. That time is better spent on sleep, reading and practice in class.",
+          "feedback": "The author would sign this. Now you can argue fairly."
+        },
+        "c": {
+          "text": "Students are just lazy and looking for an excuse to do nothing.",
+          "feedback": "That's a guess about motives, not an argument. The author won't sign it."
+        }
+      }
     },
-    "more": "Also inside:",
-    "moreItems": {
-      "evidence": "Highlight evidence in the source",
-      "muddiest": "Muddiest point",
-      "debate": "Debate with an AI opponent",
-      "review": "Spaced review"
+    "more": {
+      "title": "And in every course",
+      "sub": "Modes you meet along the way, right where they help most.",
+      "items": {
+        "firstGuess": {
+          "name": "First guess",
+          "body": "Answer before the explanation. At the end you see “I used to think… now I think…”."
+        },
+        "newbie": {
+          "name": "Explain to a newbie",
+          "body": "To a kid, a classmate or a skeptic. They keep asking until they get it."
+        },
+        "socratic": {
+          "name": "Socratic dialogue",
+          "body": "Questions only, 5–7 turns. You draw the conclusion."
+        },
+        "reverse": {
+          "name": "Reverse question",
+          "body": "You get an answer. Come up with the question it answers."
+        },
+        "evidence": {
+          "name": "Highlight the evidence",
+          "body": "Mark the lines in the text that your answer rests on."
+        },
+        "muddiest": {
+          "name": "Muddiest point",
+          "body": "One sentence on what's still unclear. It goes to your gap map and to your teacher."
+        },
+        "honestExit": {
+          "name": "Honest exit",
+          "body": "A worked example of a similar task with a gap, instead of the answer to yours."
+        },
+        "findError": {
+          "name": "Find the error",
+          "body": "Someone's solution looks convincing. Find where it breaks."
+        },
+        "twoLevels": {
+          "name": "Two levels",
+          "body": "Explain the same thing to a ten-year-old friend and to an examiner."
+        },
+        "conceptMap": {
+          "name": "Concept map",
+          "body": "Connect ideas with arrows and label how they relate."
+        },
+        "debate": {
+          "name": "Debate",
+          "body": "Argue with an AI opponent, then get a breakdown: logic, evidence, responses."
+        },
+        "promptLab": {
+          "name": "Prompt lab",
+          "body": "Write a prompt, see what the AI does with it, improve the wording."
+        },
+        "review": {
+          "name": "Review",
+          "body": "Concepts you've passed come back on a schedule until they stick."
+        }
+      }
     }
   },
+  "xp": {
+    "label": "XP",
+    "title": "XP for thinking on your own",
+    "sub": "Hints never cost XP. Solving without them simply earns more, and every 200 XP opens a new floor.",
+    "extras": {
+      "rubric": "for each rubric scale at 2/2",
+      "newbie": "a newbie understood your explanation",
+      "socratic": "a Socratic dialogue to the end"
+    },
+    "facts": "Streaks, daily quests and badges too. Leaderboards exist only inside a class, weekly, and only for those who opt in.",
+    "chartLabel": "XP for a solved task",
+    "rows": {
+      "self": "on your own",
+      "h1": "1 hint",
+      "h2": "2 hints",
+      "h3": "3 hints or worked example"
+    },
+    "floor": "every 200 XP is a new floor of your staircase"
+  },
   "languages": {
-    "eyebrow": "Three languages",
-    "title": "Russian, Uzbek, English — from day one",
-    "sub": "The interface and the material are independent: read a Russian textbook with an Uzbek interface, or study an English article with a Russian one.",
+    "label": "Languages",
+    "title": "Three interface languages. Material in any.",
+    "sub": "Uzbek interface and an English article? Sure: the language of the material doesn't depend on the interface language.",
+    "ui": "Interface",
+    "material": "Material",
     "items": {
       "ru": {
         "name": "Русский",
@@ -223,28 +365,81 @@
       }
     }
   },
+  "class": {
+    "label": "For teachers",
+    "title": "See where the class gets stuck. Before the test.",
+    "sub": "Share a course by code. Students work on their own, and you get a map: who is on which step, where they take hints and which mistakes keep coming back.",
+    "points": [
+      "A course opens with a six-character code",
+      "Stuck map: concepts × students",
+      "Common misconceptions and weak rubric scales",
+      "Class leaderboard, weekly and opt-in only"
+    ],
+    "cta": "Open class",
+    "map": {
+      "title": "Stuck map",
+      "course": "The Silk Road",
+      "example": "Example",
+      "code": "Code",
+      "caption": "Example stuck map: course concepts in rows, students in columns",
+      "concept": "Concept",
+      "stuck": "Stuck",
+      "students": [
+        "AK",
+        "TR",
+        "NS",
+        "DM",
+        "LU",
+        "SB"
+      ],
+      "concepts": [
+        "Routes and hubs",
+        "Caravan inns",
+        "Resale",
+        "Rich cities"
+      ],
+      "legend": {
+        "done": "done",
+        "progress": "in progress",
+        "none": "not started",
+        "stuck": "stuck"
+      },
+      "cellHint": "number = hints taken",
+      "insight": "Common misconception · {n, plural, one {# student} other {# students}}",
+      "insightText": "“The city got rich because it made silk itself”",
+      "insightConcept": "Concept 03 · Resale",
+      "weak": "Weak scale",
+      "weakValue": "Evidence from the text",
+      "weakNote": "Answers that don't lean on the material"
+    }
+  },
   "cta": {
-    "title": "Bring any material. Leave with your own understanding.",
-    "sub": "Start in a minute: no account, no card. Your progress stays in this browser.",
-    "button": "Start learning",
-    "secondary": "Browse the library"
+    "title": "Bring a text. First step in a minute.",
+    "sub": "No card and no required sign-up. Progress lives in your browser, or in your account if you log in.",
+    "button": "Start",
+    "secondary": "Open the library"
   },
   "footer": {
-    "tagline": "A self-study platform that trains thinking, not memorizing. Zina never gives the answer — only questions, hints and similar examples.",
-    "sdg": "Built for SDG 4: Quality Education",
-    "hackathon": "TRIZology hackathon, Tashkent 2026",
+    "tagline": "Teaches you to think, not to memorize.",
+    "body": "Zina never gives ready answers: only questions, hints and similar examples.",
+    "sdg": "SDG 4",
+    "sdgText": "Quality education",
+    "hackathon": "TRIZology",
+    "hackathonText": "Hackathon, Tashkent 2026",
+    "gloss": "zina is Uzbek for “stairs”",
     "product": "Product",
     "account": "Account",
     "links": {
-      "start": "Start learning",
+      "start": "Start",
+      "how": "How it works",
       "library": "Library",
       "class": "Class",
       "pricing": "Pricing",
       "signup": "Create profile",
-      "login": "Sign in",
+      "login": "Log in",
       "settings": "Settings"
     },
     "rights": "© {year} Zina",
-    "guest": "Guest mode: your progress lives in this browser."
+    "guest": "No account needed: then your progress stays in this browser."
   }
 }

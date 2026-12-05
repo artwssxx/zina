@@ -50,7 +50,7 @@ export function ImportProgress({ redirectTo, className }: { redirectTo?: string;
         onChange={(e) => void onFile(e.target.files?.[0])}
       />
       {!parsed && (
-        <Button variant="outline" onClick={() => input.current?.click()}>
+        <Button variant="secondary" onClick={() => input.current?.click()}>
           <Upload aria-hidden /> {t("choose")}
         </Button>
       )}
@@ -60,11 +60,9 @@ export function ImportProgress({ redirectTo, className }: { redirectTo?: string;
         </p>
       )}
       {parsed && (
-        <div className={cn("rounded-xl border border-line bg-bg-soft p-4 animate-fade-up")}>
+        <div className={cn("rounded-xl border-[1.5px] border-fg bg-bg-soft p-4 animate-fade-up")}>
           <div className="flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
-              <FileJson className="size-5" aria-hidden />
-            </span>
+            <FileJson className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden />
             <div className="min-w-0">
               <p className="font-semibold">{t("found", { name: parsed.name || t("noName") })}</p>
               <p className="text-sm text-fg-muted">{t("summary", { courses: parsed.courses, xp: parsed.xp })}</p>

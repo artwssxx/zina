@@ -157,12 +157,14 @@ body::before {
 }
 .dark body::before { mix-blend-mode: screen; opacity: 0.18; }
 
-h1, h2, .font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  font-weight: 600;
+@layer base {
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  h1 { line-height: 1.08; }
 }
-h1 { line-height: 1.08; }
 
 ::selection { background: var(--accent); color: var(--accent-fg); }
 

@@ -2,7 +2,9 @@
   "nav": {
     "home": "Zina bosh sahifasi",
     "main": "Asosiy menyu",
+    "how": "Qanday ishlaydi",
     "methods": "Usullar",
+    "teachers": "O'qituvchilarga",
     "pricing": "Narxlar",
     "library": "Kutubxona",
     "login": "Kirish",
@@ -11,110 +13,121 @@
     "closeMenu": "Menyuni yopish"
   },
   "hero": {
-    "eyebrow": "Fikrlashni o'rgatadigan mustaqil ta'lim · SDG 4",
-    "title": "Zina sizni <em>fikrlashga</em> undaydi",
-    "sub": "Istalgan materialni yuklang — darslik bobi, maqola, ma'ruza konspekti. Zina uni tushunchalar va topshiriqlar zinapoyasiga aylantiradi, ular sizni mulohaza qilishga undaydi. Tayyor javob bo'lmaydi: faqat savollar, ishoralar va o'xshash misollar.",
-    "cta": "O'qishni boshlash",
+    "line1": "Javobni aytmaymiz.",
+    "line2": "<em>Zina</em> quramiz.",
+    "sub": "Istalgan matnni yuklang. Zina undan savollar zinapoyasini quradi, javobga esa o'zingiz ko'tarilasiz.",
+    "cta": "Boshlash",
     "secondary": "Qanday ishlaydi",
-    "note1": "Beta davrida bepul",
-    "note2": "Ro'yxatdan o'tishsiz: natijalar brauzeringizda saqlanadi",
-    "note3": "Русский · O'zbekcha · English",
-    "stairsLabel": "Zina ishlaydigan fanlar",
-    "hintLabel": "Ishora 2 / 3",
-    "hintText": "Karvon va kema: qaysi biri ko'proq yuk tashiydi — va yuk necha qo'ldan o'tadi?",
-    "betLabel": "Tekshirishdan oldin: qanchalik ishonchingiz komil?",
-    "bet1": "Taxmin",
-    "bet2": "Shekilli",
-    "bet3": "Aniq"
+    "facts": ["Beta davrida bepul", "Ro'yxatdan o'tmasa ham bo'ladi", "Matn, .md, .pdf", "RU · UZ · EN"]
   },
-  "universal": {
-    "eyebrow": "Istalgan fan",
-    "title": "Barcha fanlar uchun yagona usul",
-    "sub": "Tarixda va matematikada fikrlash turlicha bo'ladi, shuning uchun topshiriqlar ham har xil: manba tahlili, bahs, bashorat, yangi boshlovchiga tushuntirish. Mana ular qanday ko'rinishi mumkin.",
-    "note": "Misollar shartli. Haqiqiy topshiriqlar sizning materialingizdan tuziladi.",
-    "items": {
+  "scene": {
+    "tabs": "Kurs namunalari",
+    "concepts": "4 ta tushuncha",
+    "here": "siz shu yerda",
+    "taskNo": "topshiriq 2/3",
+    "hintsUsed": "{n, plural, =0 {ishorasiz} other {3 tadan # ta ishora}}",
+    "selfNote": "Ishorasiz yechildi. Mustaqil yechim eng yuqori baholanadi.",
+    "hintStep": "{n}-pog'ona",
+    "rubricTitle": "Fikrlash rubrikasi",
+    "rubric": {
+      "accuracy": "aniqlik",
+      "reasoning": "mantiq",
+      "evidence": "dalillar",
+      "own_words": "o'z so'zi",
+      "depth": "chuqurlik"
+    },
+    "xpWhy": "{hints, plural, =0 {mustaqil} other {# ta ishora}} + 2/2 bo'lgan {max} ta shkala",
+    "courses": {
       "history": {
-        "task": "Ikki solnomachi bitta jangni turlicha tasvirlaydi. Qaysi biriga ko'proq ishonasiz — matndagi nima sizni shunday o'ylashga undaydi?",
-        "kind": "Manba tahlili"
-      },
-      "literature": {
-        "task": "Nega qahramon so'nggi sahnada jim qoladi? O'z talqiningizni matndan ikki satr bilan himoya qiling.",
-        "kind": "Dalillash"
-      },
-      "social_law": {
-        "task": "Qo'shningizning olma daraxti mevasini sizning hovlingizga tashlaydi. Olmalar kimniki? Dalil tuzing, so'ng unga o'zingiz hujum qiling.",
-        "kind": "Bahs"
-      },
-      "economics": {
-        "task": "Unga solinadigan soliq ikki baravar oshsa, non narxi nima bo'ladi? Avval bashorat qiling, so'ng zanjirni kuzating.",
-        "kind": "Bashorat"
-      },
-      "philosophy_critical_thinking": {
-        "task": "Yashirin farazni toping: «Hamma shunday qiladi — demak, bu normal».",
-        "kind": "Xatoni top"
-      },
-      "ai_prompting": {
-        "task": "Noaniq promptni shunday qayta yozingki, model fotosintezni 12 yoshli bolaga 100 so'zda tushuntirsin.",
-        "kind": "Prompt laboratoriyasi"
-      },
-      "language": {
-        "task": "Sinfdoshingizga nega «I have seen this film» deyilishini, «I saw this film» emasligini grammatik atamalarsiz tushuntiring.",
-        "kind": "Yangi boshlovchiga tushuntir"
+        "tab": "Tarix",
+        "title": "Buyuk ipak yo'li",
+        "c1": "Yo'llar va tugunlar",
+        "c2": "Karvonsaroylar",
+        "c3": "Qayta sotish",
+        "c4": "Shaharlar boyligi",
+        "kind": "Sabablar zanjiri",
+        "q": "Xitoy ipagi Rimda bir necha baravar qimmat sotilgan. Farq qayerga ketgan?",
+        "hintKind": "Savol",
+        "hint": "Yo'lda bir toy ipak necha marta egasini almashtirgan?"
       },
       "math": {
-        "task": "Do'kon avval 20%, keyin yana 20% chegirma beradi. Bu 40% chegirmami? Nega shunday yoki nega unday emasligini tushuntiring.",
-        "kind": "«Nega?» zanjiri"
+        "tab": "Matematika",
+        "title": "Foizlar",
+        "c1": "Ulush va foiz",
+        "c2": "Sonning foizi",
+        "c3": "Ketma-ket chegirmalar",
+        "c4": "Murakkab foiz",
+        "kind": "Xatoni top",
+        "q": "«Avval 20% chegirma, keyin yana 20%: jami 40%». Mulohaza qayerda buziladi?"
       },
-      "science": {
-        "task": "Agar Yer o'qi og'ma bo'lmaganida nima bo'lardi? Uchta oqibatni qadamma-qadam kuzating.",
-        "kind": "Agar shunday bo'lsa-chi?"
-      },
-      "programming": {
-        "task": "Tsikl nimani chiqarishini ishga tushirishdan oldin bashorat qiling — va ko'pchilik qaysi qadamda adashishini ayting.",
-        "kind": "Bashorat"
+      "law": {
+        "tab": "Huquq",
+        "title": "Mulk",
+        "c1": "Narsa va egasi",
+        "c2": "Yer chegarasi",
+        "c3": "Narsaning hosili",
+        "c4": "Qo'shnilar nizosi",
+        "kind": "Dalil",
+        "q": "Qo'shningizning olma daraxti hovlingizga olma tushiradi. Olmalar kimniki? Dalil keltiring.",
+        "hintKind": "Qarshi misol",
+        "hint": "Shamol ko'ylagingizni qo'shni hovliga uchirib ketsa, u qo'shnikiga aylanadimi?"
       }
     }
+  },
+  "ticker": {
+    "label": "Fanlar va fikrlash topshiriqlari",
+    "subjects": ["Tarix", "Adabiyot", "Huquq", "Iqtisodiyot", "Falsafa", "AI uchun promptlar", "Tillar", "Matematika", "Tabiiy fanlar", "Dasturlash"],
+    "kinds": ["Sabablar zanjiri", "Dalil", "Taqqoslash", "Manba tahlili", "Agar… bo'lganda", "Xatoni top", "Ikki daraja", "Tushunchalar xaritasi", "Bashorat qil", "Bahs", "Prompt-laboratoriya"]
   },
   "how": {
-    "eyebrow": "Qanday ishlaydi",
-    "title": "Zina sizni qanday fikrlashga undaydi",
-    "sub": "Uch qadam — va ularning hech biri ko'chirish haqida emas.",
+    "label": "Qanday ishlaydi",
+    "title": "Uch pog'ona. Har biriga o'zingiz chiqasiz.",
+    "sub": "Siz matn olib kelasiz, Zina zinapoya quradi, siz ko'tarilasiz. Hech bir qadamda tayyor javob yo'q.",
+    "step": "Qadam",
     "steps": {
       "upload": {
-        "title": "Istalgan narsani yuklang",
-        "body": "PDF bob, maqola, konspekt yoki oddiy matn — rus, o'zbek yoki ingliz tilida. Yoki tayyor namunadan boshlang."
+        "title": "Materialni olib keling",
+        "body": "Darslik bobi, maqola, ma'ruza konspekti yoki o'z qaydlaringiz. Matnni joylang yoki .md va .pdf yuklang: rus, o'zbek yoki ingliz tilida.",
+        "files": ["bob-5.pdf", "maruza.md", "yoki matnni joylang"]
+      },
+      "build": {
+        "title": "Zina zinapoya quradi",
+        "body": "Matndan oddiydan murakkabga qarab uchdan oltitagacha tushuncha chiqadi. Har biriga topshiriqlar beriladi, ularning kamida yarmi eslashni emas, fikrlashni talab qiladi.",
+        "concepts": "3–6 tushuncha",
+        "thinking": "≥ ½ fikrlash topshirig'i"
       },
       "climb": {
-        "title": "Tushunchalar zinapoyasidan ko'tariling",
-        "body": "Zina materialni oddiydan murakkabga qarab asosiy tushunchalarga ajratadi. Har bir tushunchada uch pog'ona bor: tushunish, qo'llash, o'z so'zlaringiz bilan tushuntirish."
-      },
-      "think": {
-        "title": "Ko'chirmang — fikrlang",
-        "body": "Ishoralar — bu savollar, javob emas. Agar butunlay qotib qolsangiz, Zina sizning emas, o'xshash topshiriqning yechimini ko'rsatadi."
+        "title": "O'zingiz ko'tarilasiz",
+        "body": "Qotib qoldingizmi? Ishora savol bo'lib keladi. Butunlay boshi berk? O'xshash topshiriqni tahlil qilamiz, o'zingiznikini esa o'zingiz yechasiz.",
+        "note": "ishora = savol, javob emas"
       }
     }
   },
-  "demo": {
-    "eyebrow": "Shu yerning o'zida sinab ko'ring",
-    "title": "Farqni bir daqiqada his qiling",
-    "sub": "Zinaning ikki kichik qismi tarixdan olingan misolda. Bu yerdan hech narsa hech qayerga yuborilmaydi.",
-    "example": "Misol",
-    "task": "Nega Samarqand va Buxoro kabi shaharlar Buyuk ipak yo'lida boyib ketgan?",
+  "methods": {
+    "label": "Usullar",
+    "title": "Ko'chirib bo'lmaydigan usullar",
+    "sub": "Chat-bot siz uchun bajonidil javob beradi. Zinada esa har bir rejim fikrlashni sizga qoldiradi. To'rttasini shu yerda sinab ko'ring: hammasi brauzerda ishlaydi, hech narsa hech qayerga yuborilmaydi.",
+    "taskLabel": "Topshiriq · Tarix",
+    "task": "Nega Samarqand va Buxoro Ipak yo'lida boyib ketgan?",
     "meter": {
-      "title": "G'oyalar hisoblagichi",
+      "title": "Jonli g'oyalar hisoblagichi",
+      "body": "O'z so'zlaringiz bilan tushuntirasiz va asosiy g'oyalar birin-ketin ochiladi. Oldindan ko'rib bo'lmaydi: ularni aytmaguningizcha yashirin turadi.",
       "placeholder": "O'z so'zlaringiz bilan tushuntiring…",
-      "count": "{total} ta asosiy g'oyadan {n} tasi",
+      "count": "{total} ta g'oyadan {n} tasi",
+      "hidden": "Yashirin g'oya",
       "ideas": {
         "crossroads": "Yo'llar shu yerda kesishgan, mollar qo'ldan qo'lga o'tgan",
         "inns": "Karvonsaroylar: dam olish, suv, savdo va yangiliklar",
-        "markup": "Har bir qayta sotuv narxni oshirgan — foydaning bir qismi shaharda qolgan"
+        "markup": "Har bir qayta sotuv narxni oshirgan, foydaning bir qismi esa shaharda qolgan"
       },
-      "note": "G'oyalarni tilga olganingiz sari ular yonadi. So'zlar — sizniki, ko'chiradigan narsa yo'q.",
-      "done": "Uchala g'oya ham bor. Haqiqiy kursda Zina endi faqat so'zlarni emas, ma'noni ham tekshirardi."
+      "note": "O'ylaganingizdek yozing. G'oyani aytganingizda u ochiladi.",
+      "done": "Uchala g'oya ham joyida. Haqiqiy kursda Zina endi faqat so'zlarni emas, ma'noni ham tekshiradi."
     },
     "hints": {
       "title": "Ishoralar zinapoyasi",
-      "level": "{n, plural, =0 {Hali ishora yo'q — o'zingiz urinib ko'ring} other {Ishlatilgan ishoralar: # / 3}}",
+      "body": "Uch pog'ona va 11 xil ishora. Avval «o'zingiz o'ylang» taymeri, oxirida halol chiqish: o'xshash topshiriq tahlili.",
+      "timer": "O'zingiz o'ylang",
+      "level": "{n, plural, =0 {Hali ishora yo'q} other {#-pog'ona, jami 3 ta}}",
       "step": "{n}-pog'ona",
       "kinds": {
         "socratic": "Savol",
@@ -126,88 +139,173 @@
       "h3": "Bo'sh joylarni to'ldiring: «U yerda to'xtagan har bir karvonga ___ kerak edi, har bir qayta sotuv esa narxni ___».",
       "thinkFirst": "Avval o'ylang · {s} s",
       "get": "Ishora olish",
-      "next": "Keyingi ishora",
-      "last": "Bu oxirgi ishora edi. Javobni baribir o'zingiz topasiz.",
-      "exit": "Halol chiqish: o'xshash misol",
-      "exitLabel": "O'XSHASH topshiriqning yechimi",
+      "next": "Keyingi pog'ona",
+      "last": "Ishoralar tugadi. Javobni baribir o'zingiz topasiz.",
+      "exit": "Halol chiqish",
+      "exitLabel": "O'xshash topshiriq tahlili",
       "exitTask": "Nega Dubay aeroporti ulkan tranzit markaziga aylandi?",
-      "ex1": "Ko'p reyslar to'g'ridan-to'g'ri uchish o'rniga shu yerda ulanadi — odamlar Dubayda samolyot almashtiradi.",
-      "ex2": "Kutish paytida yo'lovchilar ovqatlanadi, xarid qiladi, mehmonxonada tunaydi — pul shaharda qoladi.",
+      "ex1": "Ko'p reyslar to'g'ridan-to'g'ri uchish o'rniga shu yerda ulanadi, odamlar Dubayda samolyot almashtiradi.",
+      "ex2": "Kutish paytida yo'lovchilar ovqatlanadi, xarid qiladi, mehmonxonada tunaydi. Pul shaharda qoladi.",
       "yourTurn": "3-qadam sizniki: xuddi shu mantiqni Samarqandga qo'llang.",
-      "reset": "Qaytadan"
-    }
-  },
-  "methods": {
-    "eyebrow": "Usullar",
-    "title": "Chat-botdan shunchaki so'rab ololmaydigan usullar",
-    "sub": "Chat-bot siz uchun javob berishga doim tayyor. Zina esa aksincha qurilgan: har bir rejimda fikrlash ishini siz bajarasiz.",
-    "items": {
-      "bet": {
-        "title": "Ishonch tikish",
-        "body": "Tekshirishdan oldin tikasiz: taxmin, shekilli yoki aniq. Vaqt o'tib kalibrlash xaritasi nimani haqiqatan bilishingizni va nimani faqat bilgandek his qilishingizni ko'rsatadi."
+      "reset": "Qaytadan",
+      "allKinds": "11 xil ishora:",
+      "kindList": ["savol", "diqqat markazi", "qismlarga ajratish", "o'xshatish", "qarshi misol", "qiyoslash", "boshqa nuqtai nazar", "xato tushuncha ko'zgusi", "tayanch", "matnda qayerga qarash", "o'xshash misol"]
+    },
+    "bet": {
+      "title": "Ishonch tikish",
+      "body": "Tekshirishdan oldin tikasiz: taxmin, shekilli yoki aniq. Kalibrlash xaritasi xavfli zonani ko'rsatadi: ishonchingiz komil bo'lgan, lekin xato qilgan joylar.",
+      "counter": "{total} ta fikrdan {n}-si",
+      "answerLabel": "Bu to'g'rimi?",
+      "true": "To'g'ri",
+      "false": "Noto'g'ri",
+      "betLabel": "Qanchalik ishonasiz?",
+      "levels": {
+        "1": "Taxmin",
+        "2": "Shekilli",
+        "3": "Aniq"
       },
-      "firstGuess": {
-        "title": "Birinchi taxmin",
-        "body": "Tushuntirishni o'qishdan oldin javob bering. Oxirida «Avval shunday o'ylardim → endi shunday o'ylayman»ni ko'rasiz."
+      "check": "Tekshirish",
+      "next": "Keyingisi",
+      "again": "Qaytadan",
+      "right": "To'g'ri.",
+      "wrong": "Unday emas.",
+      "deeper": "Chuqurroq o'ylash uchun savol:",
+      "questions": {
+        "q1": {
+          "text": "Avval 20%, keyin yana 20% chegirma 40% chegirma bilan bir xil.",
+          "deeper": "Ikkinchi 20% qaysi summadan hisoblanadi?"
+        },
+        "q2": {
+          "text": "Yozda issiq, chunki bu paytda Yer Quyoshga yaqinroq bo'ladi.",
+          "deeper": "Unda nega iyulda Avstraliyada qish?"
+        },
+        "q3": {
+          "text": "Samarqand va Buxoro Buyuk ipak yo'li ustida joylashgan.",
+          "deeper": "Shahar karvondan mollardan tashqari yana nima olgan?"
+        }
       },
-      "ideaMeter": {
-        "title": "G'oyalar hisoblagichi",
-        "body": "O'z so'zlaringiz bilan tushuntirayotganingizda asosiy g'oyalar birma-bir yonadi."
-      },
-      "newbie": {
-        "title": "Yangi boshlovchiga tushuntir",
-        "body": "Tushunchani qiziquvchan bolaga, sinfdoshga yoki qo'shimcha savollar beradigan skeptikka o'rgating."
-      },
-      "socratic": {
-        "title": "Sokrat dialogi",
-        "body": "Faqat savollar, 5–7 qadam — va xulosaga o'zingiz kelasiz."
-      },
-      "honestExit": {
-        "title": "Halol chiqish",
-        "body": "Butunlay qotib qoldingizmi? Sizga o'z topshirig'ingiz javobi emas, o'xshash topshiriqning bo'sh joyli yechimi beriladi."
-      },
-      "hintStairs": {
-        "title": "Ishoralar zinapoyasi",
-        "body": "Yengil turtkidan tayanchgacha uch pog'ona, 11 xil ishoradan. Birinchisidan oldin qisqa «avval o'ylang» taymeri bor."
-      },
-      "steelman": {
-        "title": "Bahsdan oldin steelman",
-        "body": "Bahslashishdan oldin qarshi fikrni shunday aniq qayta aytingki, uning muallifi ostiga imzo chekkan bo'lardi."
-      },
-      "reverse": {
-        "title": "Teskari savol",
-        "body": "Sizga javob beriladi — unga mos savolni o'ylab toping. Chuqur savollar yuqoriroq baholanadi."
-      },
-      "findError": {
-        "title": "Xatoni top",
-        "body": "Boshqa o'quvchining javobi ishonarli ko'rinadi. Undagi kamchilikni toping va tushuntiring."
+      "map": {
+        "title": "Kalibrlash xaritasi",
+        "right": "To'g'ri",
+        "wrong": "Xato",
+        "sure": "Aniq",
+        "unsure": "Shubha",
+        "sureRight": "Bilaman va ishonaman",
+        "sureWrong": "Xavfli zona",
+        "unsureRight": "Yashirin bilim",
+        "unsureWrong": "O'sish zonasi",
+        "empty": "Tiking, shu yerda nuqta paydo bo'ladi."
       }
     },
-    "hintKinds": {
-      "socratic": "Sokratcha savol",
-      "focus": "Diqqat markazi",
-      "decompose": "Qismlarga ajratish",
-      "analogy": "O'xshatish",
-      "counterexample": "Qarshi misol",
-      "contrast": "Qiyoslash",
-      "perspective": "Boshqa nuqtai nazar",
-      "misconception_mirror": "Xato tushuncha ko'zgusi",
-      "scaffold": "Tayanch",
-      "source_pointer": "Manbada qayerga qarash",
-      "similar_example": "O'xshash misol"
+    "steelman": {
+      "title": "Bahsdan oldin steelman",
+      "body": "Bahslashishdan oldin qarshi fikrni shunday qayta aytingki, uning muallifi ostiga imzo cheksin. Zina buni qanchalik halol qilganingizni baholaydi.",
+      "claimLabel": "Raqib pozitsiyasi",
+      "claim": "Maktabda uy vazifasini bekor qilish kerak.",
+      "pick": "Muallif qaysi bayonga imzo chekadi?",
+      "signature": "Muallif imzosi",
+      "choose": "bayonni tanlang",
+      "signed": "imzolandi",
+      "signHere": "imzo",
+      "options": {
+        "a": {
+          "text": "Uy vazifasi dam olishga ketadigan vaqtni oladi.",
+          "feedback": "Yaqin, lekin asosiy dalil tushib qolgan: nega u o'qishga xalaqit beradi."
+        },
+        "b": {
+          "text": "Uy vazifasi ko'pincha darsni mexanik takrorlaydi, uydagi sharoit esa hammada har xil. Bu vaqtni uyqu, kitob o'qish va sinfdagi mashqqa bergan ma'qul.",
+          "feedback": "Muallif imzo chekardi. Endi halol bahslashsa bo'ladi."
+        },
+        "c": {
+          "text": "O'quvchilar shunchaki dangasa va hech narsa qilmaslikka bahona izlaydi.",
+          "feedback": "Bu dalil emas, niyat haqidagi taxmin. Muallif bunga imzo chekmaydi."
+        }
+      }
     },
-    "more": "Yana ichida:",
-    "moreItems": {
-      "evidence": "Manbada dalillarni belgilash",
-      "muddiest": "Eng tushunarsiz joy",
-      "debate": "AI raqib bilan bahs",
-      "review": "Oraliqli takrorlash"
+    "more": {
+      "title": "Yana har bir kursda",
+      "sub": "Kurs davomida eng kerakli joyda uchraydigan rejimlar.",
+      "items": {
+        "firstGuess": {
+          "name": "Birinchi taxmin",
+          "body": "Tushuntirishdan oldin javob berasiz. Oxirida ko'rasiz: «avval shunday o'ylardim, endi bunday o'ylayman»."
+        },
+        "newbie": {
+          "name": "Yangi boshlovchiga tushuntiring",
+          "body": "Bolaga, sinfdoshga yoki skeptikka. U tushunmaguncha qayta so'raydi."
+        },
+        "socratic": {
+          "name": "Suqrot dialogi",
+          "body": "Faqat savollar, 5–7 qadam. Xulosani o'zingiz chiqarasiz."
+        },
+        "reverse": {
+          "name": "Teskari savol",
+          "body": "Javob berilgan. U qaysi savolga javob ekanini o'ylab toping."
+        },
+        "evidence": {
+          "name": "Dalillarni belgilang",
+          "body": "Matnda javobingiz tayanadigan satrlarni belgilang."
+        },
+        "muddiest": {
+          "name": "Eng tushunarsiz joy",
+          "body": "Nima hali noaniq qolgani haqida bitta jumla. U bo'shliqlar xaritasiga va o'qituvchiga boradi."
+        },
+        "honestExit": {
+          "name": "Halol chiqish",
+          "body": "Topshirig'ingiz javobi o'rniga bo'sh joyli o'xshash topshiriq tahlili."
+        },
+        "findError": {
+          "name": "Xatoni toping",
+          "body": "Boshqa birovning yechimi ishonarli ko'rinadi. Qayerda buzilishini toping."
+        },
+        "twoLevels": {
+          "name": "Ikki daraja",
+          "body": "Bir narsani o'n yoshli do'stga va imtihon oluvchiga tushuntiring."
+        },
+        "conceptMap": {
+          "name": "Tushunchalar xaritasi",
+          "body": "G'oyalarni strelkalar bilan bog'lang va qanday bog'liqligini yozing."
+        },
+        "debate": {
+          "name": "Bahs",
+          "body": "AI raqib bilan bahs, keyin tahlil: mantiq, dalillar, javoblar."
+        },
+        "promptLab": {
+          "name": "Prompt-laboratoriya",
+          "body": "AI uchun so'rov yozasiz, natijani ko'rasiz va so'rovni yaxshilaysiz."
+        },
+        "review": {
+          "name": "Takrorlash",
+          "body": "O'tilgan tushunchalar mustahkamlanguncha jadval bo'yicha qaytib keladi."
+        }
+      }
     }
   },
+  "xp": {
+    "label": "XP",
+    "title": "O'zingiz o'ylaganingiz uchun XP",
+    "sub": "Ishoralar hech qachon XP ni kamaytirmaydi. Shunchaki ularsiz yechim qimmatroq, har 200 XP esa yangi qavat ochadi.",
+    "extras": {
+      "rubric": "2/2 bo'lgan har bir rubrika shkalasi uchun",
+      "newbie": "yangi boshlovchi tushuntirishingizni tushundi",
+      "socratic": "Suqrot dialogi oxirigacha"
+    },
+    "facts": "Ketma-ketliklar, kunlik kvestlar va nishonlar ham bor. Reyting faqat sinf ichida, haftalik va faqat rozi bo'lganlar uchun.",
+    "chartLabel": "Yechilgan topshiriq uchun XP",
+    "rows": {
+      "self": "mustaqil",
+      "h1": "1 ta ishora",
+      "h2": "2 ta ishora",
+      "h3": "3 ta ishora yoki tahlil"
+    },
+    "floor": "har 200 XP zinapoyangizning yangi qavati"
+  },
   "languages": {
-    "eyebrow": "Uch til",
-    "title": "Rus, o'zbek, ingliz — birinchi kundanoq",
-    "sub": "Interfeys va material bir-biriga bog'liq emas: rus tilidagi darslikni o'zbekcha interfeysda o'qing yoki inglizcha maqolani ruscha interfeysda o'rganing.",
+    "label": "Tillar",
+    "title": "Interfeysning uch tili. Material istalgan tilda.",
+    "sub": "Interfeys o'zbekcha, maqola esa inglizchami? Bemalol: material tili interfeys tiliga bog'liq emas.",
+    "ui": "Interfeys",
+    "material": "Material",
     "items": {
       "ru": {
         "name": "Русский",
@@ -223,20 +321,61 @@
       }
     }
   },
+  "class": {
+    "label": "O'qituvchilarga",
+    "title": "Sinf qayerda qotib qolgani ko'rinadi. Nazorat ishidan oldin.",
+    "sub": "Kursni kod orqali ulashing. O'quvchilar mustaqil yechadi, sizda esa xarita bo'ladi: kim qaysi pog'onada, qayerda ishora olishadi va qaysi xatolar takrorlanadi.",
+    "points": [
+      "Kurs olti belgili kod bilan ochiladi",
+      "Qiyinchiliklar xaritasi: tushunchalar × o'quvchilar",
+      "Ko'p uchraydigan xato tushunchalar va zaif shkalalar",
+      "Sinf ichidagi reyting: haftalik va faqat xohlaganlar uchun"
+    ],
+    "cta": "Sinfni ochish",
+    "map": {
+      "title": "Qiyinchiliklar xaritasi",
+      "course": "Buyuk ipak yo'li",
+      "example": "Namuna",
+      "code": "Kod",
+      "caption": "Qiyinchiliklar xaritasi namunasi: qatorlarda kurs tushunchalari, ustunlarda o'quvchilar",
+      "concept": "Tushuncha",
+      "stuck": "Qotgan",
+      "students": ["AK", "TR", "NS", "DM", "LU", "SB"],
+      "concepts": ["Yo'llar va tugunlar", "Karvonsaroylar", "Qayta sotish", "Shaharlar boyligi"],
+      "legend": {
+        "done": "o'tildi",
+        "progress": "jarayonda",
+        "none": "boshlanmagan",
+        "stuck": "qotib qoldi"
+      },
+      "cellHint": "raqam = olingan ishoralar",
+      "insight": "Ko'p uchraydigan xato · {n} ta o'quvchi",
+      "insightText": "«Shahar ipakni o'zi ishlab chiqargani uchun boyigan»",
+      "insightConcept": "03-tushuncha · Qayta sotish",
+      "weak": "Zaif shkala",
+      "weakValue": "Matndan dalillar",
+      "weakNote": "Materialga tayanmagan javoblar"
+    }
+  },
   "cta": {
-    "title": "Istalgan materialni olib keling. O'z tushunchangiz bilan keting.",
-    "sub": "Bir daqiqada boshlang: akkauntsiz, kartasiz. Natijalaringiz shu brauzerda qoladi.",
-    "button": "O'qishni boshlash",
+    "title": "Matn olib keling. Birinchi pog'ona bir daqiqada.",
+    "sub": "Karta ham, majburiy ro'yxatdan o'tish ham kerak emas. Natijalar brauzerda yoki, kirsangiz, akkauntda saqlanadi.",
+    "button": "Boshlash",
     "secondary": "Kutubxonani ochish"
   },
   "footer": {
-    "tagline": "Yodlashni emas, fikrlashni o'rgatadigan mustaqil ta'lim platformasi. Zina tayyor javob bermaydi — faqat savollar, ishoralar va o'xshash misollar.",
-    "sdg": "SDG 4 uchun yaratilgan: sifatli ta'lim",
-    "hackathon": "TRIZology xakatoni, Toshkent 2026",
+    "tagline": "Yodlashni emas, fikrlashni o'rgatadi.",
+    "body": "Zina tayyor javob bermaydi: faqat savollar, ishoralar va o'xshash misollar.",
+    "sdg": "SDG 4",
+    "sdgText": "Sifatli ta'lim",
+    "hackathon": "TRIZology",
+    "hackathonText": "Xakaton, Toshkent 2026",
+    "gloss": "zina: pog'onama-pog'ona yuqoriga",
     "product": "Mahsulot",
-    "account": "Hisob",
+    "account": "Akkaunt",
     "links": {
-      "start": "O'qishni boshlash",
+      "start": "Boshlash",
+      "how": "Qanday ishlaydi",
       "library": "Kutubxona",
       "class": "Sinf",
       "pricing": "Narxlar",
@@ -245,6 +384,6 @@
       "settings": "Sozlamalar"
     },
     "rights": "© {year} Zina",
-    "guest": "Mehmon rejimi: natijalaringiz shu brauzerda saqlanadi."
+    "guest": "Akkauntsiz ham bo'ladi: unda natijalar shu brauzerda saqlanadi."
   }
 }
