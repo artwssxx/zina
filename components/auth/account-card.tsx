@@ -14,18 +14,23 @@ export function AccountCard() {
   const [busy, setBusy] = useState(false);
   if (auth.status === "off") return null;
   return (
-    <section className="rounded-2xl border border-line bg-card p-5 shadow-soft md:p-6">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className={cn("grid size-11 place-items-center rounded-xl", auth.status === "signed_in" ? "bg-primary-soft text-primary" : "bg-bg-sunk text-fg-muted")}>
-          {auth.status === "signed_in" ? <Cloud className="size-5" /> : <CloudOff className="size-5" />}
-        </span>
+    <section
+      className={cn(
+        "animate-fade-up rounded-2xl border-[1.5px] bg-card p-5 md:p-6",
+        auth.status === "signed_in" ? "border-line-strong" : "border-dashed border-line-strong",
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-4">
         <div className="min-w-0 flex-1">
-          <p className="font-bold">{t("account.title")}</p>
-          <p className="truncate text-sm text-fg-muted">
+          <p className="flex items-center gap-2 font-display text-lg font-semibold">
+            {auth.status === "signed_in" ? <Cloud className="size-5 shrink-0 text-primary" /> : <CloudOff className="size-5 shrink-0 text-fg-faint" />}
+            {t("account.title")}
+          </p>
+          <p className="mt-1 truncate text-sm text-fg-muted">
             {auth.status === "signed_in" ? t("account.signedInAs", { email: auth.email ?? "" }) : t("account.guestNote")}
           </p>
           {auth.status === "signed_in" && (
-            <p className="text-xs text-fg-faint">
+            <p className="mt-1 font-mono text-[11px] text-fg-faint">
               {t(`account.sync.${auth.sync}`)}
               {auth.lastSync && auth.sync === "synced" ? ` · ${new Date(auth.lastSync).toLocaleTimeString()}` : ""}
             </p>
@@ -33,7 +38,7 @@ export function AccountCard() {
         </div>
         {auth.status === "signed_in" ? (
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => void syncNow()} loading={auth.sync === "syncing"}>
+            <Button variant="secondary" size="sm" onClick={() => void syncNow()} loading={auth.sync === "syncing"}>
               <RefreshCw /> {t("account.syncNow")}
             </Button>
             <Button

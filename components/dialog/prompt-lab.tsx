@@ -10,6 +10,7 @@ import { Markdown } from "@/components/markdown";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { AiErrorNote, Chip, Spinner } from "@/components/ui/misc";
+import { LIFT, MONO } from "@/components/progress/visuals";
 import { api, ApiError } from "@/lib/api";
 import { award, checkBadges, XP } from "@/lib/game";
 import { findConcept, useZina } from "@/lib/store";
@@ -155,10 +156,10 @@ async function labRun(id: string, locale: Locale) {
 function GoalCard({ goal, onChange }: { goal: Goal; onChange?: () => void }) {
   const t = useTranslations("dialog.lab");
   return (
-    <section className="rounded-2xl border border-line bg-card p-5 shadow-soft md:p-6">
+    <section className="rounded-2xl border-[1.5px] border-fg bg-card p-5 shadow-[6px_6px_0_0_var(--step)] md:p-6">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary">
-          <Target className="size-4" /> {t("goalTitle")}
+        <span className={cn(MONO, "inline-flex items-center gap-1.5 text-primary")}>
+          <Target className="size-3.5" /> {t("goalTitle")}
         </span>
         {goal.source === "course" && <Chip tone="primary">{t("fromCourse")}</Chip>}
         <div className="flex-1" />
@@ -168,13 +169,13 @@ function GoalCard({ goal, onChange }: { goal: Goal; onChange?: () => void }) {
           </Button>
         )}
       </div>
-      <p className="mt-2 text-lg font-bold leading-snug text-fg text-pretty md:text-xl">{goal.goal}</p>
+      <p className="mt-3 font-display text-lg font-semibold leading-snug text-fg text-pretty md:text-xl">{goal.goal}</p>
       {goal.criteria.length > 0 && (
-        <div className="mt-4">
-          <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("criteria")}</p>
+        <div className="mt-5">
+          <p className={cn(MONO, "text-fg-faint")}>{t("criteria")}</p>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {goal.criteria.map((c, i) => (
-              <li key={i} className="flex items-start gap-2 rounded-xl bg-bg-soft px-3 py-2 text-sm">
+              <li key={i} className="flex items-start gap-2 rounded-lg border-[1.5px] border-line-strong bg-bg-soft px-3 py-2 text-sm">
                 <Check className="mt-0.5 size-4 shrink-0 text-primary" /> {c}
               </li>
             ))}
@@ -191,12 +192,12 @@ function PresetPicker({ concept, onPick }: { concept: Concept; onPick: (g: Goal)
   return (
     <section className="space-y-4" aria-labelledby="lab-pick">
       <div className="max-w-2xl">
-        <h2 id="lab-pick" className="text-xl font-extrabold tracking-tight">
+        <h2 id="lab-pick" className="text-2xl">
           {t("pickTitle")}
         </h2>
-        <p className="mt-1 text-fg-muted">{t("pickBody")}</p>
+        <p className="mt-1.5 text-fg-muted">{t("pickBody")}</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-3">
         {PRESETS.map(({ key, icon: Icon }, i) => {
           const goal: Goal = {
             goal: t(`presets.${key}.goal`, { topic }),
@@ -209,13 +210,14 @@ function PresetPicker({ concept, onPick }: { concept: Concept; onPick: (g: Goal)
               <button
                 type="button"
                 onClick={() => onPick(goal)}
-                className="group flex h-full w-full flex-col rounded-2xl border border-line bg-card p-5 text-left shadow-soft transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lift"
+                className={cn(LIFT, "group flex h-full w-full flex-col rounded-2xl bg-card p-5 text-left")}
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-fg">
-                  <Icon className="size-6" />
+                <span className={cn(MONO, "flex items-center gap-2 text-fg-faint")}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <Icon className="size-3.5 text-primary" />
+                  {t(`presets.${key}.name`)}
                 </span>
-                <span className="mt-4 text-xs font-bold uppercase tracking-wide text-fg-faint">{t(`presets.${key}.name`)}</span>
-                <span className="mt-1 font-bold leading-snug text-fg">{goal.goal}</span>
+                <span className="mt-3 font-bold leading-snug text-fg">{goal.goal}</span>
               </button>
             </div>
           );
@@ -245,18 +247,21 @@ function PromptEditor({
     if (v && !disabled) onRun(v);
   };
   return (
-    <section className="animate-fade-up rounded-2xl border-2 border-primary/30 bg-card p-4 shadow-soft md:p-5">
+    <section className="animate-fade-up rounded-2xl border-[1.5px] border-primary bg-card p-4 md:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor="lab-prompt" className="text-base font-bold">
+        <label htmlFor="lab-prompt" className="font-display text-base font-semibold">
           {iteration === 1 ? t("promptLabel") : t("improveLabel")}
         </label>
-        <span className="flex items-center gap-2 text-xs font-semibold text-fg-muted">
+        <span className={cn(MONO, "flex items-center gap-2 text-fg-muted")}>
           <span className="flex items-end gap-1" aria-hidden>
             {Array.from({ length: MAX_ITER }, (_, i) => (
               <span
                 key={i}
-                className={cn("w-3 rounded-[3px]", i < iteration - 1 ? "bg-accent" : i === iteration - 1 ? "bg-primary" : "border border-line bg-bg-sunk")}
-                style={{ height: 6 + i * 4 }}
+                className={cn(
+                  "w-3.5 rounded-t-[2px] border-[1.5px]",
+                  i < iteration - 1 ? "border-fg bg-accent" : i === iteration - 1 ? "border-fg bg-primary" : "border-dashed border-line-strong",
+                )}
+                style={{ height: 8 + i * 4 }}
               />
             ))}
           </span>
@@ -288,7 +293,7 @@ function PromptEditor({
             {t("finish")}
           </Button>
         )}
-        <span className="ml-auto hidden text-xs text-fg-faint md:inline">{t("runHint")}</span>
+        <span className="ml-auto hidden font-mono text-[11px] text-fg-faint md:inline">{t("runHint")}</span>
       </div>
     </section>
   );
@@ -298,9 +303,9 @@ function IterationCard({ index, prompt, output, meta, open }: { index: number; p
   const t = useTranslations("dialog.lab");
   const g = meta.grade;
   return (
-    <details open={open} className="group animate-fade-up rounded-2xl border border-line bg-card shadow-soft">
+    <details open={open} className="group animate-fade-up rounded-2xl border-[1.5px] border-line-strong bg-card open:border-fg">
       <summary className="flex min-h-14 cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
-        <span className="grid size-8 place-items-center rounded-lg bg-bg-soft text-sm font-extrabold tabular-nums">{index + 1}</span>
+        <span className={cn(MONO, "text-fg-faint")}>{String(index + 1).padStart(2, "0")}</span>
         <span className="font-bold">{t("attemptShort", { n: index + 1 })}</span>
         {meta.improved && (
           <Chip tone="primary">
@@ -311,45 +316,45 @@ function IterationCard({ index, prompt, output, meta, open }: { index: number; p
           {g.goal_reached ? <Check /> : <Target />}
           {g.goal_reached ? t("reached") : t("notReached")}
         </Chip>
-        <span className="ml-auto text-xl font-extrabold tabular-nums">
+        <span className="ml-auto font-display text-2xl font-semibold tabular-nums">
           {meta.total}
           <span className="text-sm text-fg-faint">/10</span>
         </span>
         <ChevronDown className="size-4 text-fg-muted transition-transform group-open:rotate-180" />
       </summary>
-      <div className="space-y-5 border-t border-line p-4 md:p-5">
+      <div className="space-y-5 border-t-[1.5px] border-line-strong p-4 md:p-5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("yourPrompt")}</p>
-          <p className="mt-1.5 whitespace-pre-wrap rounded-xl bg-bg-soft p-3 text-sm leading-relaxed text-fg-muted">{prompt}</p>
+          <p className={cn(MONO, "text-fg-faint")}>{t("yourPrompt")}</p>
+          <p className="mt-1.5 whitespace-pre-wrap rounded-r-xl border-l-4 border-primary bg-bg-soft p-3 font-mono text-[13px] leading-relaxed text-fg-muted">{prompt}</p>
         </div>
         <div>
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-fg-faint">
-            <Bot className="size-4" /> {t("output")}
+          <p className={cn(MONO, "flex items-center gap-1.5 text-fg-faint")}>
+            <Bot className="size-3.5" /> {t("output")}
           </p>
-          <div className="mt-1.5 max-h-[420px] overflow-y-auto rounded-xl border border-line bg-bg p-4 scrollbar-thin">
+          <div className="mt-1.5 max-h-[420px] overflow-y-auto rounded-xl border-[1.5px] border-line-strong bg-bg p-4 scrollbar-thin">
             <Markdown>{output}</Markdown>
           </div>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
-          <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("rubricTitle")}</p>
+          <div className="space-y-3.5">
+            <p className={cn(MONO, "text-fg-faint")}>{t("rubricTitle")}</p>
             {RUBRIC.map((k) => (
               <ScoreBar key={k} label={t(`rubric.${k}`)} value={g[k]} />
             ))}
           </div>
           <div className="space-y-3">
             {g.strongest_part && (
-              <div className="rounded-xl bg-primary-soft p-4">
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary">
-                  <ThumbsUp className="size-4" /> {t("strongest")}
+              <div className="rounded-xl border-[1.5px] border-primary/50 bg-primary-soft p-4">
+                <p className={cn(MONO, "flex items-center gap-2 text-primary")}>
+                  <ThumbsUp className="size-3.5" /> {t("strongest")}
                 </p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-fg">{g.strongest_part}</p>
               </div>
             )}
             {g.improve_question && (
-              <div className="rounded-xl bg-info-soft p-4">
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-info">
-                  <CircleHelp className="size-4" /> {t("improveQuestion")}
+              <div className="rounded-xl border-[1.5px] border-info/50 bg-info-soft p-4">
+                <p className={cn(MONO, "flex items-center gap-2 text-info")}>
+                  <CircleHelp className="size-3.5" /> {t("improveQuestion")}
                 </p>
                 <p className="mt-1.5 text-[15px] font-semibold leading-relaxed text-fg">{g.improve_question}</p>
               </div>
@@ -382,14 +387,14 @@ function ScoreLine({ totals }: { totals: number[] }) {
     >
       {[0, 5, 10].map((v) => (
         <g key={v}>
-          <line x1={padL} x2={W - padR} y1={y(v)} y2={y(v)} className="stroke-line" strokeDasharray="3 4" />
-          <text x={padL - 8} y={y(v) + 3.5} textAnchor="end" className="fill-fg-faint text-[10px]">
+          <line x1={padL} x2={W - padR} y1={y(v)} y2={y(v)} className={v === 0 ? "stroke-fg" : "stroke-line-strong"} strokeWidth={v === 0 ? 1.5 : 1} strokeDasharray={v === 0 ? undefined : "3 4"} />
+          <text x={padL - 8} y={y(v) + 3.5} textAnchor="end" className="fill-fg-faint font-mono text-[10px]">
             {v}
           </text>
         </g>
       ))}
       {totals.length > 1 && (
-        <polyline points={pts} fill="none" className="stroke-primary" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={pts} fill="none" className="stroke-primary" strokeWidth={2.5} strokeLinejoin="miter" strokeLinecap="square" />
       )}
       {Array.from({ length: MAX_ITER }, (_, i) => {
         const v = totals[i];
@@ -399,13 +404,13 @@ function ScoreLine({ totals }: { totals: number[] }) {
               <circle cx={x(i)} cy={y(0)} r={5} fill="none" className="stroke-line-strong" strokeDasharray="2 3" />
             ) : (
               <>
-                <circle cx={x(i)} cy={y(v)} r={6.5} className="fill-accent stroke-card" strokeWidth={2.5} />
-                <text x={x(i)} y={y(v) - 11} textAnchor="middle" className="fill-fg text-[11px] font-bold">
+                <rect x={x(i) - 6} y={y(v) - 6} width={12} height={12} rx={2} className="animate-pop fill-accent stroke-fg" strokeWidth={1.5} style={{ animationDelay: `${i * 90}ms`, transformBox: "fill-box", transformOrigin: "center" }} />
+                <text x={x(i)} y={y(v) - 12} textAnchor="middle" className="fill-fg font-mono text-[11px] font-bold">
                   {v}
                 </text>
               </>
             )}
-            <text x={x(i)} y={H - 6} textAnchor="middle" className="fill-fg-faint text-[10px] font-semibold">
+            <text x={x(i)} y={H - 6} textAnchor="middle" className="fill-fg-faint font-mono text-[10px] font-semibold">
               {i + 1}
             </text>
           </g>
@@ -419,20 +424,20 @@ function SidePanel({ totals }: { totals: number[] }) {
   const t = useTranslations("dialog.lab");
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-line bg-card p-5 shadow-soft">
-        <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("scoreLine")}</p>
+      <section className="rounded-2xl border-[1.5px] border-line-strong bg-card p-5">
+        <p className={cn(MONO, "text-fg-faint")}>{t("scoreLine")}</p>
         <div className="mt-3">
           <ScoreLine totals={totals} />
         </div>
-        <p className="mt-1 text-center text-xs text-fg-faint">{t("scoreAxis")}</p>
+        <p className={cn(MONO, "mt-1 text-center text-fg-faint")}>{t("scoreAxis")}</p>
       </section>
-      <section className="rounded-2xl border border-line bg-bg-soft p-5">
-        <p className="text-sm font-bold">{t("checklistTitle")}</p>
-        <ul className="mt-3 space-y-2.5">
+      <section className="rounded-2xl border-[1.5px] border-dashed border-line-strong bg-bg-soft p-5">
+        <p className="font-display text-base font-semibold">{t("checklistTitle")}</p>
+        <ul className="mt-3 divide-y divide-line border-y border-line">
           {RUBRIC.map((k) => (
-            <li key={k} className="text-sm">
-              <span className="font-semibold text-fg">{t(`rubric.${k}`)}</span>
-              <span className="text-fg-muted"> — {t(`rubricHint.${k}`)}</span>
+            <li key={k} className="py-2 text-sm">
+              <span className="block font-semibold text-fg">{t(`rubric.${k}`)}</span>
+              <span className="block text-fg-muted">{t(`rubricHint.${k}`)}</span>
             </li>
           ))}
         </ul>
@@ -522,7 +527,7 @@ export function PromptLabMode({ course, concept, locale }: ModeProps) {
         ))}
 
         {waiting && (
-          <div className="flex animate-fade-up items-center gap-3 rounded-2xl border border-line bg-card p-5 shadow-soft" role="status">
+          <div className="flex animate-fade-up items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-card p-5" role="status">
             <Spinner />
             <span className="font-semibold text-fg-muted">{t("running")}</span>
           </div>
@@ -540,13 +545,16 @@ export function PromptLabMode({ course, concept, locale }: ModeProps) {
         )}
 
         {session?.done && (
-          <section className="animate-fade-up rounded-2xl border border-accent/60 bg-accent-soft p-5 shadow-soft md:p-6" aria-live="polite">
+          <section
+            className="animate-fade-up rounded-2xl border-[1.5px] border-fg bg-accent-soft p-5 shadow-[6px_6px_0_0_var(--step)] md:p-6"
+            aria-live="polite"
+          >
             <div className="flex items-start gap-4">
-              <span className="grid size-12 shrink-0 animate-pop place-items-center rounded-2xl bg-accent text-[#3d2c00]">
-                <FlaskConical className="size-6" />
+              <span className="grid size-12 shrink-0 animate-step-in place-items-center rounded-lg border-[1.5px] border-fg bg-accent text-[#2b1f00] shadow-[3px_3px_0_0_var(--step)]">
+                <Check className="size-6" strokeWidth={3} />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-lg font-extrabold leading-tight">{t("doneTitle")}</h2>
+                <h2 className="text-xl leading-tight">{t("doneTitle")}</h2>
                 <p className="mt-0.5 text-sm text-fg-muted">{t("doneBody", { best: r.best ?? 0, n: iters.length })}</p>
               </div>
               {r.xp ? <XpChip amount={r.xp} /> : null}

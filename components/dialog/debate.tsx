@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  ArrowRight, CircleHelp, Crosshair, Info, PenLine, Quote, RotateCcw, Scale, ShieldCheck, Swords, ThumbsUp,
+  ArrowRight, CircleHelp, Crosshair, Info, PenLine, RotateCcw, Scale, ShieldCheck, Swords, ThumbsUp,
 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -10,6 +10,7 @@ import { LogoMark } from "@/components/brand/logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { AiErrorNote, Spinner } from "@/components/ui/misc";
+import { MONO } from "@/components/progress/visuals";
 import { api, ApiError, conceptCtx } from "@/lib/api";
 import { award, checkBadges, progressQuest, XP } from "@/lib/game";
 import { findConcept, useZina } from "@/lib/store";
@@ -20,7 +21,7 @@ import {
   clamp02, createSession, latestSession, patchResult, patchSession, toApiMessages, useAutoJob, userTurns,
   type Job, type ModeProps,
 } from "./session";
-import { ScoreBar, StageStairs, StartOverButton, XpChip } from "./shared";
+import { CRISP_CHAT, ScoreBar, StageStairs, StartOverButton, XpChip } from "./shared";
 
 const ROUNDS = 3;
 const STEELMAN_TRIES = 2;
@@ -171,15 +172,14 @@ function debateJob(session: DialogSession | undefined, conceptId: string, locale
 function PositionCard({ claim, isTopic, note }: { claim: string; isTopic?: boolean; note?: boolean }) {
   const t = useTranslations("dialog.debate");
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-line bg-card p-5 shadow-soft md:p-6">
-      <Quote className="pointer-events-none absolute -right-2 -top-2 size-24 text-bg-sunk" aria-hidden />
-      <p className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary">
+    <section className="rounded-2xl border-[1.5px] border-fg bg-card p-5 md:p-6">
+      <p className={cn(MONO, "flex items-center gap-2 text-primary")}>
         <LogoMark className="size-5" /> {t(isTopic ? "positionLabelTopic" : "positionLabel")}
       </p>
-      <blockquote className="relative mt-3 border-l-4 border-accent pl-4 text-lg font-bold leading-snug text-fg text-pretty md:text-xl">
+      <blockquote className="mt-4 border-l-4 border-accent pl-4 font-display text-lg font-semibold leading-snug text-fg text-pretty md:text-xl">
         {claim}
       </blockquote>
-      {note && <p className="relative mt-3 text-sm text-fg-muted">{t("positionNote")}</p>}
+      {note && <p className="mt-4 text-sm text-fg-muted">{t("positionNote")}</p>}
     </section>
   );
 }
@@ -190,22 +190,23 @@ function Intro({ claim, isTopic, onStart }: { claim: string; isTopic: boolean; o
   return (
     <div className="animate-fade-up space-y-5">
       <PositionCard claim={claim} isTopic={isTopic} note />
-      <section className="rounded-2xl border border-line bg-card p-5 shadow-soft md:p-6">
-        <h2 className="text-lg font-extrabold">{t("howTitle")}</h2>
-        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+      <section className="rounded-2xl border-[1.5px] border-line-strong bg-card p-5 md:p-6">
+        <h2 className="text-xl">{t("howTitle")}</h2>
+        <ol className="mt-5 grid items-end gap-3 sm:grid-cols-4">
           {steps.map((k, i) => (
-            <li key={k} className="flex items-start gap-3 rounded-xl border border-line bg-bg-soft p-3.5">
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-sm font-extrabold text-primary-fg">
-                {i + 1}
-              </span>
-              <span>
-                <span className="block font-bold">{t(`stages.${k}`)}</span>
-                <span className="block text-sm text-fg-muted">{t(`stageHints.${k}`)}</span>
-              </span>
+            <li
+              key={k}
+              className="flex animate-fade-up flex-col rounded-lg border-[1.5px] border-line-strong bg-bg-soft p-3.5 sm:min-h-[var(--h)] sm:rounded-b-none sm:border-b-0"
+              style={{ animationDelay: `${100 + i * 80}ms`, ["--h" as string]: `${120 + i * 26}px` }}
+            >
+              <span className={cn(MONO, "text-primary")}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-1.5 block font-bold leading-snug">{t(`stages.${k}`)}</span>
+              <span className="mt-1 block text-sm leading-snug text-fg-muted">{t(`stageHints.${k}`)}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-4 flex items-start gap-2 text-sm text-fg-muted">
+        <div className="hidden h-[1.5px] bg-fg sm:block" aria-hidden />
+        <p className="mt-5 flex items-start gap-2 text-sm text-fg-muted">
           <Scale className="mt-0.5 size-4 shrink-0 text-primary" /> {t("notVictory")}
         </p>
         <Button size="lg" className="mt-6" onClick={onStart}>
@@ -257,7 +258,7 @@ function SignatureGauge({ value }: { value: number | null }) {
           {value === null ? (
             <Spinner className="mb-2 size-7" />
           ) : (
-            <span key={value} className="animate-pop text-4xl font-extrabold tabular-nums text-fg">
+            <span key={value} className="animate-pop font-display text-4xl font-semibold tabular-nums text-fg">
               {value}%
             </span>
           )}
@@ -294,10 +295,8 @@ function SteelmanCard({
   if (r.unlocked) {
     const best = checked.reduce((m, a) => Math.max(m, a.signature ?? 0), 0);
     return (
-      <div className="flex items-center gap-3 rounded-2xl border border-line bg-bg-soft px-4 py-3">
-        <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", fair ? "bg-primary-soft text-primary" : "bg-card text-fg-muted")}>
-          <ShieldCheck className="size-5" />
-        </span>
+      <div className="flex items-center gap-3 rounded-xl border-[1.5px] border-line-strong bg-bg-soft px-4 py-3">
+        <ShieldCheck className={cn("size-5 shrink-0", fair ? "text-primary" : "text-fg-muted")} />
         <p className="text-sm text-fg-muted">
           <span className="font-bold text-fg">{t("steelmanShort")}</span> {t("steelmanSummary", { n: best })}
         </p>
@@ -312,13 +311,13 @@ function SteelmanCard({
   };
 
   return (
-    <section className="animate-fade-up rounded-2xl border-2 border-primary/30 bg-card p-5 shadow-soft md:p-6" aria-labelledby="steelman-title">
-      <p className="text-xs font-bold uppercase tracking-wide text-primary">{t("steelmanStep")}</p>
-      <h2 id="steelman-title" className="mt-1 text-lg font-extrabold leading-tight md:text-xl">
+    <section className="animate-fade-up rounded-2xl border-[1.5px] border-primary bg-card p-5 md:p-6" aria-labelledby="steelman-title">
+      <p className={cn(MONO, "text-primary")}>{t("steelmanStep")}</p>
+      <h2 id="steelman-title" className="mt-2 text-xl leading-tight md:text-2xl">
         {t("steelmanTitle")}
       </h2>
       <p className="mt-1.5 leading-relaxed text-fg-muted">{t("steelmanBody")}</p>
-      <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-info-soft p-3.5 text-sm text-fg">
+      <p className="mt-4 flex items-start gap-2.5 rounded-xl border-[1.5px] border-info/50 bg-info-soft p-3.5 text-sm text-fg">
         <Info className="mt-0.5 size-4 shrink-0 text-info" /> {t("steelmanWhy")}
       </p>
 
@@ -333,13 +332,13 @@ function SteelmanCard({
                 <>
                   <p className={cn("font-bold", fair ? "text-primary" : "text-fg")}>{fair ? t("fair") : t("notFair")}</p>
                   {lastChecked.missing && (
-                    <div className="mt-3 rounded-xl border border-line bg-bg-soft p-3.5">
-                      <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("missing")}</p>
+                    <div className="mt-3 rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-3.5">
+                      <p className={cn(MONO, "text-fg-faint")}>{t("missing")}</p>
                       <p className="mt-1 text-[15px] leading-relaxed text-fg">{lastChecked.missing}</p>
                     </div>
                   )}
                   {checked.length > 1 && (
-                    <p className="mt-2 text-xs text-fg-faint tabular-nums">
+                    <p className="mt-2 font-mono text-[11px] text-fg-faint tabular-nums">
                       {checked.map((a, i) => t("tryN", { n: i + 1, v: a.signature ?? 0 })).join(" · ")}
                     </p>
                   )}
@@ -358,7 +357,7 @@ function SteelmanCard({
             <span className="inline-flex items-center gap-1.5">
               <PenLine className="size-4 text-primary" /> {t("steelmanLabel")}
             </span>
-            <span className="text-xs font-medium text-fg-muted">{t("attempt", { n: checked.length + 1, total: STEELMAN_TRIES })}</span>
+            <span className={cn(MONO, "text-fg-muted")}>{t("attempt", { n: checked.length + 1, total: STEELMAN_TRIES })}</span>
           </label>
           <Textarea
             id="steelman"
@@ -375,7 +374,7 @@ function SteelmanCard({
       )}
 
       {canContinue && !pending && (
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5">
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t-[1.5px] border-dashed border-line-strong pt-5">
           <Button onClick={() => patchResult(session.id, { unlocked: true })}>
             <Swords /> {t("toDebate")}
           </Button>
@@ -392,8 +391,11 @@ function RoundPips({ used }: { used: number }) {
       {Array.from({ length: ROUNDS }, (_, i) => (
         <span
           key={i}
-          className={cn("w-3 rounded-[3px]", i < used ? "bg-primary" : "border border-line bg-bg-sunk")}
-          style={{ height: 6 + i * 4 }}
+          className={cn(
+            "w-3.5 rounded-t-[2px] border-[1.5px]",
+            i < used ? "border-fg bg-primary" : "border-dashed border-line-strong",
+          )}
+          style={{ height: 8 + i * 4 }}
         />
       ))}
     </span>
@@ -415,15 +417,15 @@ function VerdictBlock({
 }) {
   if (!text) return null;
   const tones = {
-    primary: "bg-primary-soft",
-    neutral: "bg-bg-soft border border-line",
-    info: "bg-info-soft",
+    primary: "border-primary/50 bg-primary-soft",
+    neutral: "border-line-strong bg-bg-soft",
+    info: "border-info/50 bg-info-soft",
   };
   const ink = { primary: "text-primary", neutral: "text-fg-muted", info: "text-info" };
   return (
-    <div className={cn("rounded-xl p-4", tones[tone], className)}>
-      <p className={cn("flex items-center gap-2 text-xs font-bold uppercase tracking-wide", ink[tone])}>
-        <Icon className="size-4" /> {title}
+    <div className={cn("rounded-xl border-[1.5px] p-4", tones[tone], className)}>
+      <p className={cn(MONO, "flex items-center gap-2", ink[tone])}>
+        <Icon className="size-3.5" /> {title}
       </p>
       <p className="mt-1.5 leading-relaxed text-fg">{text}</p>
     </div>
@@ -434,18 +436,21 @@ function VerdictCard({ verdict, xp, conceptId, onRestart }: { verdict: Verdict; 
   const t = useTranslations("dialog.debate");
   const crit = ["reasoning", "evidence", "responsiveness"] as const;
   return (
-    <section className="animate-fade-up rounded-2xl border border-line bg-card p-5 shadow-lift md:p-6" aria-live="polite">
+    <section
+      className="animate-fade-up rounded-2xl border-[1.5px] border-fg bg-card p-5 shadow-[6px_6px_0_0_var(--step)] md:p-6"
+      aria-live="polite"
+    >
       <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 animate-pop place-items-center rounded-2xl bg-primary-soft text-primary">
-          <Scale className="size-6" />
-        </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-extrabold leading-tight">{t("verdictTitle")}</h2>
-          <p className="mt-0.5 text-sm text-fg-muted">{t("verdictNote")}</p>
+          <p className={cn(MONO, "flex items-center gap-1.5 text-primary")}>
+            <Scale className="size-3.5" /> {t("stages.verdict")}
+          </p>
+          <h2 className="mt-2 text-2xl leading-tight">{t("verdictTitle")}</h2>
+          <p className="mt-1 text-sm text-fg-muted">{t("verdictNote")}</p>
         </div>
         {xp ? <XpChip amount={xp} /> : null}
       </div>
-      <div className="mt-5 space-y-3.5 rounded-xl border border-line bg-bg-soft p-4">
+      <div className="mt-5 space-y-4 rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-4">
         {crit.map((k) => (
           <ScoreBar key={k} label={t(`criteria.${k}`)} hint={t(`criteriaHint.${k}`)} value={verdict[k]} />
         ))}
@@ -460,7 +465,7 @@ function VerdictCard({ verdict, xp, conceptId, onRestart }: { verdict: Verdict; 
         <Button onClick={onRestart}>
           <RotateCcw /> {t("again")}
         </Button>
-        <Link href={`/app/dialog/newbie/${conceptId}`} className={buttonVariants({ variant: "outline" })}>
+        <Link href={`/app/dialog/newbie/${conceptId}`} className={buttonVariants({ variant: "secondary" })}>
           {t("nextNewbie")} <ArrowRight />
         </Link>
       </div>
@@ -531,6 +536,7 @@ export function DebateMode({ course, concept, locale }: ModeProps) {
       <PositionCard claim={claim} isTopic={r.claimIsTopic} />
 
       <ChatThread
+        className={CRISP_CHAT}
         items={opening ? toItems([opening], 0) : []}
         typing={jobKind === "open" && waiting}
         typingLabel={t("openingTyping")}
@@ -552,6 +558,7 @@ export function DebateMode({ course, concept, locale }: ModeProps) {
         <>
           {rounds.length > 0 && (
             <ChatThread
+              className={CRISP_CHAT}
               items={toItems(rounds, 1)}
               typing={jobKind === "turn" && waiting}
               error={jobKind === "turn" ? error : null}
@@ -562,11 +569,9 @@ export function DebateMode({ course, concept, locale }: ModeProps) {
           {r.verdict ? (
             <VerdictCard verdict={r.verdict} xp={r.xp} conceptId={concept.id} onRestart={start} />
           ) : roundsDone ? (
-            <section className="animate-fade-up rounded-2xl border border-line bg-bg-soft p-5 text-center md:p-6">
-              <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-card text-primary shadow-soft">
-                <Scale className="size-6" />
-              </span>
-              <h3 className="mt-3 text-lg font-extrabold">{t("roundsDone")}</h3>
+            <section className="animate-fade-up rounded-2xl border-[1.5px] border-dashed border-line-strong bg-bg-soft p-5 text-center md:p-7">
+              <Scale className="mx-auto size-7 text-primary" />
+              <h3 className="mt-3 font-display text-xl font-semibold">{t("roundsDone")}</h3>
               <p className="mx-auto mt-1 max-w-md text-fg-muted">{t("roundsDoneBody")}</p>
               {jobKind === "verdict" && error ? (
                 <AiErrorNote code={error} onRetry={retry} className="mt-4 text-left" />

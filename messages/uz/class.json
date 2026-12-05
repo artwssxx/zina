@@ -1,6 +1,6 @@
 {
   "title": "Sinf",
-  "sub": "O'qituvchi kursni guruh bilan ulashadi va o'quvchilar qayerda qiynalayotganini ko'radi. O'quvchilar mustaqil o'qiydi — o'qituvchiga javoblar emas, faqat natijalar xulosasi boradi.",
+  "sub": "O'qituvchi kursni guruh bilan ulashadi va o'quvchilar qayerda qiynalayotganini ko'radi. O'quvchilar mustaqil o'qiydi, o'qituvchiga faqat natijalar xulosasi boradi, javoblar emas.",
   "tabs": {
     "teacher": "Men o'qituvchiman",
     "student": "Men o'quvchiman"
@@ -13,7 +13,7 @@
     },
     "class_not_found": {
       "title": "Bunday kodli sinf yo'q",
-      "body": "Kodni o'qituvchingiz bilan tekshiring — u 6 ta belgidan iborat."
+      "body": "Kodni o'qituvchingiz bilan tekshiring: u 6 ta belgidan iborat."
     },
     "bad_code": {
       "title": "Kodni tekshiring",
@@ -92,14 +92,14 @@
     "notOnThisDevice": "bu brauzerda yo'q",
     "removeCourse": "«{title}» kursini sinfdan olib tashlash",
     "boardToggle": "Sinfning haftalik reytingi",
-    "boardDesc": "Unda faqat qatnashishga rozi bo'lgan o'quvchilar — shu haftadagi mustaqil ish uchun XP bo'yicha. Umumiy reyting yo'q.",
+    "boardDesc": "Unda faqat qatnashishga rozi bo'lgan o'quvchilar bor. Shu haftadagi mustaqil ish uchun XP hisoblanadi. Umumiy reyting yo'q.",
     "mapTitle": "Qiyinchiliklar xaritasi",
     "mapSub": "Har bir o'quvchi qaysi pog'onada, nechta ishora olgan va qaysi xato tushunchalar takrorlanmoqda.",
     "lastSync": "Oxirgi sinxronlash: {when}",
     "refresh": "Yangilash",
     "noCourses": {
       "title": "Sinfda hali kurslar yo'q",
-      "body": "Yuqorida kurslaringizdan birini ulashing — shunda xaritada natijalar paydo bo'ladi."
+      "body": "Yuqorida kurslaringizdan birini ulashing, shunda xaritada natijalar paydo bo'ladi."
     },
     "forgetConfirm": "Sinf shu brauzerdan olib tashlansinmi? U serverda qoladi, lekin kalitsiz uni boshqara olmaysiz.",
     "forgetYes": "Olib tashlash",
@@ -123,7 +123,7 @@
     "stuckCol": "Qiynalmoqda",
     "cellLabel": "{name}: 3 dan {steps}-pog'ona, ishoralar: {hints}, xatolar: {fails}",
     "cellNone": "{name}: hali boshlamagan",
-    "cellHint": "Katakdagi son — olingan ishoralar soni. Batafsil ko'rish uchun kursorni olib boring.",
+    "cellHint": "Katakdagi son olingan ishoralar sonini ko'rsatadi. Batafsil ko'rish uchun kursorni olib boring.",
     "insightsTitle": "Qayerda qiynalishmoqda",
     "noInsights": "Hozircha umumiy qiyinchiliklar yo'q.",
     "insightStats": "Qiynalmoqda: {started} tadan {stuck} tasi · ishoralar: {hints} · o'rtacha pog'ona: {avg}",
@@ -135,7 +135,7 @@
     "off": "O'qituvchi reytingni yoqmagan.",
     "title": "Hafta reytingi",
     "week": "{week}",
-    "notIn": "Siz reytingda yo'qsiz — paydo bo'lish uchun yuqorida qatnashishni yoqing.",
+    "notIn": "Siz reytingda yo'qsiz. Paydo bo'lish uchun yuqorida qatnashishni yoqing.",
     "empty": "Reytingda hali hech kim yo'q.",
     "you": "siz",
     "xp": "{n} XP",
@@ -161,7 +161,7 @@
     "syncing": "Natijalar yuborilmoqda…",
     "syncedAt": "Natijalar {time} da yuborildi",
     "syncNote": "Bu sahifani har safar ochganingizda natijalaringiz o'qituvchiga yuboriladi.",
-    "privacy": "O'qituvchi pog'onalarni, ishoralar sonini va xato turlarini ko'radi — javoblaringizni hech qachon ko'rmaydi.",
+    "privacy": "O'qituvchi pog'onalarni, ishoralar sonini va xato turlarini ko'radi. Javoblaringizni hech qachon ko'rmaydi.",
     "sync": "Natijalarni sinxronlash",
     "optIn": "Meni sinf reytingida ko'rsatish",
     "optInDesc": "Haftalik, faqat mustaqil ish uchun XP. Istalgan payt o'chirishingiz mumkin.",

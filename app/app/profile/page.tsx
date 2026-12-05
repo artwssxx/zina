@@ -2,7 +2,7 @@
 
 import {
   ArrowRight, Award, Baby, Building2, Check, Flame, GraduationCap, Languages, Library, Lock, MessageCircleQuestion,
-  Pencil, ScrollText, Search, Snowflake, Swords, Undo2, Users, WandSparkles, X, type LucideIcon,
+  FlaskConical, Pencil, ScrollText, Search, Snowflake, Swords, Undo2, Users, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
@@ -27,7 +27,7 @@ const BADGE_META: Record<string, { icon: LucideIcon; progress?: (c: Counters, e:
   devils_advocate: { icon: Swords, progress: (c) => [c.debates ?? 0, 3] },
   detective: { icon: Search, progress: (c) => [c.findErrorSolved ?? 0, 5] },
   historian: { icon: ScrollText, progress: (c) => [c.sourceAnalysisSolved ?? 0, 3] },
-  prompt_engineer: { icon: WandSparkles },
+  prompt_engineer: { icon: FlaskConical },
   comeback: { icon: Undo2, progress: (c) => [c.weakClosed ?? 0, 1] },
   polyglot: { icon: Languages, progress: (c) => [c.localesUsed?.length ?? 0, 2] },
   erudite: { icon: Library, progress: (c) => [c.subjects?.length ?? 0, 3] },
@@ -149,7 +149,7 @@ function IdentityCard() {
         </div>
         <div className="p-4 sm:p-6">
           <dt className={cn(MONO, "flex items-center gap-1.5 text-fg-faint")}>
-            <Flame className={cn("size-3.5", streak > 0 && "text-error")} /> {t("streakLabel")}
+            <Flame className={cn("size-3.5", streak > 0 && "text-[#9a5b00] dark:text-accent")} /> {t("streakLabel")}
           </dt>
           <dd className="mt-2">
             <CountUp value={streak} className="font-display text-3xl font-semibold leading-none sm:text-4xl" />

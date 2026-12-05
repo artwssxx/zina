@@ -26,25 +26,42 @@ import { ImportProgress } from "@/components/site/import-progress";
 import { LocaleChoice } from "@/components/site/locale-choice";
 import { exportProgress } from "@/components/site/progress-io";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/misc";
+import { MONO, PageHead, PANEL } from "@/components/progress/visuals";
 import { applyTheme } from "@/lib/locale-client";
 import { useZina } from "@/lib/store";
 import type { Profile } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-function Section({ title, sub, children, id }: { title: string; sub?: string; children: React.ReactNode; id: string }) {
+function Section({
+  n,
+  title,
+  sub,
+  children,
+  id,
+}: {
+  n: number;
+  title: string;
+  sub?: string;
+  children: React.ReactNode;
+  id: string;
+}) {
   return (
-    <Card className="p-5 sm:p-7">
-      <section aria-labelledby={id}>
-        <h2 id={id} className="text-lg font-bold tracking-tight">
-          {title}
-        </h2>
-        {sub && <p className="mt-1 text-sm text-fg-muted">{sub}</p>}
-        <div className="mt-5">{children}</div>
-      </section>
-    </Card>
+    <section
+      aria-labelledby={id}
+      className={cn(PANEL, "animate-fade-up p-5 sm:p-7")}
+      style={{ animationDelay: `${Math.min(n, 7) * 50}ms` }}
+    >
+      <h2 id={id} className="flex items-baseline gap-3 text-xl">
+        <span className={cn(MONO, "text-fg-faint")} aria-hidden>
+          {String(n).padStart(2, "0")}
+        </span>
+        {title}
+      </h2>
+      {sub && <p className="mt-1.5 text-sm text-fg-muted">{sub}</p>}
+      <div className="mt-5">{children}</div>
+    </section>
   );
 }
 
@@ -57,19 +74,21 @@ interface Health {
 
 function StatusRow({ icon, label, value, ok }: { icon: React.ReactNode; label: string; value: string; ok: boolean }) {
   return (
-    <li className="flex items-center gap-3 py-3">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-bg-soft text-fg-muted [&_svg]:size-5">{icon}</span>
+    <li className="flex items-center gap-3 py-3.5">
       <span className="min-w-0 flex-1">
-        <span className="block text-sm text-fg-muted">{label}</span>
-        <span className="block font-semibold">{value}</span>
+        <span className="flex items-center gap-1.5 text-sm text-fg-muted [&_svg]:size-3.5 [&_svg]:shrink-0">
+          {icon}
+          {label}
+        </span>
+        <span className="mt-0.5 block font-semibold">{value}</span>
       </span>
       <span
         className={cn(
-          "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold",
-          ok ? "bg-primary-soft text-primary" : "bg-error-soft text-error",
+          "grid size-8 shrink-0 place-items-center rounded-md border-[1.5px]",
+          ok ? "animate-step-in border-fg bg-primary text-primary-fg" : "border-error bg-error-soft text-error",
         )}
       >
-        {ok ? <Check className="size-3.5" aria-hidden /> : <AlertTriangle className="size-3.5" aria-hidden />}
+        {ok ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <AlertTriangle className="size-4" aria-hidden />}
       </span>
     </li>
   );
@@ -102,7 +121,7 @@ function AiStatus() {
   if (loading) return <Skeleton className="h-40" />;
   if (error || !health)
     return (
-      <div className="flex flex-wrap items-center gap-3 rounded-xl bg-error-soft p-4 text-sm">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-error bg-error-soft p-4 text-sm">
         <AlertTriangle className="size-4 text-error" aria-hidden />
         <span className="flex-1">{t("error")}</span>
         <Button size="sm" variant="outline" onClick={() => void load()}>
@@ -112,7 +131,7 @@ function AiStatus() {
     );
   const providerName = ["google", "anthropic", "gateway", "none"].includes(health.provider) ? t(`providers.${health.provider}`) : health.provider;
   return (
-    <ul className="divide-y divide-line">
+    <ul className="divide-y divide-line border-y border-line">
       <StatusRow
         icon={<Cpu />}
         label={t("provider")}
@@ -167,7 +186,7 @@ function DangerZone() {
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   return confirming ? (
-    <div className="rounded-xl border border-error/40 bg-error-soft p-4 animate-fade-up" role="alertdialog" aria-labelledby="reset-q">
+    <div className="animate-fade-up rounded-xl border-[1.5px] border-error bg-error-soft p-4" role="alertdialog" aria-labelledby="reset-q">
       <p id="reset-q" className="font-semibold">
         {t("resetConfirmTitle")}
       </p>
@@ -191,7 +210,7 @@ function DangerZone() {
       </div>
     </div>
   ) : (
-    <Button variant="outline" className="text-error" onClick={() => setConfirming(true)}>
+    <Button variant="outline" className="border-error/70 text-error hover:bg-error-soft" onClick={() => setConfirming(true)}>
       <Trash2 aria-hidden /> {t("reset")}
     </Button>
   );
@@ -206,13 +225,12 @@ export default function SettingsPage() {
   const [exportEmpty, setExportEmpty] = useState(false);
 
   return (
-    <div className="mx-auto max-w-3xl animate-fade-up">
-      <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
-      <p className="mt-2 text-fg-muted">{t("sub")}</p>
+    <div className="mx-auto max-w-3xl">
+      <PageHead className="animate-fade-up" title={t("title")} sub={t("sub")} />
 
       <div className="mt-8 space-y-5">
         <AccountCard />
-        <Section id="s-profile" title={t("profile.title")} sub={t("profile.sub")}>
+        <Section n={1} id="s-profile" title={t("profile.title")} sub={t("profile.sub")}>
           <p className="mb-2 text-sm font-semibold">{t("profile.name")}</p>
           <NameField />
           <p className="mb-2 mt-6 text-sm font-semibold">{t("profile.role")}</p>
@@ -228,11 +246,11 @@ export default function SettingsPage() {
           />
         </Section>
 
-        <Section id="s-lang" title={t("language.title")} sub={t("language.sub")}>
+        <Section n={2} id="s-lang" title={t("language.title")} sub={t("language.sub")}>
           <LocaleChoice label={t("language.title")} />
         </Section>
 
-        <Section id="s-goal" title={t("goal.title")} sub={t("goal.sub")}>
+        <Section n={3} id="s-goal" title={t("goal.title")} sub={t("goal.sub")}>
           <ChoiceGroup<Profile["daily_goal"]>
             label={t("goal.title")}
             value={goal}
@@ -242,7 +260,7 @@ export default function SettingsPage() {
           />
         </Section>
 
-        <Section id="s-theme" title={t("theme.title")}>
+        <Section n={4} id="s-theme" title={t("theme.title")}>
           <ChoiceGroup<Profile["theme"]>
             label={t("theme.title")}
             value={theme}
@@ -259,27 +277,27 @@ export default function SettingsPage() {
           />
         </Section>
 
-        <Section id="s-ai" title={t("ai.title")} sub={t("ai.sub")}>
+        <Section n={5} id="s-ai" title={t("ai.title")} sub={t("ai.sub")}>
           <AiStatus />
         </Section>
 
-        <Section id="s-data" title={t("data.title")} sub={t("data.sub")}>
+        <Section n={6} id="s-data" title={t("data.title")} sub={t("data.sub")}>
           <div className="space-y-6">
             <div>
               <p className="font-semibold">{t("data.exportTitle")}</p>
               <p className="mb-3 mt-0.5 text-sm text-fg-muted">{t("data.exportHint")}</p>
-              <Button variant="outline" onClick={() => setExportEmpty(!exportProgress())}>
+              <Button variant="secondary" onClick={() => setExportEmpty(!exportProgress())}>
                 <Download aria-hidden /> {t("data.export")}
               </Button>
               {exportEmpty && <p className="mt-2 text-sm text-fg-muted">{t("data.exportEmpty")}</p>}
             </div>
-            <div className="border-t border-line pt-6">
+            <div className="border-t-[1.5px] border-dashed border-line-strong pt-6">
               <p className="font-semibold">{t("data.importTitle")}</p>
               <p className="mb-3 mt-0.5 text-sm text-fg-muted">{t("data.importHint")}</p>
               <ImportProgress />
             </div>
-            <div className="border-t border-line pt-6">
-              <p className="font-semibold">{t("data.resetTitle")}</p>
+            <div className="border-t-[1.5px] border-dashed border-line-strong pt-6">
+              <p className="font-semibold text-error">{t("data.resetTitle")}</p>
               <p className="mb-3 mt-0.5 text-sm text-fg-muted">{t("data.resetHint")}</p>
               <DangerZone />
             </div>

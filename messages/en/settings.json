@@ -1,6 +1,6 @@
 {
   "title": "Settings",
-  "sub": "Everything here is stored in this browser.",
+  "sub": "Name, language, daily goal and your data. Everything lives in this browser.",
   "profile": {
     "title": "Profile",
     "sub": "Your name is shown only to classes you join and on courses you publish (if you choose).",
@@ -16,7 +16,7 @@
   },
   "language": {
     "title": "Interface language",
-    "sub": "Courses keep their own content language — it doesn't change when you switch the interface."
+    "sub": "Courses keep their own content language. It doesn't change when you switch the interface."
   },
   "goal": {
     "title": "Daily goal",
@@ -47,13 +47,13 @@
     },
     "provider": "AI provider",
     "configured": "connected",
-    "notConfigured": "no key — AI tasks won't work",
+    "notConfigured": "no key, so AI tasks won't work",
     "storage": "Shared storage (library and classes)",
     "storageOn": "Connected",
-    "storageOff": "Not connected — publishing and classes are unavailable",
+    "storageOff": "Not connected: publishing and classes are unavailable",
     "sealing": "Task protection (hidden answers)",
     "sealingOn": "On",
-    "sealingOff": "Off — the server secret isn't set"
+    "sealingOff": "Off: the server secret isn't set"
   },
   "data": {
     "title": "Your data",

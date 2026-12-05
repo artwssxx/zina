@@ -201,7 +201,7 @@ function Hero() {
         <div className="flex flex-col border-t-[1.5px] border-fg bg-bg-soft lg:border-l-[1.5px] lg:border-t-0">
           <div className="flex-1 p-5 sm:p-7">
             <p className={cn(MONO, "flex items-center gap-1.5 text-fg-faint")}>
-              <Flame className={cn("size-3.5", streak > 0 && "animate-pop text-error")} /> {t("streakLabel")}
+              <Flame className={cn("size-3.5", streak > 0 && "animate-pop text-[#9a5b00] dark:text-accent")} /> {t("streakLabel")}
             </p>
             <p className="mt-2 flex items-baseline gap-2">
               <CountUp value={streak} className="font-display text-5xl font-semibold leading-none" />

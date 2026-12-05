@@ -201,6 +201,35 @@ export function StepBar({
   );
 }
 
+/** Two solid steps with the Z mark, then a missing step: used for "not found" and error screens. */
+export function BrokenStairs({ className }: { className?: string }) {
+  const heights = [22, 40, 58, 76];
+  return (
+    <div className={cn("inline-flex items-end gap-1.5 border-b-[1.5px] border-fg px-1", className)} aria-hidden>
+      {heights.map((h, i) => (
+        <div
+          key={i}
+          className="flex origin-bottom animate-step-in flex-col items-center justify-end"
+          style={{ animationDelay: `${i * 90}ms` }}
+        >
+          {i === 1 && (
+            <span className="mb-1.5 block size-7 animate-pop" style={{ animationDelay: "460ms" }}>
+              <LogoMark className="size-full" />
+            </span>
+          )}
+          <span
+            className={cn(
+              "block w-8 rounded-t-md border-[1.5px] border-b-0",
+              i < 2 ? "border-fg bg-accent" : i === 2 ? "border-dashed border-error" : "border-dashed border-line-strong",
+            )}
+            style={{ height: h }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ subject tint */
 
 /** CSS variables for a subject tint that also works in dark mode (`bg-[var(--tint)] dark:bg-[var(--tint-dark)]`). */

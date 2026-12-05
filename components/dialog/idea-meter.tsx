@@ -2,6 +2,7 @@
 
 import { Check, ChevronDown, Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { MONO } from "@/components/progress/visuals";
 import type { KeyPoint } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -31,8 +32,8 @@ export function IdeaStairs({
           <div
             key={`${i}-${lit ? "on" : "off"}`}
             className={cn(
-              "rounded-[4px] transition-colors duration-500",
-              lit ? "animate-step-in bg-accent" : "border border-line-strong bg-bg-sunk",
+              "origin-bottom rounded-t-[3px] transition-colors duration-500",
+              lit ? "animate-step-in border-[1.5px] border-fg bg-accent" : "border-[1.5px] border-dashed border-line-strong",
             )}
             style={{ width: w, height: h }}
           />
@@ -54,20 +55,20 @@ function IdeaList({ points, covered, tone }: { points: KeyPoint[]; covered: Set<
         return (
           <li key={`${p.id}-${lit ? "on" : "off"}`} style={{ marginLeft: i * step }}>
             {lit ? (
-              <div className="flex animate-fade-up items-start gap-2.5 rounded-xl border border-accent/50 bg-accent-soft px-3 py-2.5">
-                <span className="mt-0.5 grid size-6 shrink-0 animate-pop place-items-center rounded-full bg-accent text-[#3d2c00]">
+              <div className="flex animate-fade-up items-start gap-2.5 rounded-lg border-[1.5px] border-fg bg-accent-soft px-3 py-2.5">
+                <span className="mt-0.5 grid size-6 shrink-0 animate-step-in place-items-center rounded-md border-[1.5px] border-fg bg-accent text-[#2b1f00]">
                   <Check className="size-3.5" strokeWidth={3} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-[#7a5600] dark:text-accent">
+                  <p className={cn(MONO, "text-[#7a5600] dark:text-accent")}>
                     {t("idea", { n: i + 1 })}
                   </p>
                   <p className="text-sm leading-snug text-fg">{p.text}</p>
                 </div>
               </div>
             ) : (
-              <div className="flex items-start gap-2.5 rounded-xl border border-dashed border-line-strong bg-bg-soft px-3 py-2.5">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-bg-sunk text-fg-faint">
+              <div className="flex items-start gap-2.5 rounded-lg border-[1.5px] border-dashed border-line-strong bg-bg-soft px-3 py-2.5">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border border-line-strong bg-card text-fg-faint">
                   <Lock className="size-3" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -75,8 +76,8 @@ function IdeaList({ points, covered, tone }: { points: KeyPoint[]; covered: Set<
                     {t(tone === "socratic" ? "lockedSocratic" : "locked", { n: i + 1 })}
                   </p>
                   <div aria-hidden className="mt-1.5 select-none space-y-1 blur-[1.5px]">
-                    <div className="h-2 rounded bg-fg-faint/30" style={{ width: `${BLUR_WIDTHS[i % BLUR_WIDTHS.length]}%` }} />
-                    <div className="h-2 rounded bg-fg-faint/20" style={{ width: `${BLUR_WIDTHS[(i + 3) % BLUR_WIDTHS.length] - 25}%` }} />
+                    <div className="h-2 rounded-[2px] bg-fg-faint/30" style={{ width: `${BLUR_WIDTHS[i % BLUR_WIDTHS.length]}%` }} />
+                    <div className="h-2 rounded-[2px] bg-fg-faint/20" style={{ width: `${BLUR_WIDTHS[(i + 3) % BLUR_WIDTHS.length] - 25}%` }} />
                   </div>
                 </div>
               </div>
@@ -115,12 +116,12 @@ export function IdeaMeter({
 
   if (variant === "compact")
     return (
-      <details className={cn("group rounded-2xl border border-line bg-card px-4 py-2 shadow-soft", className)}>
+      <details className={cn("group rounded-xl border-[1.5px] border-line-strong bg-card px-4 py-2", className)}>
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
           <IdeaStairs total={points.length} covered={set} size="sm" />
           <span className="min-w-0 flex-1">
-            <span className="block text-[11px] font-bold uppercase tracking-wide text-fg-faint">{title}</span>
-            <span className="text-sm font-bold tabular-nums" aria-live="polite">
+            <span className={cn(MONO, "block text-fg-faint")}>{title}</span>
+            <span className="font-display text-sm font-semibold tabular-nums" aria-live="polite">
               {t("count", { n, total: points.length })}
             </span>
           </span>
@@ -134,13 +135,13 @@ export function IdeaMeter({
     );
 
   return (
-    <section className={cn("rounded-2xl border border-line bg-card p-5 shadow-soft", className)} aria-label={title}>
+    <section className={cn("rounded-2xl border-[1.5px] border-line-strong bg-card p-5", className)} aria-label={title}>
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{title}</p>
-          <p className="mt-1 text-3xl font-extrabold tabular-nums" aria-live="polite">
+          <p className={cn(MONO, "text-fg-faint")}>{title}</p>
+          <p className="mt-2 font-display text-4xl font-semibold leading-none tabular-nums" aria-live="polite">
             {n}
-            <span className="text-lg text-fg-faint">/{points.length}</span>
+            <span className="text-xl text-fg-faint">/{points.length}</span>
           </p>
         </div>
         <IdeaStairs total={points.length} covered={set} />

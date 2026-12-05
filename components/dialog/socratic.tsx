@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowRight, Feather, Flag, Lightbulb, Medal, MessageCircleQuestion, Play, RotateCcw, Undo2 } from "lucide-react";
+import { ArrowRight, Check, Feather, Flag, Play, RotateCcw, Undo2 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { LogoMark } from "@/components/brand/logo";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { MONO } from "@/components/progress/visuals";
 import { api, ApiError, conceptCtx } from "@/lib/api";
 import { award, checkBadges, progressQuest, XP } from "@/lib/game";
 import { findConcept, useZina } from "@/lib/store";
@@ -17,7 +18,7 @@ import {
   createSession, latestSession, mergeCovered, patchResult, patchSession, toApiMessages, useAutoJob,
   type Job, type ModeProps,
 } from "./session";
-import { StartOverButton, XpChip } from "./shared";
+import { CRISP_CHAT, StartOverButton, XpChip } from "./shared";
 
 /** The server asks for the conclusion after 6 learner answers → 6 answers + 1 conclusion = 7 steps. */
 const MAX_ANSWERS = 6;
@@ -108,11 +109,11 @@ export function RuleChip({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary-soft py-1 pl-1 pr-3 text-sm font-bold text-primary",
+        "inline-flex items-center gap-2 rounded-lg border-[1.5px] border-primary bg-primary-soft py-1 pl-1 pr-3 text-sm font-bold text-primary",
         className,
       )}
     >
-      <span aria-hidden className="grid size-6 place-items-center rounded-full bg-primary text-sm font-extrabold text-primary-fg">
+      <span aria-hidden className="grid size-6 place-items-center rounded-md bg-primary font-display text-sm font-semibold text-primary-fg">
         ?
       </span>
       {t("rule")}
@@ -127,8 +128,10 @@ function QuestionStairsArt() {
         <span
           key={i}
           className={cn(
-            "absolute grid animate-step-in place-items-center rounded-2xl font-extrabold",
-            i === 2 ? "bg-primary text-primary-fg shadow-lift" : "border border-primary/25 bg-primary-soft text-primary",
+            "absolute grid origin-bottom animate-step-in place-items-center rounded-xl border-[1.5px] font-display font-semibold",
+            i === 2
+              ? "border-fg bg-primary text-primary-fg shadow-[4px_4px_0_0_var(--step)]"
+              : "border-primary/50 bg-primary-soft text-primary",
           )}
           style={{
             left: i * 48,
@@ -148,28 +151,22 @@ function QuestionStairsArt() {
 
 function Intro({ onStart }: { onStart: () => void }) {
   const t = useTranslations("dialog.socratic");
-  const points = [
-    { icon: MessageCircleQuestion, key: "introPoint1" },
-    { icon: Lightbulb, key: "introPoint2" },
-    { icon: Feather, key: "introPoint3" },
-  ] as const;
+  const points = ["introPoint1", "introPoint2", "introPoint3"] as const;
   return (
-    <section className="animate-fade-up rounded-2xl border border-line bg-card p-6 shadow-soft md:p-8">
-      <div className="flex items-center gap-8">
+    <section className="animate-fade-up rounded-2xl border-[1.5px] border-fg bg-card p-6 shadow-[6px_6px_0_0_var(--step)] md:p-8">
+      <div className="flex items-center gap-10">
         <div className="min-w-0 flex-1">
           <RuleChip />
-          <h2 className="mt-4 text-xl font-extrabold tracking-tight md:text-2xl">{t("introTitle")}</h2>
-          <p className="mt-2 max-w-xl leading-relaxed text-fg-muted">{t("introBody")}</p>
-          <ul className="mt-5 space-y-2.5">
-            {points.map(({ icon: Icon, key }) => (
-              <li key={key} className="flex items-start gap-3 text-[15px]">
-                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-bg-soft text-primary">
-                  <Icon className="size-4" />
-                </span>
-                <span className="pt-0.5">{t(key)}</span>
+          <h2 className="mt-5 text-2xl md:text-3xl">{t("introTitle")}</h2>
+          <p className="mt-2.5 max-w-xl leading-relaxed text-fg-muted">{t("introBody")}</p>
+          <ol className="mt-6 max-w-xl divide-y divide-line border-y border-line">
+            {points.map((key, i) => (
+              <li key={key} className="flex animate-fade-up items-baseline gap-4 py-3 text-[15px]" style={{ animationDelay: `${150 + i * 70}ms` }}>
+                <span className={cn(MONO, "text-primary")}>{String(i + 1).padStart(2, "0")}</span>
+                <span>{t(key)}</span>
               </li>
             ))}
-          </ul>
+          </ol>
           <Button size="lg" className="mt-7" onClick={onStart}>
             <Play /> {t("start")}
           </Button>
@@ -191,7 +188,7 @@ function TurnDots({ answers, concluding, done }: { answers: number; concluding: 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
       <div
-        className="flex items-center gap-1.5"
+        className="flex items-end gap-1"
         role="progressbar"
         aria-label={t("progressLabel")}
         aria-valuemin={0}
@@ -205,28 +202,28 @@ function TurnDots({ answers, concluding, done }: { answers: number; concluding: 
             <span
               key={`${i}-${i < filled}`}
               className={cn(
-                "size-2.5 rounded-full transition-colors",
-                i < filled && "animate-pop bg-primary",
-                current && "bg-primary/25 ring-2 ring-primary/40",
-                !(i < filled) && !current && "border border-line-strong bg-bg-sunk",
+                "w-3.5 origin-bottom rounded-t-[2px] border-[1.5px] transition-colors",
+                i < filled && "animate-step-in border-fg bg-primary",
+                current && "border-primary bg-primary-soft",
+                !(i < filled) && !current && "border-dashed border-line-strong",
               )}
+              style={{ height: 8 + i * 3 }}
             />
           );
         })}
-        <span className="mx-0.5 h-px w-3 bg-line-strong" />
         <span
           className={cn(
-            "grid size-6 place-items-center rounded-lg transition-colors",
-            done && "animate-pop bg-accent text-[#3d2c00]",
-            concluding && !done && "animate-glow border-2 border-accent bg-accent-soft text-[#7a5600] dark:text-accent",
-            !done && !concluding && "border border-line-strong bg-bg-sunk text-fg-faint",
+            "ml-1 grid h-7 w-7 origin-bottom place-items-center rounded-t-[4px] rounded-b-[2px] border-[1.5px] transition-colors",
+            done && "animate-step-in border-fg bg-accent text-[#2b1f00]",
+            concluding && !done && "animate-glow border-accent bg-accent-soft text-[#7a5600] dark:text-accent",
+            !done && !concluding && "border-dashed border-line-strong text-fg-faint",
           )}
           title={t("conclusionDot")}
         >
-          <Flag className="size-3" />
+          <Flag className="size-3.5" />
         </span>
       </div>
-      <span className="text-sm font-semibold text-fg-muted">{label}</span>
+      <span className={cn(MONO, "text-fg-muted")}>{label}</span>
     </div>
   );
 }
@@ -244,20 +241,23 @@ function FinalCard({
   const r = (session.result ?? {}) as SocraticResult;
   const answers = answersOf(session.messages);
   return (
-    <section className="animate-fade-up rounded-2xl border border-accent/60 bg-accent-soft p-5 shadow-soft md:p-6" aria-live="polite">
+    <section
+      className="animate-fade-up rounded-2xl border-[1.5px] border-fg bg-accent-soft p-5 shadow-[6px_6px_0_0_var(--step)] md:p-6"
+      aria-live="polite"
+    >
       <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 animate-pop place-items-center rounded-2xl bg-accent text-[#3d2c00]">
-          <Medal className="size-6" />
+        <span className="grid size-12 shrink-0 animate-step-in place-items-center rounded-lg border-[1.5px] border-fg bg-accent text-[#2b1f00] shadow-[3px_3px_0_0_var(--step)]">
+          <Check className="size-6" strokeWidth={3} />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-extrabold leading-tight">{t("doneTitle")}</h2>
+          <h2 className="text-xl leading-tight">{t("doneTitle")}</h2>
           <p className="mt-0.5 text-sm text-fg-muted">{t("doneBody", { n: answers })}</p>
         </div>
         {r.xp ? <XpChip amount={r.xp} /> : null}
       </div>
       {r.feedback && (
-        <div className="mt-4 rounded-xl border border-line bg-card p-4">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-fg-faint">
+        <div className="mt-5 rounded-xl border-[1.5px] border-line-strong bg-card p-4">
+          <p className={cn(MONO, "flex items-center gap-2 text-fg-faint")}>
             <LogoMark className="size-4" /> {t("feedbackTitle")}
           </p>
           <p className="mt-1.5 leading-relaxed text-fg">{r.feedback}</p>
@@ -267,7 +267,7 @@ function FinalCard({
         <Button onClick={onRestart}>
           <RotateCcw /> {t("again")}
         </Button>
-        <Link href={`/app/dialog/debate/${conceptId}`} className={buttonVariants({ variant: "outline" })}>
+        <Link href={`/app/dialog/debate/${conceptId}`} className={buttonVariants({ variant: "secondary" })}>
           {t("nextDebate")} <ArrowRight />
         </Link>
       </div>
@@ -355,7 +355,7 @@ export function SocraticMode({ course, concept, locale }: ModeProps) {
         <TurnDots answers={answers} concluding={concluding} done={!!session.done} />
         <IdeaMeter points={concept.key_points} covered={r.covered ?? []} tone="socratic" variant="compact" className="lg:hidden" />
 
-        <ChatThread items={items} typing={waiting} error={error} onRetry={retry} />
+        <ChatThread className={CRISP_CHAT} items={items} typing={waiting} error={error} onRetry={retry} />
 
         {session.done ? (
           <FinalCard session={session} conceptId={concept.id} onRestart={start} />
@@ -384,8 +384,8 @@ export function SocraticMode({ course, concept, locale }: ModeProps) {
 
       <aside className="hidden space-y-4 lg:sticky lg:top-24 lg:block">
         <IdeaMeter points={concept.key_points} covered={r.covered ?? []} tone="socratic" variant="panel" />
-        <div className="rounded-2xl border border-line bg-bg-soft p-4 text-sm text-fg-muted">
-          <p className="mb-1 font-bold text-fg">{t("whyTitle")}</p>
+        <div className="rounded-xl border-[1.5px] border-dashed border-line-strong bg-bg-soft p-4 text-sm text-fg-muted">
+          <p className="mb-1.5 font-display text-base font-semibold text-fg">{t("whyTitle")}</p>
           {t("whyBody")}
         </div>
       </aside>

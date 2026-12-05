@@ -1,6 +1,6 @@
 {
   "title": "Class",
-  "sub": "A teacher shares a course with a group and sees where students get stuck. Students learn on their own — only progress summaries go to the teacher, never answers.",
+  "sub": "A teacher shares a course with a group and sees where students get stuck. Students learn on their own; only progress summaries reach the teacher, never answers.",
   "tabs": {
     "teacher": "I'm a teacher",
     "student": "I'm a student"
@@ -13,7 +13,7 @@
     },
     "class_not_found": {
       "title": "No class with this code",
-      "body": "Check the code with your teacher — it has 6 characters."
+      "body": "Check the code with your teacher. It has 6 characters."
     },
     "bad_code": {
       "title": "Check the code",
@@ -99,7 +99,7 @@
     "refresh": "Refresh",
     "noCourses": {
       "title": "No courses in the class yet",
-      "body": "Share one of your courses above — then the map will show progress."
+      "body": "Share one of your courses above and the map will start showing progress."
     },
     "forgetConfirm": "Remove this class from this browser? It stays on the server, but without the key you won't be able to manage it.",
     "forgetYes": "Remove",
@@ -135,7 +135,7 @@
     "off": "The teacher hasn't turned on the leaderboard.",
     "title": "Leaderboard of the week",
     "week": "{week}",
-    "notIn": "You're not on the board — turn on participation above to appear.",
+    "notIn": "You're not on the board. Turn on participation above to appear.",
     "empty": "Nobody has joined the leaderboard yet.",
     "you": "you",
     "xp": "{n} XP",
@@ -161,7 +161,7 @@
     "syncing": "Sending progress…",
     "syncedAt": "Progress sent at {time}",
     "syncNote": "Your progress is sent to the teacher each time you open this page.",
-    "privacy": "The teacher sees steps, hint counts and types of mistakes — never your answers.",
+    "privacy": "The teacher sees steps, hint counts and types of mistakes. Never your answers.",
     "sync": "Sync my progress",
     "optIn": "Show me on the class leaderboard",
     "optInDesc": "Weekly, only XP from independent work. You can turn it off any time.",

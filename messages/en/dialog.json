@@ -42,8 +42,8 @@
     "titleSocratic": "Ideas you reached",
     "count": "{n} of {total}",
     "idea": "Idea {n}",
-    "locked": "Idea {n} — not explained yet",
-    "lockedSocratic": "Idea {n} — not reached yet",
+    "locked": "Idea {n}: not explained yet",
+    "lockedSocratic": "Idea {n}: not reached yet",
     "show": "Show",
     "hint": "Each idea you make clear lights up a step.",
     "hintSocratic": "Steps light up when you reach an idea yourself.",
@@ -98,7 +98,7 @@
     "tryAnother": "Try another level"
   },
   "socratic": {
-    "rule": "Zina never states — only asks",
+    "rule": "Zina never states, only asks",
     "introTitle": "Think it through with questions",
     "introBody": "Zina won't tell you anything. She'll ask 5–7 questions that lead from what you already think to the key ideas. At the end, you formulate the conclusion yourself.",
     "introPoint1": "Answer honestly, even if it's “I'm not sure”",

@@ -55,7 +55,7 @@ export default function DialogPage() {
   const props = { course, concept, locale };
 
   return (
-    <div className="space-y-6 md:space-y-8">
+    <div className="space-y-8 md:space-y-10">
       <DialogHeader course={course} concept={concept} kind={kind} />
       {kind === null && (
         <EmptyState icon={<Compass />} title={t("badKind.title")} body={t("badKind.body")} />

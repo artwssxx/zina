@@ -1,11 +1,11 @@
 {
   "title": "Sozlamalar",
-  "sub": "Bu yerdagi hamma narsa shu brauzerda saqlanadi.",
+  "sub": "Ism, til, kunlik maqsad va ma'lumotlaring. Hammasi shu brauzerda saqlanadi.",
   "profile": {
     "title": "Profil",
-    "sub": "Ismingizni faqat siz qo'shilgan sinflar va — xohlasangiz — joylagan kurslaringiz o'quvchilari ko'radi.",
+    "sub": "Ismingni faqat sen qo'shilgan sinflar va, xohlasang, joylagan kurslaringning o'quvchilari ko'radi.",
     "name": "Ism",
-    "namePlaceholder": "Ismingiz",
+    "namePlaceholder": "Isming",
     "save": "Saqlash",
     "saved": "Saqlandi",
     "role": "Rol",
@@ -16,7 +16,7 @@
   },
   "language": {
     "title": "Interfeys tili",
-    "sub": "Kurslarning o'z mazmun tili bor — interfeysni almashtirganingizda u o'zgarmaydi."
+    "sub": "Har bir kursning o'z tili bor. Interfeysni almashtirganingda u o'zgarmaydi."
   },
   "goal": {
     "title": "Kunlik maqsad",
@@ -47,17 +47,17 @@
     },
     "provider": "AI provayderi",
     "configured": "ulangan",
-    "notConfigured": "kalit yo'q — AI topshiriqlari ishlamaydi",
+    "notConfigured": "kalit yo'q, AI topshiriqlari ishlamaydi",
     "storage": "Umumiy xotira (kutubxona va sinflar)",
     "storageOn": "Ulangan",
-    "storageOff": "Ulanmagan — joylash va sinflar mavjud emas",
+    "storageOff": "Ulanmagan: joylash va sinflar mavjud emas",
     "sealing": "Topshiriqlar himoyasi (yashirin javoblar)",
     "sealingOn": "Yoqilgan",
-    "sealingOff": "O'chirilgan — server siri o'rnatilmagan"
+    "sealingOff": "O'chirilgan: server siri o'rnatilmagan"
   },
   "data": {
-    "title": "Ma'lumotlaringiz",
-    "sub": "Mehmon rejimi: hammasi shu brauzerda. Brauzerni tozalash yoki qurilmani almashtirishdan oldin nusxa oling.",
+    "title": "Ma'lumotlaring",
+    "sub": "Mehmon rejimi: hammasi shu brauzerda. Brauzerni tozalash yoki qurilmani almashtirishdan oldin nusxa ol.",
     "exportTitle": "Natijalarni eksport qilish",
     "exportHint": "Kurslar, natijalar, qaydlar, sinflar va sozlamalar bilan JSON faylni yuklab oladi.",
     "export": "Natijalarimni eksport qilish",
@@ -68,13 +68,13 @@
     "resetHint": "Kurslar, natijalar va sozlamalarni shu brauzerdan o'chiradi. Buni qaytarib bo'lmaydi.",
     "reset": "Barcha ma'lumotlarni o'chirish",
     "resetConfirmTitle": "Shu brauzerdagi hamma narsa o'chirilsinmi?",
-    "resetConfirmBody": "Kurslar, natijalar, qaydlar, sinflar va sozlamalar o'chiriladi. Kerak bo'lib qolishi mumkin bo'lsa, avval natijalarni eksport qiling.",
+    "resetConfirmBody": "Kurslar, natijalar, qaydlar, sinflar va sozlamalar o'chiriladi. Kerak bo'lib qolishi mumkin bo'lsa, avval natijalarni eksport qil.",
     "resetYes": "Ha, hammasini o'chirish",
     "resetNo": "Bekor qilish",
     "import": {
       "choose": "Faylni tanlash…",
       "errors": {
-        "not_json": "Bu JSON fayl emas. Zinadan eksport qilingan faylni tanlang.",
+        "not_json": "Bu JSON fayl emas. Zinadan eksport qilingan faylni tanla.",
         "not_zina": "Bu Zina natijalari fayliga o'xshamaydi.",
         "too_large": "Fayl bu brauzer xotirasi uchun juda katta.",
         "version": "Fayl Zinaning boshqa versiyasidan, uni hozircha import qilib bo'lmaydi."
