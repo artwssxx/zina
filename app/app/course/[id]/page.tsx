@@ -58,7 +58,7 @@ function Staircase({ course, selected, onSelect }: { course: Course; selected: s
                 {i + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-bold">{c.title}</span>
+                <span className="line-clamp-2 block font-bold leading-snug">{c.title}</span>
                 <span className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-muted">
                   {c.status === "ready" ? (
                     t("tasksN", { n: c.tasks.length })

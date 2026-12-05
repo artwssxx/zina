@@ -1,1 +1,82 @@
-{}
+{
+  "metaTitle": "Pricing",
+  "badge": "Beta · prices to be announced",
+  "title": "Learn for free while Zina is in beta",
+  "sub": "We haven't set prices yet. During the beta everything works without payment — we'll announce plans well before anything changes.",
+  "plansLabel": "Plans",
+  "plans": {
+    "free": {
+      "status": "Available now",
+      "name": "Free",
+      "for": "For every learner",
+      "price": "Free",
+      "priceNote": "No card, no account",
+      "desc": "Everything you need to learn from your own material today.",
+      "features": [
+        "Courses from any material",
+        "All thinking modes and the hint staircase",
+        "Gaps map and spaced review",
+        "Classes and library courses",
+        "Russian, Uzbek and English"
+      ]
+    },
+    "pro": {
+      "status": "Planned",
+      "name": "Pro",
+      "for": "For dedicated self-learners",
+      "price": "To be announced",
+      "priceNote": "Free during beta",
+      "desc": "For those who study every day and want more room.",
+      "features": [
+        "Account and sync across devices",
+        "Larger files and longer materials",
+        "Detailed calibration and progress reports",
+        "Export of notes and reflections",
+        "Priority during busy hours"
+      ]
+    },
+    "schools": {
+      "status": "Planned",
+      "name": "Schools",
+      "for": "For teachers and schools",
+      "price": "To be announced",
+      "priceNote": "Free during beta",
+      "desc": "For classes where the teacher needs to see where students get stuck.",
+      "features": [
+        "Many classes and shared course sets",
+        "Stuck map across the whole class",
+        "Class leaderboards (opt-in, weekly)",
+        "Help with onboarding teachers",
+        "Agreements on where data is stored"
+      ]
+    }
+  },
+  "noPayment": "Zina doesn't take payments right now. The button only says thank you — nothing is saved or sent.",
+  "join": "Join the beta",
+  "dialog": {
+    "title": "Thank you for joining!",
+    "body": "During the beta you can use everything for free — just start learning. We'll announce prices before anything changes.",
+    "note": "We didn't save anything: no email, no payment details.",
+    "start": "Start learning",
+    "close": "Close"
+  },
+  "faq": {
+    "title": "Questions",
+    "q1": {
+      "q": "Do I need an account?",
+      "a": "No. Zina works in guest mode: your progress is stored in this browser. You can export it in Settings and restore it on another device."
+    },
+    "q2": {
+      "q": "Is it really free?",
+      "a": "Yes, during the beta everything is free. When prices appear, we'll announce them in advance."
+    },
+    "q3": {
+      "q": "What happens to my data?",
+      "a": "Your progress stays in your browser. Only what you choose to share goes to the server: courses you publish to the library and the progress summary you send to your class."
+    },
+    "q4": {
+      "q": "Does Zina give answers?",
+      "a": "No — that's the point. Zina asks questions, gives hints and shows similar examples, so the answer you reach is your own."
+    }
+  }
+}

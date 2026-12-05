@@ -10,7 +10,7 @@ import { shuffle, uid } from "@/lib/utils";
 const OutlineSchema = z.object({
   title: z.string().describe("short course title"),
   subject: z.enum(SUBJECTS),
-  summary: z.string().describe("1-2 sentences: what the learner will be able to think through"),
+  summary: z.string().describe("1-2 sentences addressed directly to the learner (second person, informal 'you'): what you will be able to reason about after this course"),
   concepts: z
     .array(
       z.object({

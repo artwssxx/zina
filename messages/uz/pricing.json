@@ -1,1 +1,82 @@
-{}
+{
+  "metaTitle": "Narxlar",
+  "badge": "Beta · narxlar keyinroq e'lon qilinadi",
+  "title": "Zina beta davrida ekan, bepul o'qing",
+  "sub": "Narxlar hali belgilanmagan. Beta davrida hammasi to'lovsiz ishlaydi — tariflar haqida har qanday o'zgarishdan ancha oldin xabar beramiz.",
+  "plansLabel": "Tariflar",
+  "plans": {
+    "free": {
+      "status": "Hozir mavjud",
+      "name": "Bepul",
+      "for": "Har bir o'quvchi uchun",
+      "price": "Bepul",
+      "priceNote": "Kartasiz va akkauntsiz",
+      "desc": "Bugunoq o'z materialingiz bo'yicha o'qish uchun kerak bo'lgan hamma narsa.",
+      "features": [
+        "Istalgan materialdan kurslar",
+        "Barcha fikrlash rejimlari va ishoralar zinapoyasi",
+        "Bo'shliqlar xaritasi va oraliqli takrorlash",
+        "Sinflar va kutubxonadagi kurslar",
+        "Rus, o'zbek va ingliz tillari"
+      ]
+    },
+    "pro": {
+      "status": "Rejada",
+      "name": "Pro",
+      "for": "Jiddiy o'qiydiganlar uchun",
+      "price": "Keyinroq e'lon qilinadi",
+      "priceNote": "Beta davrida bepul",
+      "desc": "Har kuni o'qiydigan va ko'proq imkoniyat istaganlar uchun.",
+      "features": [
+        "Akkaunt va qurilmalar o'rtasida sinxronlash",
+        "Kattaroq fayllar va uzunroq materiallar",
+        "Kalibrlash va natijalar bo'yicha batafsil hisobotlar",
+        "Qaydlar va mulohazalarni eksport qilish",
+        "Band soatlarda ustuvorlik"
+      ]
+    },
+    "schools": {
+      "status": "Rejada",
+      "name": "Maktablar",
+      "for": "O'qituvchilar va maktablar uchun",
+      "price": "Keyinroq e'lon qilinadi",
+      "priceNote": "Beta davrida bepul",
+      "desc": "O'qituvchi o'quvchilar qayerda qiynalayotganini ko'rishi muhim bo'lgan sinflar uchun.",
+      "features": [
+        "Ko'plab sinflar va umumiy kurs to'plamlari",
+        "Butun sinf bo'yicha qiyinchiliklar xaritasi",
+        "Sinf ichidagi reytinglar (ixtiyoriy, haftalik)",
+        "O'qituvchilarni ulashda yordam",
+        "Ma'lumotlarni saqlash bo'yicha kelishuvlar"
+      ]
+    }
+  },
+  "noPayment": "Hozircha Zina to'lov qabul qilmaydi. Tugma shunchaki rahmat aytadi — hech narsa saqlanmaydi va yuborilmaydi.",
+  "join": "Betaga qo'shilish",
+  "dialog": {
+    "title": "Biz bilan bo'lganingiz uchun rahmat!",
+    "body": "Beta davrida hamma narsadan bepul foydalanishingiz mumkin — shunchaki o'qishni boshlang. Narxlar haqida biror narsa o'zgarishidan oldin xabar beramiz.",
+    "note": "Biz hech narsani saqlamadik: na pochtani, na to'lov ma'lumotlarini.",
+    "start": "O'qishni boshlash",
+    "close": "Yopish"
+  },
+  "faq": {
+    "title": "Savollar",
+    "q1": {
+      "q": "Akkaunt kerakmi?",
+      "a": "Yo'q. Zina mehmon rejimida ishlaydi: natijalar shu brauzerda saqlanadi. Ularni sozlamalarda eksport qilib, boshqa qurilmada tiklashingiz mumkin."
+    },
+    "q2": {
+      "q": "Haqiqatan ham bepulmi?",
+      "a": "Ha, beta davrida hammasi bepul. Narxlar paydo bo'lganda, ularni oldindan e'lon qilamiz."
+    },
+    "q3": {
+      "q": "Ma'lumotlarim bilan nima bo'ladi?",
+      "a": "Natijalaringiz brauzeringizda qoladi. Serverga faqat siz ulashishni tanlagan narsalar boradi: kutubxonaga joylangan kurslar va sinfingizga yuboriladigan natijalar xulosasi."
+    },
+    "q4": {
+      "q": "Zina javoblarni beradimi?",
+      "a": "Yo'q — gap aynan shunda. Zina savollar beradi, ishoralar qiladi va o'xshash misollar ko'rsatadi, shunda topgan javobingiz o'zingizniki bo'ladi."
+    }
+  }
+}

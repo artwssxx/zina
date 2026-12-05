@@ -1,1 +1,90 @@
-{}
+{
+  "title": "Sozlamalar",
+  "sub": "Bu yerdagi hamma narsa shu brauzerda saqlanadi.",
+  "profile": {
+    "title": "Profil",
+    "sub": "Ismingizni faqat siz qo'shilgan sinflar va — xohlasangiz — joylagan kurslaringiz o'quvchilari ko'radi.",
+    "name": "Ism",
+    "namePlaceholder": "Ismingiz",
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "role": "Rol",
+    "learner": "O'zim o'qiyman",
+    "learnerHint": "O'z materiallarimdan kurslar",
+    "teacher": "Dars beraman",
+    "teacherHint": "Sinf uchun kurslar va qiyinchiliklar xaritasi"
+  },
+  "language": {
+    "title": "Interfeys tili",
+    "sub": "Kurslarning o'z mazmun tili bor — interfeysni almashtirganingizda u o'zgarmaydi."
+  },
+  "goal": {
+    "title": "Kunlik maqsad",
+    "sub": "Nechta yechilgan topshiriq yaxshi kun hisoblanadi.",
+    "options": {
+      "1": "Yengil",
+      "3": "Bir maromda",
+      "5": "Jadal"
+    },
+    "perDay": "{n, plural, one {kuniga # ta topshiriq} other {kuniga # ta topshiriq}}"
+  },
+  "theme": {
+    "title": "Mavzu",
+    "light": "Yorug'",
+    "dark": "Qorong'i",
+    "system": "Qurilmadagidek"
+  },
+  "ai": {
+    "title": "AI holati",
+    "sub": "Bu server hozir nimaga ulangan.",
+    "error": "Server holatini olib bo'lmadi.",
+    "retry": "Qayta urinish",
+    "providers": {
+      "google": "Google Gemini",
+      "anthropic": "Anthropic Claude",
+      "gateway": "Vercel AI Gateway",
+      "none": "Tanlanmagan"
+    },
+    "provider": "AI provayderi",
+    "configured": "ulangan",
+    "notConfigured": "kalit yo'q — AI topshiriqlari ishlamaydi",
+    "storage": "Umumiy xotira (kutubxona va sinflar)",
+    "storageOn": "Ulangan",
+    "storageOff": "Ulanmagan — joylash va sinflar mavjud emas",
+    "sealing": "Topshiriqlar himoyasi (yashirin javoblar)",
+    "sealingOn": "Yoqilgan",
+    "sealingOff": "O'chirilgan — server siri o'rnatilmagan"
+  },
+  "data": {
+    "title": "Ma'lumotlaringiz",
+    "sub": "Mehmon rejimi: hammasi shu brauzerda. Brauzerni tozalash yoki qurilmani almashtirishdan oldin nusxa oling.",
+    "exportTitle": "Natijalarni eksport qilish",
+    "exportHint": "Kurslar, natijalar, qaydlar, sinflar va sozlamalar bilan JSON faylni yuklab oladi.",
+    "export": "Natijalarimni eksport qilish",
+    "exportEmpty": "Hozircha eksport qiladigan narsa yo'q.",
+    "importTitle": "Natijalarni import qilish",
+    "importHint": "Shu brauzerdagi natijalarni fayldagilari bilan almashtiradi.",
+    "resetTitle": "Barcha ma'lumotlarni o'chirish",
+    "resetHint": "Kurslar, natijalar va sozlamalarni shu brauzerdan o'chiradi. Buni qaytarib bo'lmaydi.",
+    "reset": "Barcha ma'lumotlarni o'chirish",
+    "resetConfirmTitle": "Shu brauzerdagi hamma narsa o'chirilsinmi?",
+    "resetConfirmBody": "Kurslar, natijalar, qaydlar, sinflar va sozlamalar o'chiriladi. Kerak bo'lib qolishi mumkin bo'lsa, avval natijalarni eksport qiling.",
+    "resetYes": "Ha, hammasini o'chirish",
+    "resetNo": "Bekor qilish",
+    "import": {
+      "choose": "Faylni tanlash…",
+      "errors": {
+        "not_json": "Bu JSON fayl emas. Zinadan eksport qilingan faylni tanlang.",
+        "not_zina": "Bu Zina natijalari fayliga o'xshamaydi.",
+        "too_large": "Fayl bu brauzer xotirasi uchun juda katta.",
+        "version": "Fayl Zinaning boshqa versiyasidan, uni hozircha import qilib bo'lmaydi."
+      },
+      "found": "Natijalar: {name}",
+      "noName": "ismsiz o'quvchi",
+      "summary": "{courses, plural, one {# ta kurs} other {# ta kurs}} · {xp} XP",
+      "warning": "Shu brauzerdagi joriy natijalar almashtiriladi.",
+      "confirm": "Almashtirish va tiklash",
+      "cancel": "Bekor qilish"
+    }
+  }
+}

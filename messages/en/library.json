@@ -1,1 +1,73 @@
-{}
+{
+  "title": "Library",
+  "sub": "Courses published by other learners and teachers. Take one — it's copied to your courses, and your progress stays with you.",
+  "refresh": "Refresh",
+  "retry": "Retry",
+  "filters": {
+    "subject": "Subject",
+    "allSubjects": "All subjects",
+    "language": "Course language",
+    "allLanguages": "Any",
+    "none": "(no courses yet)"
+  },
+  "langs": {
+    "ru": "Русский",
+    "uz": "O'zbekcha",
+    "en": "English"
+  },
+  "storageOff": "The shared library isn't connected on this server yet, so it's empty here.",
+  "empty": {
+    "title": "No published courses yet",
+    "body": "Publish yours from a course page — it will appear here for everyone.",
+    "action": "Create a course"
+  },
+  "noMatch": {
+    "title": "Nothing matches these filters",
+    "body": "Try another subject or language.",
+    "reset": "Reset filters"
+  },
+  "card": {
+    "by": "by {name}",
+    "anonymous": "Author not shown",
+    "concepts": "{n, plural, one {# concept} other {# concepts}}",
+    "tasks": "{n, plural, one {# task} other {# tasks}}",
+    "open": "Open my copy",
+    "take": "Take this course"
+  },
+  "howToPublish": "To publish your own course, open it and press «Publish to library».",
+  "errors": {
+    "loadTitle": "Couldn't load the library",
+    "network": "No connection. Check the internet and try again.",
+    "rate_limited": "Too many requests. Wait a minute and try again.",
+    "storage_unavailable": "Shared storage isn't connected on this server.",
+    "not_found": "This course is no longer in the library.",
+    "too_large": "The course is too large to publish (limit 400 KB).",
+    "forbidden": "This browser doesn't have the key to change this publication.",
+    "no_edit_key": "This course was published from another browser, so it can only be changed there.",
+    "generic": "Something went wrong. Try again a little later."
+  },
+  "publish": {
+    "button": "Publish to library",
+    "published": "In the library",
+    "notReady": "Available once all tasks are built",
+    "fromLibrary": "From the library",
+    "close": "Close",
+    "title": "Publish to the library?",
+    "body": "«{title}» will be visible to everyone in the library. Anyone can take a copy and study it.",
+    "what1": "Concepts, tasks and hints are shared (answers stay encrypted)",
+    "what2": "The material text the course was built from is shared",
+    "what3": "Your progress and your answers are NOT shared",
+    "showName": "Show my name «{name}» as the author",
+    "anonymous": "The course will be published without an author name.",
+    "confirm": "Publish",
+    "cancel": "Cancel",
+    "doneTitle": "Published!",
+    "doneBody": "Your course is in the library. If you change it, you can publish an update from the course page.",
+    "openLibrary": "Open the library",
+    "manageTitle": "Course in the library",
+    "manageBody": "«{title}» is published. You can update it to the current version or remove it from the library.",
+    "noKey": "This course was published from another browser, so it can only be updated or removed there.",
+    "update": "Publish update",
+    "remove": "Remove from library"
+  }
+}

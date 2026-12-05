@@ -1,1 +1,250 @@
-{}
+{
+  "nav": {
+    "home": "Zina home",
+    "main": "Main",
+    "methods": "Methods",
+    "pricing": "Pricing",
+    "library": "Library",
+    "login": "Sign in",
+    "start": "Start",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "Self-study that trains thinking · SDG 4",
+    "title": "Zina makes you <em>think</em>",
+    "sub": "Upload any material — a textbook chapter, an article, lecture notes. Zina turns it into a staircase of concepts and tasks that make you reason. It never hands you the answer: only questions, hints and similar examples.",
+    "cta": "Start learning",
+    "secondary": "How it works",
+    "note1": "Free during beta",
+    "note2": "No sign-up: progress stays in your browser",
+    "note3": "Русский · O'zbekcha · English",
+    "stairsLabel": "Subjects Zina works with",
+    "hintLabel": "Hint 2 of 3",
+    "hintText": "A caravan and a ship: which one carries more — and through how many hands?",
+    "betLabel": "Before checking: how sure are you?",
+    "bet1": "Guessing",
+    "bet2": "Think so",
+    "bet3": "Sure"
+  },
+  "universal": {
+    "eyebrow": "Any subject",
+    "title": "One method for every subject",
+    "sub": "Thinking looks different in history and in math, so the tasks differ too: source analysis, debate, prediction, explaining to a beginner. Here is what they can look like.",
+    "note": "Examples are illustrative. Real tasks are built from your own material.",
+    "items": {
+      "history": {
+        "task": "Two chroniclers describe the same battle differently. Whose account do you trust more — and what in the text makes you say so?",
+        "kind": "Source analysis"
+      },
+      "literature": {
+        "task": "Why does the hero stay silent in the final scene? Defend your reading with two lines from the text.",
+        "kind": "Argument"
+      },
+      "social_law": {
+        "task": "Your neighbour's apple tree drops fruit into your yard. Whose apples are they? Build the argument, then attack it yourself.",
+        "kind": "Debate"
+      },
+      "economics": {
+        "task": "What happens to the price of bread if the tax on flour doubles? Predict first, then trace the chain.",
+        "kind": "Prediction"
+      },
+      "philosophy_critical_thinking": {
+        "task": "Find the hidden assumption in: «Everyone does it, so it must be fine».",
+        "kind": "Find the error"
+      },
+      "ai_prompting": {
+        "task": "Rewrite a vague prompt so the model explains photosynthesis to a 12-year-old in 100 words.",
+        "kind": "Prompt lab"
+      },
+      "language": {
+        "task": "Explain to a classmate why it's «I have seen this film» and not «I saw this film» — without grammar terms.",
+        "kind": "Explain to a newbie"
+      },
+      "math": {
+        "task": "A shop gives 20% off, then another 20% off. Is that 40% off? Explain why or why not.",
+        "kind": "Why chain"
+      },
+      "science": {
+        "task": "What if Earth's axis had no tilt? Trace three consequences step by step.",
+        "kind": "What if"
+      },
+      "programming": {
+        "task": "Predict what a loop prints before running it — and name the step where most people slip.",
+        "kind": "Prediction"
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "How Zina makes you think",
+    "sub": "Three steps — and none of them is copying.",
+    "steps": {
+      "upload": {
+        "title": "Upload anything",
+        "body": "A PDF chapter, an article, lecture notes or pasted text — in Russian, Uzbek or English. Or start with a ready sample."
+      },
+      "climb": {
+        "title": "Climb the staircase of concepts",
+        "body": "Zina splits the material into key concepts, from simple to complex. Each concept has three steps: understand it, apply it, explain it in your own words."
+      },
+      "think": {
+        "title": "Think, don't copy",
+        "body": "Hints are questions, never answers. If you're truly stuck, Zina shows a worked example of a similar task — not of yours."
+      }
+    }
+  },
+  "demo": {
+    "eyebrow": "Try it right here",
+    "title": "Feel the difference in one minute",
+    "sub": "Two small pieces of Zina, working on an example from history. Nothing here is sent anywhere.",
+    "example": "Example",
+    "task": "Why did cities like Samarkand and Bukhara grow rich on the Silk Road?",
+    "meter": {
+      "title": "Live idea meter",
+      "placeholder": "Explain in your own words…",
+      "count": "{n} of {total} key ideas",
+      "ideas": {
+        "crossroads": "Routes crossed there, goods changed hands",
+        "inns": "Caravanserais: rest, water, trade and news",
+        "markup": "Every resale raised the price — part of the profit stayed in the city"
+      },
+      "note": "Ideas light up as you mention them. The words are yours — there is nothing to copy.",
+      "done": "All three ideas are there. In a real course Zina would now check the meaning, not just the words."
+    },
+    "hints": {
+      "title": "Hint staircase",
+      "level": "{n, plural, =0 {No hints yet — try on your own} other {Hints used: # of 3}}",
+      "step": "Step {n}",
+      "kinds": {
+        "socratic": "Question",
+        "contrast": "Contrast",
+        "scaffold": "Scaffold"
+      },
+      "h1": "Merchants almost never travelled the whole route. So where did the goods change owners?",
+      "h2": "Compare a town on the route with a town 100 km away from it. What does the first one get every week that the second doesn't?",
+      "h3": "Fill in the gaps: «Every caravan that stopped there needed ___, and every resale ___ the price.»",
+      "thinkFirst": "Think first · {s}s",
+      "get": "Get a hint",
+      "next": "Next hint",
+      "last": "That was the last hint. The answer is still yours to find.",
+      "exit": "Honest exit: a similar example",
+      "exitLabel": "Worked example of a SIMILAR task",
+      "exitTask": "Why did Dubai's airport become a giant hub?",
+      "ex1": "Many flights connect there instead of flying direct — people change planes in Dubai.",
+      "ex2": "While they wait, passengers eat, shop and stay in hotels — the money stays in the city.",
+      "yourTurn": "Step 3 is yours: apply the same logic to Samarkand.",
+      "reset": "Start over"
+    }
+  },
+  "methods": {
+    "eyebrow": "Methods",
+    "title": "Methods you won't get by prompting a chatbot",
+    "sub": "A chatbot is happy to answer for you. Zina is built the other way round: every mode is designed so that you do the thinking.",
+    "items": {
+      "bet": {
+        "title": "Confidence bet",
+        "body": "Before checking, you bet: guessing, think so or sure. Over time a calibration map shows where you know what you know — and where you only feel you do."
+      },
+      "firstGuess": {
+        "title": "First guess",
+        "body": "Answer before reading the explanation. At the end you see «I used to think → now I think»."
+      },
+      "ideaMeter": {
+        "title": "Live idea meter",
+        "body": "While you explain in your own words, the key ideas light up one by one."
+      },
+      "newbie": {
+        "title": "Explain to a newbie",
+        "body": "Teach the concept to a curious kid, a classmate or a skeptic who keeps asking follow-up questions."
+      },
+      "socratic": {
+        "title": "Socratic dialog",
+        "body": "Only questions, 5–7 turns — and you reach the conclusion yourself."
+      },
+      "honestExit": {
+        "title": "Honest exit",
+        "body": "Truly stuck? You get a faded worked example of a similar task, not the answer to yours."
+      },
+      "hintStairs": {
+        "title": "Hint staircase",
+        "body": "Three steps from a gentle nudge to a scaffold, built from 11 kinds of hints. A short «think first» timer comes before the first one."
+      },
+      "steelman": {
+        "title": "Steelman before a debate",
+        "body": "Before arguing, restate the opposing view so well that its author would sign it."
+      },
+      "reverse": {
+        "title": "Reverse question",
+        "body": "You get the answer — invent the question it answers. Deep questions earn more."
+      },
+      "findError": {
+        "title": "Find the error",
+        "body": "Another student's answer looks convincing. Find the flaw and explain it."
+      }
+    },
+    "hintKinds": {
+      "socratic": "Socratic question",
+      "focus": "Focus",
+      "decompose": "Break it down",
+      "analogy": "Analogy",
+      "counterexample": "Counterexample",
+      "contrast": "Contrast",
+      "perspective": "Another perspective",
+      "misconception_mirror": "Misconception mirror",
+      "scaffold": "Scaffold",
+      "source_pointer": "Where to look in the source",
+      "similar_example": "Similar example"
+    },
+    "more": "Also inside:",
+    "moreItems": {
+      "evidence": "Highlight evidence in the source",
+      "muddiest": "Muddiest point",
+      "debate": "Debate with an AI opponent",
+      "review": "Spaced review"
+    }
+  },
+  "languages": {
+    "eyebrow": "Three languages",
+    "title": "Russian, Uzbek, English — from day one",
+    "sub": "The interface and the material are independent: read a Russian textbook with an Uzbek interface, or study an English article with a Russian one.",
+    "items": {
+      "ru": {
+        "name": "Русский",
+        "sample": "Почему караван-сараи были так важны?"
+      },
+      "uz": {
+        "name": "O'zbekcha",
+        "sample": "Nega karvonsaroylar shunchalik muhim edi?"
+      },
+      "en": {
+        "name": "English",
+        "sample": "Why did caravanserais matter so much?"
+      }
+    }
+  },
+  "cta": {
+    "title": "Bring any material. Leave with your own understanding.",
+    "sub": "Start in a minute: no account, no card. Your progress stays in this browser.",
+    "button": "Start learning",
+    "secondary": "Browse the library"
+  },
+  "footer": {
+    "tagline": "A self-study platform that trains thinking, not memorizing. Zina never gives the answer — only questions, hints and similar examples.",
+    "sdg": "Built for SDG 4: Quality Education",
+    "hackathon": "TRIZology hackathon, Tashkent 2026",
+    "product": "Product",
+    "account": "Account",
+    "links": {
+      "start": "Start learning",
+      "library": "Library",
+      "class": "Class",
+      "pricing": "Pricing",
+      "signup": "Create profile",
+      "login": "Sign in",
+      "settings": "Settings"
+    },
+    "rights": "© {year} Zina",
+    "guest": "Guest mode: your progress lives in this browser."
+  }
+}

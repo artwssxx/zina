@@ -60,7 +60,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-fg-faint sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>{t("rights", { year: 2026 })}</span>
+          <span>{t("rights", { year: "2026" })}</span>
           <span>{t("guest")}</span>
         </div>
       </div>

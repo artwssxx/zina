@@ -1,1 +1,90 @@
-{}
+{
+  "title": "Settings",
+  "sub": "Everything here is stored in this browser.",
+  "profile": {
+    "title": "Profile",
+    "sub": "Your name is shown only to classes you join and on courses you publish (if you choose).",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "save": "Save",
+    "saved": "Saved",
+    "role": "Role",
+    "learner": "I learn myself",
+    "learnerHint": "Courses from my own materials",
+    "teacher": "I teach",
+    "teacherHint": "Courses for my class and a stuck map"
+  },
+  "language": {
+    "title": "Interface language",
+    "sub": "Courses keep their own content language — it doesn't change when you switch the interface."
+  },
+  "goal": {
+    "title": "Daily goal",
+    "sub": "How many solved tasks make a good day.",
+    "options": {
+      "1": "Easy",
+      "3": "Steady",
+      "5": "Intense"
+    },
+    "perDay": "{n, plural, one {# task a day} other {# tasks a day}}"
+  },
+  "theme": {
+    "title": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Like my device"
+  },
+  "ai": {
+    "title": "AI status",
+    "sub": "What this server is connected to right now.",
+    "error": "Couldn't get the status from the server.",
+    "retry": "Retry",
+    "providers": {
+      "google": "Google Gemini",
+      "anthropic": "Anthropic Claude",
+      "gateway": "Vercel AI Gateway",
+      "none": "Not selected"
+    },
+    "provider": "AI provider",
+    "configured": "connected",
+    "notConfigured": "no key — AI tasks won't work",
+    "storage": "Shared storage (library and classes)",
+    "storageOn": "Connected",
+    "storageOff": "Not connected — publishing and classes are unavailable",
+    "sealing": "Task protection (hidden answers)",
+    "sealingOn": "On",
+    "sealingOff": "Off — the server secret isn't set"
+  },
+  "data": {
+    "title": "Your data",
+    "sub": "Guest mode: everything lives in this browser. Make a backup before clearing the browser or switching devices.",
+    "exportTitle": "Export progress",
+    "exportHint": "Downloads a JSON file with your courses, progress, notes, classes and settings.",
+    "export": "Export my progress",
+    "exportEmpty": "Nothing to export yet.",
+    "importTitle": "Import progress",
+    "importHint": "Replaces the progress in this browser with the one from a file.",
+    "resetTitle": "Reset all data",
+    "resetHint": "Deletes courses, progress and settings from this browser. This can't be undone.",
+    "reset": "Reset all data",
+    "resetConfirmTitle": "Delete everything in this browser?",
+    "resetConfirmBody": "Courses, progress, notes, classes and settings will be deleted. Export your progress first if you might need it.",
+    "resetYes": "Yes, delete everything",
+    "resetNo": "Cancel",
+    "import": {
+      "choose": "Choose a file…",
+      "errors": {
+        "not_json": "This file isn't JSON. Choose the file you exported from Zina.",
+        "not_zina": "This doesn't look like a Zina progress file.",
+        "too_large": "The file is too large for this browser's storage.",
+        "version": "This file is from a different version of Zina and can't be imported yet."
+      },
+      "found": "Progress of {name}",
+      "noName": "a learner without a name",
+      "summary": "{courses, plural, one {# course} other {# courses}} · {xp} XP",
+      "warning": "The current progress in this browser will be replaced.",
+      "confirm": "Replace and restore",
+      "cancel": "Cancel"
+    }
+  }
+}

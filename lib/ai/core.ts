@@ -123,38 +123,99 @@ interface ObjOpts<S extends z.ZodType> {
   maxOutputTokens?: number;
   temperature?: number;
   name?: string;
+  hedgeMs?: number;
 }
 
-/** Strict JSON via structured output + zod validation, one retry on invalid output, model fallback on quota. */
+/**
+ * Runs the model chain with HEDGING: if a model hasn't answered within `hedgeMs`, the next model starts in parallel
+ * and the first valid answer wins (free-tier models sometimes stall under load). A hard failure (quota, overload,
+ * unknown model) starts the next model immediately.
+ */
+function runChain<T>(
+  chain: { id: string; model: LanguageModel }[],
+  call: (m: { id: string; model: LanguageModel }, signal: AbortSignal) => Promise<T>,
+  hedgeMs: number,
+): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    let idx = 0;
+    let pending = 0;
+    let done = false;
+    let lastErr: unknown = new AiError("ai_unavailable", "No models available");
+    const controllers: AbortController[] = [];
+    const finish = (fn: () => void) => {
+      if (done) return;
+      done = true;
+      controllers.forEach((c) => c.abort());
+      fn();
+    };
+    const startNext = () => {
+      if (done) return;
+      if (idx >= chain.length) {
+        if (pending === 0) finish(() => reject(lastErr));
+        return;
+      }
+      const m = chain[idx++];
+      pending++;
+      const ac = new AbortController();
+      controllers.push(ac);
+      const hedge = setTimeout(startNext, hedgeMs);
+      call(m, ac.signal).then(
+        (v) => {
+          pending--;
+          clearTimeout(hedge);
+          finish(() => resolve(v));
+        },
+        (e) => {
+          pending--;
+          clearTimeout(hedge);
+          if (done) return;
+          lastErr = e;
+          console.warn(`[zina ai] model=${m.id} failed: ${(e instanceof Error ? e.message : String(e)).slice(0, 180)}`);
+          const err = classify(e);
+          if (err.code !== "ai_invalid" && !shouldFallThrough(e)) return finish(() => reject(err));
+          startNext();
+        },
+      );
+    };
+    startNext();
+  }).catch((e) => {
+    throw e instanceof AiError ? e : classify(e);
+  });
+}
+
+/** Strict JSON via structured output + zod validation, one retry on invalid output, hedged model fallback. */
 export async function aiObject<S extends z.ZodType>(opts: ObjOpts<S>): Promise<z.infer<S>> {
   const chain = modelChain(opts.tier);
-  let lastErr: unknown;
-  for (const { id, model } of chain) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await generateText({
-          model,
-          system: opts.system ?? systemPrompt(opts.locale, opts.extraSystem),
-          ...(opts.messages ? { messages: opts.messages } : { prompt: opts.prompt ?? "" }),
-          output: Output.object({ schema: opts.schema, name: opts.name }),
-          maxOutputTokens: opts.maxOutputTokens ?? 4000,
-          temperature: opts.temperature ?? (attempt === 0 ? 0.7 : 0.4),
-          ...thinkingOpts(id, opts.tier),
-          maxRetries: 1,
-          abortSignal: AbortSignal.timeout(opts.tier === "smart" ? 55_000 : 25_000),
-        });
-        return res.output as z.infer<S>;
-      } catch (e) {
-        lastErr = e;
-        console.warn(`[zina ai] ${opts.name ?? "object"} model=${id} attempt=${attempt} failed: ${(e instanceof Error ? e.message : String(e)).slice(0, 200)}`);
-        const err = classify(e);
-        if (err.code === "ai_invalid") continue; // retry same model once
-        if (shouldFallThrough(e)) break; // next model
-        throw err;
+  const hardTimeout = opts.tier === "smart" ? 60_000 : 25_000;
+  return runChain(
+    chain,
+    async ({ id, model }, signal) => {
+      let lastErr: unknown;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await generateText({
+            model,
+            system: opts.system ?? systemPrompt(opts.locale, opts.extraSystem),
+            ...(opts.messages ? { messages: opts.messages } : { prompt: opts.prompt ?? "" }),
+            output: Output.object({ schema: opts.schema, name: opts.name }),
+            maxOutputTokens: opts.maxOutputTokens ?? 4000,
+            temperature: opts.temperature ?? (attempt === 0 ? 0.7 : 0.4),
+            ...thinkingOpts(id, opts.tier),
+            maxRetries: 0,
+            abortSignal: AbortSignal.any([signal, AbortSignal.timeout(hardTimeout)]),
+          });
+          return res.output as z.infer<S>;
+        } catch (e) {
+          lastErr = e;
+          if (signal.aborted) throw e;
+          if (classify(e).code === "ai_invalid") continue;
+          throw e;
+        }
       }
-    }
-  }
-  throw classify(lastErr);
+      throw lastErr;
+    },
+    opts.hedgeMs ?? (opts.tier === "smart" ? 20_000 : 9_000),
+  );
 }
 
 export async function aiText(opts: {
@@ -166,10 +227,9 @@ export async function aiText(opts: {
   maxOutputTokens?: number;
   temperature?: number;
 }): Promise<string> {
-  const chain = modelChain(opts.tier);
-  let lastErr: unknown;
-  for (const { id, model } of chain) {
-    try {
+  return runChain(
+    modelChain(opts.tier),
+    async ({ id, model }, signal) => {
       const res = await generateText({
         model,
         system: opts.system ?? systemPrompt(opts.locale),
@@ -177,16 +237,13 @@ export async function aiText(opts: {
         maxOutputTokens: opts.maxOutputTokens ?? 1200,
         temperature: opts.temperature ?? 0.7,
         ...thinkingOpts(id, "fast"),
-        maxRetries: 1,
-        abortSignal: AbortSignal.timeout(25_000),
+        maxRetries: 0,
+        abortSignal: AbortSignal.any([signal, AbortSignal.timeout(25_000)]),
       });
       return res.text;
-    } catch (e) {
-      lastErr = e;
-      if (!shouldFallThrough(e)) throw classify(e);
-    }
-  }
-  throw classify(lastErr);
+    },
+    9_000,
+  );
 }
 
 export function clip(text: string | undefined | null, max: number): string {
