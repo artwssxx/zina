@@ -7,7 +7,7 @@
   "totalXp": "total XP",
   "streakDays": "{n, plural, one {day in a row} other {days in a row}}",
   "stats": {
-    "title": "Stats",
+    "title": "How you think",
     "solved": "Tasks solved",
     "noHints": "Without hints",
     "noHintsSub": "of solves",
@@ -18,7 +18,7 @@
   },
   "badges": {
     "title": "Badges",
-    "caption": "Badges reward thinking, not speed. Grey ones are still ahead.",
+    "caption": "Badges reward thinking, not speed. Dashed ones are still waiting for their stamp.",
     "earned": "{n} of {total}",
     "earnedAt": "Earned {date}",
     "locked": "Still ahead"
@@ -34,12 +34,15 @@
   "calibration": {
     "title": "Confidence calibration",
     "caption": "How well your confidence matches the outcome.",
-    "empty": "No confidence bets yet. Bet before checking an answer — and your map will appear here.",
+    "empty": "No bets yet. Mark how sure you are before an answer is checked, and your map will appear here.",
     "link": "Open the calibration map"
   },
   "history": {
     "title": "XP history",
     "caption": "Your last 30 rewards. Hints never cost XP.",
-    "empty": "XP shows up after your first solved task. Hints never cost XP."
-  }
+    "empty": "XP shows up after your first solved task. Hints never take it away."
+  },
+  "floorLabel": "Floor",
+  "streakLabel": "Streak",
+  "freezes": "{n, plural, =0 {No freezes left this week} one {# freeze left this week} other {# freezes left this week}}"
 }

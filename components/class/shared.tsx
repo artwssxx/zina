@@ -27,7 +27,7 @@ export function ClassError({ code, onRetry, className }: { code: string; onRetry
   const t = useTranslations("class");
   const k = classErrorKey(code);
   return (
-    <div role="alert" className={cn("flex flex-wrap items-start gap-3 rounded-xl border border-error/30 bg-error-soft p-3.5 text-sm", className)}>
+    <div role="alert" className={cn("flex flex-wrap items-start gap-3 rounded-xl border-[1.5px] border-error bg-error-soft p-3.5 text-sm", className)}>
       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-error" aria-hidden />
       <p className="min-w-0 flex-1">
         <span className="block font-semibold text-fg">{t(`errors.${k}.title`)}</span>
@@ -59,13 +59,13 @@ export function JoinCode({ code }: { code: string }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <p
-        className="select-all rounded-2xl border-2 border-dashed border-primary/40 bg-primary-soft px-5 py-3 text-center font-mono text-4xl font-bold tracking-[0.3em] text-primary sm:text-5xl"
+        className="animate-pop select-all rounded-xl border-[1.5px] border-fg bg-accent py-3 pl-5 pr-3 text-center font-mono text-4xl font-bold tracking-[0.3em] text-[#2b1f00] shadow-[4px_4px_0_0_var(--step)] sm:text-5xl"
         aria-label={t("codeAria", { code: code.split("").join(" ") })}
       >
         {code}
       </p>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => void copy("code")}>
+        <Button variant="secondary" onClick={() => void copy("code")}>
           {copied === "code" ? <Check aria-hidden /> : <Copy aria-hidden />} {copied === "code" ? t("copied") : t("copyCode")}
         </Button>
         <Button variant="ghost" onClick={() => void copy("link")}>
@@ -104,15 +104,15 @@ export function Switch({
       </span>
       <span
         className={cn(
-          "relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200",
-          checked ? "bg-primary" : "bg-bg-sunk ring-1 ring-inset ring-line-strong",
+          "relative h-7 w-12 shrink-0 rounded-lg border-[1.5px] transition-colors duration-200",
+          checked ? "border-fg bg-primary" : "border-line-strong bg-bg-sunk",
         )}
         aria-hidden
       >
         <span
           className={cn(
-            "absolute top-1 size-5 rounded-full bg-white shadow-soft transition-[left] duration-200",
-            checked ? "left-6" : "left-1",
+            "absolute top-[2.5px] size-5 rounded-[5px] border-[1.5px] border-fg bg-card transition-[left] duration-200 ease-[cubic-bezier(.2,.8,.2,1)]",
+            checked ? "left-[22.5px]" : "left-[2.5px]",
           )}
         />
       </span>

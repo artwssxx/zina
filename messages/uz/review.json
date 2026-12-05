@@ -1,13 +1,13 @@
 {
   "title": "Takrorlash",
-  "subtitle": "Leytner kartochkalari: eslab qolganing kamroq qaytadi, unutganing — tez-tez. Avval o'zing eslaysan, keyin tekshirasan.",
+  "subtitle": "Avval o'zing eslaysan, keyin tekshirasan. Eslab qolganing kamroq qaytadi, unutganing ertaga qaytadi.",
   "todayKicker": "Bugun uchun",
   "dueCount": "Takrorlash uchun {n} ta mavzu",
   "minutes": "≈ {n} daq",
   "fromCourses": "{n} ta kursdan",
   "start": "Boshlash",
   "pickManually": "Mavzuni o'zim tanlayman",
-  "interleaving": "Mavzular aralashtirilgan — turli kurslardan va tartibsiz. Bu almashinib o'rganish (interleaving): miya avval qaysi g'oya haqida gap ketayotganini aniqlashi kerak, shuning uchun xotira mustahkamroq bo'ladi.",
+  "interleaving": "Mavzular aralash: turli kurslardan va tartibsiz. Miya avval g'oyani tanib olishi kerak, shuning uchun xotira mustahkamroq bo'ladi.",
   "leave": "Chiqish",
   "cardOf": "{n} / {total}",
   "box": "{n}-quti",
@@ -17,16 +17,16 @@
     "question": "«{title}» mavzusining asosiy g'oyasi nima? U haqida nimani eslab qolish muhim?",
     "hidden": "{n} ta g'oya yashirilgan",
     "label": "Xotiradan javobing",
-    "placeholder": "O'z so'zlaring bilan bir-ikki jumla — nimani eslaysan…",
-    "why": "Eslashga urinish, hatto muvaffaqiyatsiz bo'lsa ham, qayta o'qishdan ko'ra xotirani kuchliroq mustahkamlaydi. Ctrl+Enter — aylantirish.",
+    "placeholder": "O'z so'zlaring bilan bir-ikki jumla. Nimani eslaysan?",
+    "why": "Muvaffaqiyatsiz urinish ham xotirani qayta o'qishdan ko'ra kuchliroq mustahkamlaydi. Ctrl+Enter kartochkani aylantiradi.",
     "flip": "Kartochkani aylantirish",
     "blank": "Eslay olmayapman"
   },
   "back": {
     "yourRecall": "Sening javobing",
-    "noRecall": "Bugun esga kelmadi — bo'lib turadi. Asosiy g'oyalarni diqqat bilan o'qi: keyingi safar osonroq bo'ladi.",
+    "noRecall": "Bugun esga kelmadi, bo'lib turadi. Asosiy g'oyalarni diqqat bilan o'qi, keyingi safar osonroq bo'ladi.",
     "keyPoints": "Asosiy g'oyalar",
-    "matchNote": "Javobingda {total} tadan {n} tasi borga o'xshaydi. Bu faqat so'zlar bo'yicha ishora — bahoni o'zing qo'yasan.",
+    "matchNote": "Javobingda {total} tadan {n} tasi borga o'xshaydi. Bu so'zlar bo'yicha ishora, bahoni o'zing qo'yasan.",
     "words": "Lug'at kartochkalari",
     "wordsHint": "Allaqachon yechgan topshiriqlaringdagi juftliklar. O'zingni tekshirish uchun kartochkani bos."
   },
@@ -36,19 +36,19 @@
     "yes": "Esladim",
     "partly": "Qisman",
     "no": "Eslay olmadim",
-    "effect": "«Esladim» mavzuni bir quti yuqoriga ko'taradi va +10 XP beradi. «Qisman» va «Eslay olmadim» uni 1-qutiga qaytaradi — ertaga takrorlaymiz."
+    "effect": "«Esladim» mavzuni bir quti yuqoriga ko'taradi va +10 XP beradi. «Qisman» va «Eslay olmadim» uni 1-qutiga qaytaradi, ertaga takrorlaymiz."
   },
   "result": {
     "up": "{from}-quti → {to}-quti",
     "reset": "Mavzu 1-qutiga qaytdi",
     "next": "Keyingi takrorlash: {when}",
     "practice": "Bu mashq edi",
-    "practiceNote": "Jadval o'zgarmaydi va XP berilmaydi — bu shunchaki xotira uchun badantarbiya."
+    "practiceNote": "Jadval o'zgarmaydi, XP berilmaydi. Bu shunchaki xotira uchun badantarbiya."
   },
   "next": "Keyingisi",
   "finish": "Yakunlash",
   "summary": {
-    "title": "Takrorlash yakunlandi",
+    "title": "Tayyor!",
     "body": "Sen {n} ta kartochkadan o'tding",
     "climbed": "{n} ta mavzu yuqoriga ko'tarildi",
     "practice": "Mashq",
@@ -75,12 +75,13 @@
   },
   "boxes": {
     "title": "Sening qutilaring",
-    "caption": "Har bir mavzu to'rt qutidan birida yashaydi. Eslasang — yuqoriga ko'tariladi va kamroq qaytadi.",
+    "caption": "Har bir mavzu to'rtta qutidan birida yashaydi. Eslasang, u bir pog'ona yuqoriga ko'tariladi va kamroq qaytadi.",
     "every": "{n, plural, =1 {har kuni} other {har # kunda}}"
   },
   "noCourses": {
     "title": "Hozircha takrorlash uchun hech narsa yo'q",
     "body": "Kurs yarat va birinchi topshiriqlarni yech — takrorlash vaqtini Zina o'zi hisoblaydi.",
     "cta": "Kurs yaratish"
-  }
+  },
+  "dueUnit": "mavzu kutmoqda"
 }

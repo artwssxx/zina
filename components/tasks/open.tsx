@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Textarea } from "@/components/ui/input";
+import { VoiceButton } from "@/components/voice/voice-button";
 import { splitSentences } from "@/lib/utils";
+import { appendSpeech } from "@/lib/voice";
 import type { TaskModule, TaskViewProps } from "./types";
 
 type A = { text: string };
@@ -10,6 +13,10 @@ type A = { text: string };
 function View({ value, onChange, disabled }: TaskViewProps<A>) {
   const t = useTranslations("types");
   const n = value?.text ? splitSentences(value.text).length : 0;
+  const textRef = useRef(value?.text ?? "");
+  useEffect(() => {
+    textRef.current = value?.text ?? "";
+  }, [value?.text]);
   return (
     <div>
       <Textarea
@@ -19,7 +26,19 @@ function View({ value, onChange, disabled }: TaskViewProps<A>) {
         placeholder={t("open.placeholder")}
         onChange={(e) => onChange({ text: e.target.value })}
       />
-      <p className="mt-1.5 text-xs text-fg-faint">{t("open.counter", { n })}</p>
+      <div className="mt-1.5 flex items-start justify-between gap-3">
+        <p className="text-xs text-fg-faint">{t("open.counter", { n })}</p>
+        {!disabled && (
+          <VoiceButton
+            variant="icon"
+            onText={(chunk) => {
+              const next = appendSpeech(textRef.current, chunk);
+              textRef.current = next;
+              onChange({ text: next });
+            }}
+          />
+        )}
+      </div>
     </div>
   );
 }

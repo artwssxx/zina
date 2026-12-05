@@ -1,10 +1,12 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { Shuffle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Textarea } from "@/components/ui/input";
+import { VoiceButton } from "@/components/voice/voice-button";
 import { splitSentences } from "@/lib/utils";
+import { appendSpeech } from "@/lib/voice";
 import type { TaskModule, TaskViewProps } from "./types";
 
 type A = { text: string };
@@ -18,6 +20,10 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
   const text = value?.text ?? "";
   const scenario = String(task.payload.scenario ?? "");
   const n = text.trim() ? splitSentences(text).length : 0;
+  const textRef = useRef(text);
+  useEffect(() => {
+    textRef.current = text;
+  }, [text]);
 
   const insert = (phrase: string) => {
     const el = ref.current;
@@ -75,7 +81,19 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
           placeholder={t("what_if.placeholder")}
           onChange={(e) => onChange({ text: e.target.value })}
         />
-        <p className="mt-1.5 text-xs text-fg-faint">{t("what_if.counter", { n })}</p>
+        <div className="mt-1.5 flex items-start justify-between gap-3">
+          <p className="text-xs text-fg-faint">{t("what_if.counter", { n })}</p>
+          {!disabled && (
+            <VoiceButton
+              variant="icon"
+              onText={(chunk) => {
+                const next = appendSpeech(textRef.current, chunk);
+                textRef.current = next;
+                onChange({ text: next });
+              }}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

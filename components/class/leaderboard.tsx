@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/misc";
 import { classApi, errorCode, type LeaderboardResponse } from "@/lib/class-client";
+import { MONO } from "@/components/progress/visuals";
 import { cn } from "@/lib/utils";
 import { ClassError } from "./shared";
 
@@ -34,30 +35,36 @@ export function ClassLeaderboard({ code, memberId, optedIn, version }: { code: s
   return (
     <div>
       <div className="flex items-center gap-2">
-        <Trophy className="size-4 text-accent" aria-hidden />
-        <p className="font-semibold">{t("title")}</p>
-        <span className="text-xs text-fg-faint">{t("week", { week: data.week })}</span>
+        <Trophy className="size-4 text-[#9a5b00] dark:text-accent" aria-hidden />
+        <p className="font-display text-base font-semibold">{t("title")}</p>
+        <span className={cn(MONO, "text-fg-faint")}>{t("week", { week: data.week })}</span>
       </div>
       {!optedIn && <p className="mt-2 text-sm text-fg-muted">{t("notIn")}</p>}
       {data.rows.length === 0 ? (
         <p className="mt-3 text-sm text-fg-muted">{t("empty")}</p>
       ) : (
-        <ol className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line">
+        <ol className="mt-3 divide-y divide-line overflow-hidden rounded-xl border-[1.5px] border-line-strong">
           {data.rows.map((r, i) => (
-            <li key={`${r.name}-${i}`} className={cn("flex items-center gap-3 px-4 py-2.5", r.me && "bg-accent-soft")}>
+            <li
+              key={`${r.name}-${i}`}
+              className={cn("flex animate-fade-up items-center gap-3 px-4 py-2.5", r.me && "bg-accent-soft")}
+              style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}
+            >
               <span
                 className={cn(
-                  "grid size-7 shrink-0 place-items-center rounded-full text-xs font-extrabold tabular-nums",
-                  r.rank === 1 ? "bg-accent text-[#3d2c00]" : "bg-bg-soft text-fg-muted",
+                  "grid size-7 shrink-0 place-items-center rounded-md font-mono text-xs font-semibold tabular-nums",
+                  r.rank === 1
+                    ? "border-[1.5px] border-fg bg-accent text-[#2b1f00] shadow-[2px_2px_0_0_var(--step)]"
+                    : "border border-line-strong text-fg-muted",
                 )}
               >
                 {r.rank}
               </span>
               <span className="min-w-0 flex-1 truncate font-medium">
                 {r.name}
-                {r.me && <span className="ml-2 text-xs font-bold text-fg-muted">{t("you")}</span>}
+                {r.me && <span className={cn(MONO, "ml-2 text-fg-muted")}>{t("you")}</span>}
               </span>
-              <span className="font-bold tabular-nums">{t("xp", { n: r.xp })}</span>
+              <span className="font-display text-sm font-semibold tabular-nums">{t("xp", { n: r.xp })}</span>
             </li>
           ))}
         </ol>

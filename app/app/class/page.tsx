@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { StudentPanel } from "@/components/class/student-panel";
 import { TeacherPanel } from "@/components/class/teacher-panel";
+import { PageHead } from "@/components/progress/visuals";
 import { useZina } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -36,11 +37,15 @@ export default function ClassPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl animate-fade-up">
-      <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
-      <p className="mt-2 max-w-2xl text-fg-muted">{t("sub")}</p>
+    <div className="mx-auto max-w-5xl">
+      <PageHead className="animate-fade-up" title={t("title")} sub={t("sub")} />
 
-      <div role="tablist" aria-label={t("title")} className="mt-8 inline-flex w-full rounded-2xl border border-line bg-bg-soft p-1 sm:w-auto">
+      <div
+        role="tablist"
+        aria-label={t("title")}
+        className="mt-8 inline-flex w-full animate-fade-up rounded-xl border-[1.5px] border-fg/80 bg-card p-1 sm:w-auto"
+        style={{ animationDelay: "60ms" }}
+      >
         {tabs.map((x) => (
           <button
             key={x.key}
@@ -51,8 +56,8 @@ export default function ClassPage() {
             aria-controls={`panel-${x.key}`}
             onClick={() => setTab(x.key)}
             className={cn(
-              "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-5 text-[15px] font-semibold transition-colors sm:flex-none",
-              tab === x.key ? "bg-card text-fg shadow-soft" : "text-fg-muted hover:text-fg",
+              "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold transition-colors sm:flex-none",
+              tab === x.key ? "bg-fg text-bg" : "text-fg-muted hover:text-fg",
             )}
           >
             {x.icon}
@@ -61,7 +66,7 @@ export default function ClassPage() {
         ))}
       </div>
 
-      <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-6">
+      <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-6 animate-fade-up" key={tab}>
         {tab === "teacher" ? <TeacherPanel /> : <StudentPanel initialCode={joinCode} />}
       </div>
     </div>

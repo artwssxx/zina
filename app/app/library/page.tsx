@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowRight, BookOpen, Info, Layers, Library, ListChecks, RefreshCw } from "lucide-react";
+import { ArrowRight, BookOpen, Info, Library, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { fetchLibrary, takeLibraryCourse, type LibrarySummary } from "@/components/library/library-client";
-import { SubjectIcon } from "@/components/site/hero-stairs";
+import { MONO, PageHead, SubjectIcon } from "@/components/progress/visuals";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { locales, localeShort, type Locale } from "@/i18n/config";
@@ -29,12 +29,24 @@ function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => voi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "inline-flex h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors",
-        on ? "border-primary bg-primary text-primary-fg" : "border-line bg-card text-fg-muted hover:border-line-strong hover:text-fg",
+        "inline-flex h-11 items-center gap-1.5 rounded-lg border-[1.5px] px-4 text-sm font-semibold transition-colors",
+        on ? "border-fg bg-fg text-bg" : "border-line-strong bg-card text-fg-muted hover:border-fg hover:text-fg",
       )}
     >
       {children}
     </button>
+  );
+}
+
+/** The course as a tiny staircase: one rising step per concept (up to 10). */
+function MiniStairs({ n }: { n: number }) {
+  const k = Math.max(1, Math.min(10, n));
+  return (
+    <span className="flex h-6 shrink-0 items-end gap-[2px] border-b-[1.5px] border-fg" aria-hidden>
+      {Array.from({ length: k }, (_, i) => (
+        <span key={i} className="w-[5px] rounded-t-[1.5px] bg-accent" style={{ height: `${25 + (75 * (i + 1)) / k}%` }} />
+      ))}
+    </span>
   );
 }
 
@@ -89,19 +101,20 @@ export default function LibraryPage() {
   };
 
   return (
-    <div className="animate-fade-up">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
-          <p className="mt-2 max-w-2xl text-fg-muted">{t("sub")}</p>
-        </div>
-        <Button variant="ghost" size="md" onClick={() => void refresh()} disabled={load.status === "loading"}>
-          <RefreshCw aria-hidden className={cn(load.status === "loading" && "animate-spin")} /> {t("refresh")}
-        </Button>
-      </div>
+    <div>
+      <PageHead
+        className="animate-fade-up"
+        title={t("title")}
+        sub={t("sub")}
+        actions={
+          <Button variant="outline" size="md" onClick={() => void refresh()} disabled={load.status === "loading"}>
+            <RefreshCw aria-hidden className={cn(load.status === "loading" && "animate-spin")} /> {t("refresh")}
+          </Button>
+        }
+      />
 
       {load.status === "ready" && all.length > 0 && (
-        <div className="mt-8 space-y-3">
+        <div className="mt-8 animate-fade-up space-y-3" style={{ animationDelay: "60ms" }}>
           {subjectsPresent.length > 1 && (
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("filters.subject")}>
               <FilterChip on={subject === "all"} onClick={() => setSubject("all")}>
@@ -115,7 +128,7 @@ export default function LibraryPage() {
             </div>
           )}
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("filters.language")}>
-            <span className="mr-1 text-sm font-semibold text-fg-faint">{t("filters.language")}</span>
+            <span className={cn(MONO, "mr-1 text-fg-faint")}>{t("filters.language")}</span>
             <FilterChip on={lang === "all"} onClick={() => setLang("all")}>
               {t("filters.allLanguages")}
             </FilterChip>
@@ -131,15 +144,15 @@ export default function LibraryPage() {
 
       <div className="mt-8">
         {load.status === "loading" && (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {[0, 1, 2].map((i) => (
-              <Skeleton key={i} className="h-60" />
+              <Skeleton key={i} className="h-64 rounded-2xl" />
             ))}
           </div>
         )}
 
         {load.status === "error" && (
-          <div role="alert" className="flex flex-wrap items-center gap-3 rounded-2xl border border-error/30 bg-error-soft p-4">
+          <div role="alert" className="flex flex-wrap items-center gap-3 rounded-2xl border-[1.5px] border-error bg-error-soft p-4">
             <p className="flex-1 text-sm">
               <span className="block font-semibold">{t("errors.loadTitle")}</span>
               <span className="text-fg-muted">{t(`errors.${KNOWN_ERRORS.includes(load.code) ? load.code : "generic"}`)}</span>
@@ -151,7 +164,7 @@ export default function LibraryPage() {
         )}
 
         {load.status === "ready" && !load.storage && (
-          <div className="mb-6 flex gap-3 rounded-2xl border border-info/25 bg-info-soft p-4 text-sm">
+          <div className="mb-6 flex gap-3 rounded-2xl border-[1.5px] border-info/60 bg-info-soft p-4 text-sm">
             <Info className="mt-0.5 size-4 shrink-0 text-info" aria-hidden />
             <p className="text-fg">{t("storageOff")}</p>
           </div>
@@ -190,38 +203,41 @@ export default function LibraryPage() {
         )}
 
         {visible.length > 0 && (
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {visible.map((c) => {
+          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {visible.map((c, i) => {
               const localId = localByPublished.get(c.id);
               const published = c.published_at ? new Date(c.published_at) : null;
               return (
-                <li key={c.id} className="flex flex-col rounded-2xl border border-line bg-card p-5 shadow-soft transition-shadow hover:shadow-lift">
-                  <div className="flex items-center gap-3">
-                    <SubjectIcon subject={c.subject} className="size-10" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-fg-muted">{ts(c.subject)}</p>
-                      <p className="text-xs text-fg-faint">
-                        {c.owner_name ? t("card.by", { name: c.owner_name }) : t("card.anonymous")}
-                        {published && !Number.isNaN(published.getTime()) && <> · {format.dateTime(published, { day: "numeric", month: "short" })}</>}
-                      </p>
-                    </div>
-                    <span className="rounded-lg bg-bg-soft px-2 py-1 text-xs font-extrabold text-fg-muted" title={t(`langs.${c.locale as Locale}`)}>
+                <li
+                  key={c.id}
+                  className="flex animate-fade-up flex-col rounded-2xl border-[1.5px] border-line-strong bg-card p-5 transition-colors hover:border-fg sm:p-6"
+                  style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <SubjectIcon subject={c.subject} size="sm" />
+                    <p className={cn(MONO, "min-w-0 flex-1 truncate text-fg-muted")}>{ts(c.subject)}</p>
+                    <span
+                      className="rounded-md border-[1.5px] border-line-strong px-1.5 py-px font-mono text-[11px] font-semibold text-fg-muted"
+                      title={t(`langs.${c.locale as Locale}`)}
+                    >
                       {localeShort[c.locale as Locale] ?? c.locale.toUpperCase()}
                     </span>
                   </div>
-                  <h2 className="mt-4 line-clamp-2 text-lg font-bold leading-snug tracking-tight">{c.title}</h2>
-                  {c.summary && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-fg-muted">{c.summary}</p>}
-                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-muted">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Layers className="size-4 text-fg-faint" aria-hidden /> {t("card.concepts", { n: c.concepts })}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <ListChecks className="size-4 text-fg-faint" aria-hidden /> {t("card.tasks", { n: c.tasks })}
-                    </span>
+                  <h2 className="mt-4 line-clamp-2 text-lg leading-snug">{c.title}</h2>
+                  <p className="mt-1.5 text-xs text-fg-faint">
+                    {c.owner_name ? t("card.by", { name: c.owner_name }) : t("card.anonymous")}
+                    {published && !Number.isNaN(published.getTime()) && <> · {format.dateTime(published, { day: "numeric", month: "short" })}</>}
+                  </p>
+                  {c.summary && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-fg-muted">{c.summary}</p>}
+                  <div className="mt-5 flex items-end gap-3">
+                    <MiniStairs n={c.concepts} />
+                    <p className={cn(MONO, "pb-px text-fg-muted")}>
+                      {t("card.concepts", { n: c.concepts })} · {t("card.tasks", { n: c.tasks })}
+                    </p>
                   </div>
-                  <div className="mt-auto pt-5">
+                  <div className="mt-auto pt-6">
                     {takeError?.id === c.id && (
-                      <p role="alert" className="mb-3 rounded-xl bg-error-soft px-3 py-2 text-sm">
+                      <p role="alert" className="mb-3 rounded-xl border-[1.5px] border-error bg-error-soft px-3 py-2 text-sm">
                         {t(`errors.${takeError.code}`)}
                       </p>
                     )}
@@ -242,7 +258,9 @@ export default function LibraryPage() {
         )}
       </div>
 
-      {load.status === "ready" && all.length > 0 && <p className="mt-8 text-sm text-fg-faint">{t("howToPublish")}</p>}
+      {load.status === "ready" && all.length > 0 && (
+        <p className="mt-10 border-t-[1.5px] border-dashed border-line-strong pt-5 text-sm text-fg-muted">{t("howToPublish")}</p>
+      )}
     </div>
   );
 }

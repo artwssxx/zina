@@ -1,1 +1,82 @@
-{}
+{
+  "title": "Be the teacher",
+  "lead": "Grade someone else's answer with the rubric, then compare your marks with Zina's. A teacher's eye works on your own answers too.",
+  "back": "Back to the course staircase",
+  "step": "Step {n}",
+  "notFound": {
+    "title": "Topic not found",
+    "body": "Looks like this course is no longer on this device.",
+    "action": "Go to Today"
+  },
+  "intro": {
+    "title": "Check a student's answer",
+    "body": "Zina writes a question on the topic and a student's answer — with strong spots and a couple of real mistakes. Find them and grade honestly.",
+    "read": "Read the answer",
+    "grade": "Grade 5 criteria",
+    "compare": "Compare with Zina",
+    "start": "Get an answer to check",
+    "xp": "{p}%+ agreement with Zina — +{n} XP"
+  },
+  "generating": "Zina is writing a question and a student's answer…",
+  "question": "Question",
+  "answer": "Student's answer",
+  "honest": "A practice answer: Zina wrote it so you can practise grading. It's not a real student.",
+  "rubric": {
+    "title": "Your grade",
+    "scale": "0 — no · 1 — partly · 2 — fully"
+  },
+  "criteria": {
+    "accuracy": {
+      "name": "Accuracy",
+      "hint": "No factual errors or misconceptions"
+    },
+    "reasoning": {
+      "name": "Reasoning",
+      "hint": "“Because / therefore” links, not a list"
+    },
+    "evidence": {
+      "name": "Evidence",
+      "hint": "Facts and examples from the material"
+    },
+    "own_words": {
+      "name": "Own words",
+      "hint": "Explained in own words, not copied"
+    },
+    "depth": {
+      "name": "Depth",
+      "hint": "Causes, consequences, another view"
+    }
+  },
+  "levels": {
+    "0": "no",
+    "1": "partly",
+    "2": "fully"
+  },
+  "markAria": "{criterion}: {v} of 2 — {level}",
+  "comment": {
+    "label": "What would you advise the student?",
+    "placeholder": "One concrete tip: what to change to make the answer stronger…"
+  },
+  "missingScores": "Grade {n, plural, one {# more criterion} other {# more criteria}}",
+  "missingComment": "Write the student at least one tip",
+  "compare": "Compare with Zina",
+  "comparing": "Zina is checking the grades…",
+  "result": {
+    "agreement": "Agreement with Zina",
+    "high": "A teacher's eye! You graded almost like Zina.",
+    "mid": "Close. See where you differed — and why.",
+    "low": "You graded differently. Go through Zina's reasons for each criterion.",
+    "total": "Total: you {you}/10 · Zina {zina}/10",
+    "you": "You",
+    "zina": "Zina",
+    "match": "Match",
+    "softer": "{n} softer",
+    "stricter": "{n} stricter",
+    "yourAdvice": "Your tip",
+    "zinaAdvice": "Zina's main tip",
+    "feedback": "How you graded",
+    "xp": "+{n} XP for accurate grading",
+    "xpMiss": "+{n} XP needs {p}%+ agreement. Try another answer.",
+    "another": "Another answer"
+  }
+}

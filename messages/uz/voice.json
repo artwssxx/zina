@@ -1,1 +1,22 @@
-{}
+{
+  "speak": "Ovoz chiqarib aytish",
+  "explain": "Ovoz chiqarib tushuntir",
+  "start": "Ovozli kiritishni yoqish",
+  "stop": "Yozishni to'xtatish",
+  "stopShort": "To'xtat",
+  "starting": "Mikrofon yoqilmoqda…",
+  "listening": "Tinglayapman…",
+  "hearing": "Seni eshityapman",
+  "hint": "Gapir — so'zlar matnga o'zi tushadi",
+  "unsupported": "Ovozli kiritish Chrome/Edge'da ishlaydi",
+  "notice": {
+    "unsupported": "Ovozli kiritish Chrome/Edge'da ishlaydi. Bu yerda matn bilan javob berishing mumkin.",
+    "denied": "Mikrofonga ruxsat yo'q. Brauzer sozlamalarida ruxsat ber (manzil satridagi belgi) va yana bos.",
+    "unavailable": "Bu brauzerda nutqni tanish o'chirilgan. Chrome yoki Edge'ni sinab ko'r — yoki matn bilan javob ber.",
+    "no_mic": "Mikrofon topilmadi. Ulanganini tekshir.",
+    "network": "Brauzer nutqni taniy olmadi: tanish xizmati bilan aloqa yo'q. Birozdan keyin yana urinib ko'r.",
+    "language": "Brauzer bu tildagi nutqni tanimaydi. Interfeys tilini almashtir yoki matn bilan javob ber.",
+    "silence": "Jimlik — mikrofonni o'chirdim. Davom etish uchun bos.",
+    "generic": "Mikrofonni yoqib bo'lmadi. Yana urinib ko'r."
+  }
+}

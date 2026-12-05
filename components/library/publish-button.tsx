@@ -81,7 +81,7 @@ export function PublishButton({ courseId, className }: { courseId: string; class
           {published ? <Globe2 aria-hidden className="text-primary" /> : <Upload aria-hidden />}
           {published ? t("published") : t("button")}
         </Button>
-        {!published && !ready && <span className="text-xs text-fg-faint">{t("notReady")}</span>}
+        {!published && !ready && <span className="font-mono text-[11px] text-fg-faint">{t("notReady")}</span>}
       </span>
 
       <Modal
@@ -106,7 +106,7 @@ export function PublishButton({ courseId, className }: { courseId: string; class
         ) : published ? (
           <>
             <p className="leading-relaxed">{t("manageBody", { title: course.title })}</p>
-            {!canEdit && <p className="mt-3 rounded-xl bg-bg-soft p-3 text-sm">{t("noKey")}</p>}
+            {!canEdit && <p className="mt-3 rounded-xl border-[1.5px] border-dashed border-line-strong bg-bg-soft p-3 text-sm">{t("noKey")}</p>}
             {error && <ErrorLine code={error} />}
             <div className="mt-6 flex flex-col gap-2">
               {canEdit && (
@@ -136,7 +136,7 @@ export function PublishButton({ courseId, className }: { courseId: string; class
               ))}
             </ul>
             {profileName ? (
-              <label className="mt-5 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line px-3.5 py-2.5 text-sm text-fg">
+              <label className="mt-5 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-[1.5px] border-line-strong px-3.5 py-2.5 text-sm text-fg transition-colors hover:border-fg">
                 <input
                   type="checkbox"
                   className="size-4 accent-[var(--primary)]"
@@ -167,7 +167,7 @@ export function PublishButton({ courseId, className }: { courseId: string; class
 function ErrorLine({ code }: { code: string }) {
   const t = useTranslations("library.errors");
   return (
-    <p role="alert" className="mt-4 rounded-xl bg-error-soft px-3.5 py-2.5 text-sm text-fg">
+    <p role="alert" className="mt-4 rounded-xl border-[1.5px] border-error bg-error-soft px-3.5 py-2.5 text-sm text-fg">
       {t(code)}
     </p>
   );

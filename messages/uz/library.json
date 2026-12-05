@@ -1,6 +1,6 @@
 {
   "title": "Kutubxona",
-  "sub": "Boshqa o'quvchilar va o'qituvchilar joylagan kurslar. Kursni oling — u kurslaringizga nusxalanadi, natijalar esa o'zingizda qoladi.",
+  "sub": "Boshqa o'quvchilar va o'qituvchilar joylagan kurslar. Kursni ol: u senga nusxalanadi, natijalaring esa o'zingda qoladi.",
   "refresh": "Yangilash",
   "retry": "Qayta urinish",
   "filters": {
@@ -18,12 +18,12 @@
   "storageOff": "Bu serverda umumiy kutubxona hali ulanmagan, shuning uchun bu yer bo'sh.",
   "empty": {
     "title": "Hali joylangan kurslar yo'q",
-    "body": "O'z kursingizni kurs sahifasidan joylang — u bu yerda hamma uchun paydo bo'ladi.",
+    "body": "O'z kursingni uning sahifasidan joyla, u bu yerda hamma uchun paydo bo'ladi.",
     "action": "Kurs yaratish"
   },
   "noMatch": {
     "title": "Bu filtrlarga mos narsa yo'q",
-    "body": "Boshqa fan yoki tilni sinab ko'ring.",
+    "body": "Boshqa fan yoki tilni sinab ko'r.",
     "reset": "Filtrlarni tozalash"
   },
   "card": {
@@ -34,17 +34,17 @@
     "open": "Nusxamni ochish",
     "take": "Kursni olish"
   },
-  "howToPublish": "O'z kursingizni joylash uchun uni oching va «Kutubxonaga joylash» tugmasini bosing.",
+  "howToPublish": "Kursingni ulashmoqchimisan? Uni och va «Kutubxonaga joylash» tugmasini bos.",
   "errors": {
     "loadTitle": "Kutubxonani yuklab bo'lmadi",
-    "network": "Aloqa yo'q. Internetni tekshirib, qayta urinib ko'ring.",
-    "rate_limited": "So'rovlar juda ko'p. Bir daqiqa kutib, qayta urinib ko'ring.",
+    "network": "Aloqa yo'q. Internetni tekshirib, qayta urinib ko'r.",
+    "rate_limited": "So'rovlar juda ko'p. Bir daqiqa kutib, qayta urinib ko'r.",
     "storage_unavailable": "Bu serverda umumiy xotira ulanmagan.",
     "not_found": "Bu kurs endi kutubxonada yo'q.",
     "too_large": "Kurs joylash uchun juda katta (chegara 400 KB).",
     "forbidden": "Bu brauzerda ushbu joylashni o'zgartirish kaliti yo'q.",
-    "no_edit_key": "Kurs boshqa brauzerdan joylangan — uni faqat o'sha yerda o'zgartirish mumkin.",
-    "generic": "Nimadir noto'g'ri ketdi. Birozdan keyin urinib ko'ring."
+    "no_edit_key": "Kurs boshqa brauzerdan joylangan, uni faqat o'sha yerda o'zgartirish mumkin.",
+    "generic": "Nimadir noto'g'ri ketdi. Birozdan keyin urinib ko'r."
   },
   "publish": {
     "button": "Kutubxonaga joylash",
@@ -56,17 +56,17 @@
     "body": "«{title}» kutubxonada hammaga ko'rinadi. Istalgan kishi nusxasini olib, kursni o'tishi mumkin.",
     "what1": "Tushunchalar, topshiriqlar va ishoralar joylanadi (javoblar shifrlangan holda qoladi)",
     "what2": "Kurs tuzilgan material matni joylanadi",
-    "what3": "Natijalaringiz va javoblaringiz joylanMAYDI",
+    "what3": "Natijalaring va javoblaring o'zingda qoladi",
     "showName": "Muallif sifatida «{name}» ismimni ko'rsatish",
     "anonymous": "Kurs muallif ismisiz joylanadi.",
     "confirm": "Joylash",
     "cancel": "Bekor qilish",
     "doneTitle": "Joylandi!",
-    "doneBody": "Kursingiz kutubxonada. Uni o'zgartirsangiz, yangilanishni kurs sahifasidan joylashingiz mumkin.",
+    "doneBody": "Kursing kutubxonada. Uni o'zgartirsang, yangilanishni kurs sahifasidan joylashing mumkin.",
     "openLibrary": "Kutubxonani ochish",
     "manageTitle": "Kurs kutubxonada",
     "manageBody": "«{title}» joylangan. Uni joriy versiyaga yangilash yoki kutubxonadan olib tashlash mumkin.",
-    "noKey": "Kurs boshqa brauzerdan joylangan — uni faqat o'sha yerda yangilash yoki olib tashlash mumkin.",
+    "noKey": "Kurs boshqa brauzerdan joylangan. Uni faqat o'sha yerda yangilash yoki olib tashlash mumkin.",
     "update": "Yangilanishni joylash",
     "remove": "Kutubxonadan olib tashlash"
   }

@@ -1,6 +1,6 @@
 {
   "title": "Bo'shliqlar xaritasi",
-  "subtitle": "Zinapoyaning qayeri mustahkam, qayerda pog'onalar chayqalmoqda. Bu baho emas — keyin qayerga borishni ko'rsatuvchi xarita.",
+  "subtitle": "Zinapoyaning qayeri mustahkam, qayerda pog'onalar chayqalmoqda. Bu baho emas, balki keyin qayerga borishni ko'rsatuvchi xarita.",
   "course": "Kurs",
   "empty": {
     "title": "Xarita hozircha bo'sh",
@@ -9,13 +9,13 @@
   },
   "stats": {
     "mastered": "O'tilgan mavzular",
-    "strength": "Bilim mustahkamligi",
+    "strength": "Mustahkamlik",
     "due": "Takrorlash uchun",
     "traps": "Topilgan tuzoqlar"
   },
   "table": {
     "title": "Tushunchalar zinapoyasi",
-    "legend": "Mavzu pog'onalari: 1 — o'rganildi, 2 — topshiriq yechildi, 3 — barcha topshiriqlar yechildi.",
+    "legend": "Mavzu pog'onalari: 1 o'rganildi, 2 topshiriq yechildi, 3 barcha topshiriqlar yechildi.",
     "concept": "Mavzu",
     "mastery": "Mustahkamlik",
     "box": "Quti",
@@ -105,12 +105,13 @@
     "score": "Ishonch tikishlarning {pct}% qismida natija bilan mos keldi.",
     "bets": "({n} ta tikish)",
     "sureAcc": "Ishonching komil bo'lganda {pct}% hollarda to'g'ri chiqasan.",
-    "unsureAcc": "Shubhalanganingda — {pct}% hollarda to'g'ri.",
+    "unsureAcc": "Shubhalanganingda {pct}% hollarda to'g'ri bo'lasan.",
     "verdict": {
-      "few": "Hozircha ma'lumot kam — {n} ta tikishdan keyin manzara aniqroq bo'ladi.",
+      "few": "Hozircha ma'lumot kam. {n} ta tikishdan keyin manzara aniqroq bo'ladi.",
       "danger": "Ko'pincha xato qilgan joyingda ishonching komil bo'ladi. Javobdan oldin o'zingdan so'ra: «buni qayerdan bilaman?»",
       "hidden": "Sen o'ylaganingdan ko'proq bilasan. Fikrlashingga dadilroq ishon.",
       "good": "Ishonching yaxshi kalibrlangan: qayerda bilishing va qayerda bilmasligingni sezasan."
-    }
+    },
+    "betsN": "{n} ta tikish"
   }
 }

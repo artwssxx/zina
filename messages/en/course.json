@@ -41,6 +41,10 @@
     "prompt_lab": {
       "title": "Prompt lab",
       "body": "Get the result you need from an AI and improve your prompt in 3 tries."
+    },
+    "peer": {
+      "title": "Be the teacher",
+      "body": "Grade another student's answer with the rubric and compare your marks with Zina's."
     }
   },
   "delete": "Delete course",

@@ -1,6 +1,6 @@
 {
   "title": "Library",
-  "sub": "Courses published by other learners and teachers. Take one — it's copied to your courses, and your progress stays with you.",
+  "sub": "Courses published by other learners and teachers. Take one: it's copied to your courses, and your progress stays yours.",
   "refresh": "Refresh",
   "retry": "Retry",
   "filters": {
@@ -18,7 +18,7 @@
   "storageOff": "The shared library isn't connected on this server yet, so it's empty here.",
   "empty": {
     "title": "No published courses yet",
-    "body": "Publish yours from a course page — it will appear here for everyone.",
+    "body": "Publish your own from its course page and it will show up here for everyone.",
     "action": "Create a course"
   },
   "noMatch": {
@@ -34,7 +34,7 @@
     "open": "Open my copy",
     "take": "Take this course"
   },
-  "howToPublish": "To publish your own course, open it and press «Publish to library».",
+  "howToPublish": "Want to share a course of yours? Open it and press «Publish to library».",
   "errors": {
     "loadTitle": "Couldn't load the library",
     "network": "No connection. Check the internet and try again.",
@@ -56,13 +56,13 @@
     "body": "«{title}» will be visible to everyone in the library. Anyone can take a copy and study it.",
     "what1": "Concepts, tasks and hints are shared (answers stay encrypted)",
     "what2": "The material text the course was built from is shared",
-    "what3": "Your progress and your answers are NOT shared",
+    "what3": "Your progress and your answers stay with you",
     "showName": "Show my name «{name}» as the author",
     "anonymous": "The course will be published without an author name.",
     "confirm": "Publish",
     "cancel": "Cancel",
     "doneTitle": "Published!",
-    "doneBody": "Your course is in the library. If you change it, you can publish an update from the course page.",
+    "doneBody": "Your course is in the library. If you change it, publish an update from the course page.",
     "openLibrary": "Open the library",
     "manageTitle": "Course in the library",
     "manageBody": "«{title}» is published. You can update it to the current version or remove it from the library.",

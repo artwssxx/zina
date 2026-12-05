@@ -6,13 +6,12 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { prepareForSharing } from "@/components/library/library-client";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { classApi, errorCode, removeClassLink, upsertClassLink, type OverviewResponse } from "@/lib/class-client";
 import { useZina, type ClassLink } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { SubjectIcon } from "@/components/site/hero-stairs";
+import { MONO, PANEL, SubjectIcon } from "@/components/progress/visuals";
 import { ClassError, JoinCode, Switch } from "./shared";
 import { StuckMap } from "./stuck-map";
 import { ClassLeaderboard } from "./leaderboard";
@@ -50,9 +49,9 @@ function CreateClass({ onCreated, onCancel }: { onCreated: (code: string) => voi
   };
 
   return (
-    <Card className="p-5 sm:p-7">
-      <h2 className="text-xl font-bold tracking-tight">{t("createTitle")}</h2>
-      <p className="mt-1 text-fg-muted">{t("createSub")}</p>
+    <section className="rounded-2xl border-[1.5px] border-fg bg-card p-5 shadow-[6px_6px_0_0_var(--step)] sm:p-7">
+      <h2 className="text-2xl">{t("createTitle")}</h2>
+      <p className="mt-1.5 max-w-2xl text-fg-muted">{t("createSub")}</p>
       <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="class-name">{t("className")}</Label>
@@ -74,7 +73,7 @@ function CreateClass({ onCreated, onCancel }: { onCreated: (code: string) => voi
           )}
         </div>
       </form>
-    </Card>
+    </section>
   );
 }
 
@@ -115,7 +114,7 @@ function ShareCourse({ link, sharedIds, onShared }: { link: ClassLink; sharedIds
 
   if (!options.length) {
     return (
-      <div className="rounded-xl border border-dashed border-line-strong p-4 text-sm text-fg-muted">
+      <div className="rounded-xl border-[1.5px] border-dashed border-line-strong p-4 text-sm text-fg-muted">
         {t("noLocalCourses")}{" "}
         <Link href="/app/new" className="font-semibold text-primary underline-offset-4 hover:underline">
           {t("createCourse")}
@@ -132,7 +131,7 @@ function ShareCourse({ link, sharedIds, onShared }: { link: ClassLink; sharedIds
           id="share-course"
           value={picked}
           onChange={(e) => setPicked(e.target.value)}
-          className="h-11 min-w-0 flex-1 rounded-xl border border-line-strong bg-card px-3 text-[15px] text-fg focus:border-primary focus:outline-none focus:ring-3 focus:ring-primary/15"
+          className="h-11 min-w-0 flex-1 rounded-xl border-[1.5px] border-line-strong bg-card px-3 text-[15px] text-fg transition-[border-color,box-shadow] focus:border-fg focus:shadow-[3px_3px_0_0_var(--primary)] focus:outline-none"
         >
           <option value="">{t("pickPlaceholder")}</option>
           {options.map((c) => (
@@ -146,7 +145,7 @@ function ShareCourse({ link, sharedIds, onShared }: { link: ClassLink; sharedIds
           <Share2 aria-hidden /> {sharedIds.includes(picked) ? t("updateShared") : t("share")}
         </Button>
       </div>
-      <p className="mt-2 text-xs text-fg-faint">{t("shareNote")}</p>
+      <p className="mt-2.5 text-xs text-fg-muted">{t("shareNote")}</p>
       {error && <ClassError code={error} className="mt-3" />}
     </div>
   );
@@ -219,42 +218,42 @@ function TeacherClassView({ link }: { link: ClassLink }) {
 
   return (
     <div className="space-y-5">
-      <Card className="p-5 sm:p-7">
+      <section className="animate-fade-up rounded-2xl border-[1.5px] border-fg bg-card p-5 shadow-[6px_6px_0_0_var(--step)] sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-fg-faint">{t("classLabel")}</p>
-            <h2 className="truncate text-2xl font-bold tracking-tight">{data?.meta.name ?? link.name}</h2>
-            {data?.meta.teacher_name && <p className="text-sm text-fg-muted">{t("teacherIs", { name: data.meta.teacher_name })}</p>}
+            <p className={cn(MONO, "text-fg-faint")}>{t("classLabel")}</p>
+            <h2 className="mt-1.5 truncate text-3xl">{data?.meta.name ?? link.name}</h2>
+            {data?.meta.teacher_name && <p className="mt-1 text-sm text-fg-muted">{t("teacherIs", { name: data.meta.teacher_name })}</p>}
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-bg-soft px-3 py-1 text-sm font-semibold text-fg-muted">
-            <Users className="size-4" aria-hidden /> {t("members", { n: data?.members.length ?? 0 })}
+          <span className="inline-flex items-center gap-1.5 rounded-md border-[1.5px] border-line-strong px-2.5 py-1 font-mono text-xs font-semibold text-fg-muted">
+            <Users className="size-3.5" aria-hidden /> {t("members", { n: data?.members.length ?? 0 })}
           </span>
         </div>
-        <p className="mb-3 mt-6 text-sm font-semibold">{t("codeTitle")}</p>
+        <p className={cn(MONO, "mb-3 mt-7 text-fg-faint")}>{t("codeTitle")}</p>
         <JoinCode code={link.code} />
-        <p className="mt-3 text-sm text-fg-muted">{t("codeHint")}</p>
-        <p className="mt-4 flex gap-2 rounded-xl bg-bg-soft p-3 text-xs text-fg-muted">
+        <p className="mt-4 text-sm text-fg-muted">{t("codeHint")}</p>
+        <p className="mt-4 flex gap-2 rounded-xl border-[1.5px] border-dashed border-line-strong p-3 text-xs text-fg-muted">
           <KeyRound className="size-4 shrink-0 text-fg-faint" aria-hidden />
           {t("keyNote")}
         </p>
-      </Card>
+      </section>
 
       {loading && !data && <Skeleton className="h-48" />}
       {error && <ClassError code={error} onRetry={() => void load()} />}
 
       {data && (
         <>
-          <Card className="p-5 sm:p-7">
-            <h3 className="text-lg font-bold">{t("coursesTitle")}</h3>
-            <p className="mt-1 text-sm text-fg-muted">{t("coursesSub")}</p>
+          <section className={cn(PANEL, "animate-fade-up p-5 sm:p-7")} style={{ animationDelay: "60ms" }}>
+            <h3 className="font-display text-xl font-semibold">{t("coursesTitle")}</h3>
+            <p className="mt-1.5 text-sm text-fg-muted">{t("coursesSub")}</p>
             {data.courses.length > 0 && (
-              <ul className="mt-5 divide-y divide-line rounded-xl border border-line">
+              <ul className="mt-5 divide-y divide-line overflow-hidden rounded-xl border-[1.5px] border-line-strong">
                 {data.courses.map((c) => (
                   <li key={c.id} className="flex items-center gap-3 px-4 py-3">
-                    <SubjectIcon subject={c.subject} />
+                    <SubjectIcon subject={c.subject} size="sm" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{c.title}</p>
-                      <p className="text-xs text-fg-muted">
+                      <p className="font-mono text-[11px] text-fg-muted">
                         {t("conceptsN", { n: c.concepts.length })}
                         {!localCourses[c.id] && <> · {t("notOnThisDevice")}</>}
                       </p>
@@ -274,12 +273,12 @@ function TeacherClassView({ link }: { link: ClassLink }) {
                 ))}
               </ul>
             )}
-            <div className="mt-5">
+            <div className="mt-6 border-t-[1.5px] border-dashed border-line-strong pt-5">
               <ShareCourse link={link} sharedIds={data.courses.map((c) => c.id)} onShared={() => void load()} />
             </div>
-          </Card>
+          </section>
 
-          <Card className="p-5 sm:p-7">
+          <section className={cn(PANEL, "animate-fade-up p-5 sm:p-7")} style={{ animationDelay: "120ms" }}>
             <Switch
               checked={data.meta.leaderboard_enabled}
               onChange={(v) => void toggleBoard(v)}
@@ -289,24 +288,24 @@ function TeacherClassView({ link }: { link: ClassLink }) {
             />
             {actionError && <ClassError code={actionError} className="mt-4" />}
             {data.meta.leaderboard_enabled && (
-              <div className="mt-6 border-t border-line pt-6">
+              <div className="mt-6 border-t-[1.5px] border-line-strong pt-6">
                 <ClassLeaderboard code={link.code} memberId="" optedIn version={boardVersion} />
               </div>
             )}
-          </Card>
+          </section>
 
-          <Card className="p-5 sm:p-7">
+          <section className={cn(PANEL, "animate-fade-up p-5 sm:p-7")} style={{ animationDelay: "180ms" }}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-bold">{t("mapTitle")}</h3>
-                <p className="mt-1 text-sm text-fg-muted">{t("mapSub")}</p>
+                <h3 className="font-display text-xl font-semibold">{t("mapTitle")}</h3>
+                <p className="mt-1.5 text-sm text-fg-muted">{t("mapSub")}</p>
                 {lastSync && (
-                  <p className="mt-1 text-xs text-fg-faint">
+                  <p className={cn(MONO, "mt-2 normal-case tracking-normal text-fg-faint")}>
                     {t("lastSync", { when: format.dateTime(new Date(lastSync), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })}
                   </p>
                 )}
               </div>
-              <Button variant="outline" size="md" onClick={() => void load()} disabled={loading}>
+              <Button variant="secondary" size="md" onClick={() => void load()} disabled={loading}>
                 <RefreshCw aria-hidden className={cn(loading && "animate-spin")} /> {t("refresh")}
               </Button>
             </div>
@@ -317,13 +316,13 @@ function TeacherClassView({ link }: { link: ClassLink }) {
                 <StuckMap data={data} />
               )}
             </div>
-          </Card>
+          </section>
         </>
       )}
 
       <div className="pt-2">
         {confirmForget ? (
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border-[1.5px] border-error p-3 text-sm">
             <span className="flex-1">{t("forgetConfirm")}</span>
             <Button variant="danger" size="sm" onClick={() => removeClassLink(link.code, "teacher")}>
               {t("forgetYes")}
@@ -365,22 +364,25 @@ export function TeacherPanel() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        {mine.length > 1 &&
-          mine.map((c) => (
-            <button
-              key={c.code}
-              type="button"
-              aria-pressed={c.code === current.code}
-              onClick={() => setSelected(c.code)}
-              className={cn(
-                "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
-                c.code === current.code ? "border-primary bg-primary-soft text-primary" : "border-line bg-card text-fg-muted hover:text-fg",
-              )}
-            >
-              {c.name}
-              <span className="font-mono text-xs opacity-70">{c.code}</span>
-            </button>
-          ))}
+        {mine.length > 1 && (
+          <div className="flex flex-wrap gap-1 rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-1">
+            {mine.map((c) => (
+              <button
+                key={c.code}
+                type="button"
+                aria-pressed={c.code === current.code}
+                onClick={() => setSelected(c.code)}
+                className={cn(
+                  "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-semibold transition-colors",
+                  c.code === current.code ? "bg-fg text-bg" : "text-fg-muted hover:bg-card hover:text-fg",
+                )}
+              >
+                {c.name}
+                <span className="font-mono text-xs opacity-70">{c.code}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <Button variant="secondary" size="md" onClick={() => setCreating(true)} className={cn(mine.length <= 1 && "ml-auto")}>
           <Plus aria-hidden /> {t("newClass")}
         </Button>

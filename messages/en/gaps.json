@@ -1,21 +1,21 @@
 {
   "title": "Gap map",
-  "subtitle": "Where your staircase is solid and where the steps wobble. Not a grade — a map of where to go next.",
+  "subtitle": "Where your staircase holds and where the steps wobble. Not a grade: a map of where to go next.",
   "course": "Course",
   "empty": {
     "title": "The map is empty for now",
-    "body": "Create a course and solve a few tasks — your strong spots, traps and what's still unclear will show up here.",
+    "body": "Create a course and solve a few tasks. Your strong spots, traps and what's still unclear will show up here.",
     "cta": "Create a course"
   },
   "stats": {
     "mastered": "Topics climbed",
-    "strength": "Knowledge strength",
+    "strength": "Strength",
     "due": "Due for review",
     "traps": "Traps found"
   },
   "table": {
     "title": "Concept staircase",
-    "legend": "Topic steps: 1 — studied, 2 — a task solved, 3 — all tasks solved.",
+    "legend": "Topic steps: 1 studied, 2 a task solved, 3 all tasks solved.",
     "concept": "Topic",
     "mastery": "Strength",
     "box": "Box",
@@ -39,14 +39,14 @@
   },
   "muddy": {
     "title": "Still unclear",
-    "caption": "Your notes on what's still fuzzy. Coming back to them is the shortest way up.",
-    "empty": "Your “still unclear” notes will appear here once you leave them in course topics.",
+    "caption": "Your notes on what's still fuzzy. Going back to them is the fastest way up.",
+    "empty": "Your “still unclear” notes land here. Leave them inside course topics.",
     "explain": "Work through it"
   },
   "rubric": {
     "title": "Thinking criteria",
-    "caption": "Average rubric scores (0–2) across all checked answers in this course.",
-    "empty": "The rubric appears after your first thinking tasks: explain, compare, argue…",
+    "caption": "Average rubric scores (0 to 2) across all checked answers in this course.",
+    "empty": "The rubric appears after your first thinking tasks: explain, compare, argue.",
     "weakest": "Weakest",
     "basedOn": "{n, plural, one {Based on # answer} other {Based on # answers}}",
     "accuracy": "Accuracy",
@@ -59,22 +59,22 @@
       "reasoning": "Say the links out loud: “because… so… therefore…”.",
       "evidence": "Back your point with an example or a quote from the text.",
       "own_words": "Retell it in your own words — the way you would explain it to a friend, not in textbook phrases.",
-      "depth": "After answering, ask yourself “so what follows from this?” — and add one more step."
+      "depth": "After answering, ask yourself “so what follows?” and add one more step."
     }
   },
   "traps": {
     "title": "Typical traps",
     "caption": "Misconceptions you fell into while solving tasks. Knowing your trap is half the battle.",
-    "empty": "No traps yet — or the tasks of this course are still ahead."
+    "empty": "No traps yet. Or this course's tasks are still ahead."
   },
   "calibration": {
     "kicker": "Metacognition",
     "title": "Calibration map",
-    "caption": "Before an answer is checked, you bet on how sure you are. Here you see whether your confidence matches the outcome — whether you know what you know.",
+    "caption": "Before an answer is checked, you bet on how sure you are. This shows whether your confidence matches the result. In other words, whether you know what you know.",
     "scopeAll": "All courses",
     "scopeCourse": "This course",
     "emptyTitle": "No bets yet",
-    "emptyBody": "Before checking an answer, mark how sure you are. Zina compares the bet with the result and shows where you overestimate yourself — and where you know more than you think.",
+    "emptyBody": "Before checking an answer, mark how sure you are. Zina compares the bet with the result and shows where you overrate yourself and where you know more than you think.",
     "levels": {
       "guess": "Guessing",
       "think": "I think so",
@@ -91,7 +91,7 @@
       },
       "sureWrong": {
         "title": "Danger zone",
-        "body": "Sure, but wrong. The sneakiest gaps — worth double-checking."
+        "body": "Sure, but wrong. The sneakiest gaps, worth a second look."
       },
       "unsureRight": {
         "title": "Hidden knowledge",
@@ -99,18 +99,19 @@
       },
       "unsureWrong": {
         "title": "Growth zone",
-        "body": "You honestly doubted — and rightly so. This is where growth starts."
+        "body": "You honestly doubted, and rightly so. This is where growth starts."
       }
     },
     "score": "Your confidence matched the outcome in {pct}% of bets.",
     "bets": "{n, plural, one {(# bet)} other {(# bets)}}",
     "sureAcc": "When you are sure, you are right {pct}% of the time.",
-    "unsureAcc": "When you are unsure — {pct}% of the time.",
+    "unsureAcc": "When you're unsure, you're right {pct}% of the time.",
     "verdict": {
-      "few": "Not much data yet — after {n} bets the picture gets sharper.",
+      "few": "Not much data yet. After {n} bets the picture gets sharper.",
       "danger": "You are often sure where you are wrong. Before answering, ask yourself: “how do I know this?”",
       "hidden": "You know more than you think. Trust your reasoning more boldly.",
       "good": "Your confidence is well calibrated: you can feel where you know and where you don't."
-    }
+    },
+    "betsN": "{n, plural, one {# bet} other {# bets}}"
   }
 }

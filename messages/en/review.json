@@ -1,13 +1,13 @@
 {
   "title": "Review",
-  "subtitle": "Leitner flashcards: what you remember comes back less often, what you forgot comes back sooner. Recall first, then check.",
+  "subtitle": "Recall first, then check. What you remember comes back less often; what you forgot comes back tomorrow.",
   "todayKicker": "For today",
   "dueCount": "{n, plural, one {# topic to review} other {# topics to review}}",
   "minutes": "≈ {n} min",
   "fromCourses": "from {n} courses",
   "start": "Start",
   "pickManually": "Pick a topic myself",
-  "interleaving": "Topics are mixed — across courses and out of order. This is interleaving: your brain first has to recognise which idea is being asked, and memory gets stronger.",
+  "interleaving": "Topics are mixed across courses and out of order. Your brain has to recognise the idea first, and that makes memory stronger.",
   "leave": "Leave",
   "cardOf": "{n} / {total}",
   "box": "Box {n}",
@@ -17,16 +17,16 @@
     "question": "What is the key idea of “{title}”? What matters most about it?",
     "hidden": "{n, plural, one {# idea hidden} other {# ideas hidden}}",
     "label": "Your answer from memory",
-    "placeholder": "A couple of sentences in your own words — what do you remember…",
-    "why": "Trying to recall — even unsuccessfully — strengthens memory more than rereading. Ctrl+Enter flips the card.",
+    "placeholder": "A couple of sentences in your own words. What do you remember?",
+    "why": "Even a failed attempt to recall strengthens memory more than rereading. Ctrl+Enter flips the card.",
     "flip": "Flip the card",
     "blank": "I can't recall"
   },
   "back": {
     "yourRecall": "You recalled",
-    "noRecall": "It didn't come back today — that happens. Read the key ideas carefully: next time will be easier.",
+    "noRecall": "It didn't come back today, and that's fine. Read the key ideas carefully; next time will be easier.",
     "keyPoints": "Key ideas",
-    "matchNote": "Your answer seems to touch {n} of {total}. This is only a word-match hint — you do the grading.",
+    "matchNote": "Your answer seems to touch {n} of {total}. It's only a word-match hint; you do the grading.",
     "words": "Word cards",
     "wordsHint": "Pairs from tasks you have already solved. Tap a card to test yourself."
   },
@@ -36,19 +36,19 @@
     "yes": "Remembered",
     "partly": "Partly",
     "no": "Didn't",
-    "effect": "“Remembered” moves the topic one box up and gives +10 XP. “Partly” and “Didn't” send it back to box 1 — we'll review it tomorrow."
+    "effect": "“Remembered” moves the topic one box up and gives +10 XP. “Partly” and “Didn't” send it back to box 1, so it returns tomorrow."
   },
   "result": {
     "up": "Box {from} → {to}",
     "reset": "Back to box 1",
     "next": "Next review: {when}",
     "practice": "That was practice",
-    "practiceNote": "The schedule doesn't change and no XP is given — just a warm-up for your memory."
+    "practiceNote": "The schedule stays the same and no XP is given. Just a warm-up for your memory."
   },
   "next": "Next",
   "finish": "Finish",
   "summary": {
-    "title": "Review complete",
+    "title": "Done!",
     "body": "{n, plural, one {You went through # card} other {You went through # cards}}",
     "climbed": "{n, plural, one {# topic climbed higher} other {# topics climbed higher}}",
     "practice": "Practice",
@@ -75,12 +75,13 @@
   },
   "boxes": {
     "title": "Your boxes",
-    "caption": "Each topic lives in one of four boxes. Remember it and it climbs higher and comes back less often.",
+    "caption": "Each topic lives in one of four boxes. Remember it and it climbs a step higher and comes back less often.",
     "every": "{n, plural, =1 {every day} other {every # days}}"
   },
   "noCourses": {
     "title": "Nothing to review yet",
-    "body": "Create a course and solve the first tasks — Zina will work out when it's time to review.",
+    "body": "Create a course and solve the first tasks. Zina will work out when it's time to review.",
     "cta": "Create a course"
-  }
+  },
+  "dueUnit": "{n, plural, one {topic is due} other {topics are due}}"
 }

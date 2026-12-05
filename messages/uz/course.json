@@ -41,6 +41,10 @@
     "prompt_lab": {
       "title": "Prompt-laboratoriya",
       "body": "AI'dan kerakli natijaga erish va promptingni 3 urinishda yaxshila."
+    },
+    "peer": {
+      "title": "O'qituvchi bo'l",
+      "body": "Boshqa o'quvchining javobini rubrika bo'yicha baholab, bahoyingni Zina bahosi bilan solishtir."
     }
   },
   "delete": "Kursni o'chirish",

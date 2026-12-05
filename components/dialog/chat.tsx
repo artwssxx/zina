@@ -6,7 +6,9 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { LogoMark } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { AiErrorNote } from "@/components/ui/misc";
+import { VoiceButton } from "@/components/voice/voice-button";
 import { cn } from "@/lib/utils";
+import { appendSpeech } from "@/lib/voice";
 
 export interface ChatItem {
   id: string;
@@ -182,6 +184,11 @@ export function Composer({
   const t = useTranslations("dialog.chat");
   const ref = useRef<HTMLTextAreaElement>(null);
   const canSend = !disabled && value.trim().length > 0;
+  // latest text for voice input (several phrases can arrive before the next render)
+  const valueRef = useRef(value);
+  useEffect(() => {
+    valueRef.current = value;
+  }, [value]);
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -239,6 +246,15 @@ export function Composer({
               }
             }}
             className="max-h-[200px] min-h-11 flex-1 resize-none bg-transparent px-2.5 py-2.5 text-[15px] leading-relaxed text-fg placeholder:text-fg-faint focus:outline-none disabled:opacity-60"
+          />
+          <VoiceButton
+            variant="icon"
+            disabled={disabled}
+            onText={(chunk) => {
+              const next = appendSpeech(valueRef.current, chunk).slice(0, maxLength);
+              valueRef.current = next;
+              onChange(next);
+            }}
           />
           <Button
             size={sendLabel ? "md" : "icon"}

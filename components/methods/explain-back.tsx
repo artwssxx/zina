@@ -6,9 +6,11 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { AiErrorNote } from "@/components/ui/misc";
+import { VoiceButton } from "@/components/voice/voice-button";
 import { IdeaMeter } from "./idea-meter";
 import { api, ApiError, conceptCtx } from "@/lib/api";
 import { stemCoverage } from "@/lib/text";
+import { appendSpeech } from "@/lib/voice";
 import type { Concept } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -49,13 +51,19 @@ export function ExplainBack({
 }) {
   const t = useTranslations("methods");
   const th = useTranslations("hints");
+  const tv = useTranslations("voice");
   const locale = useLocale();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [res, setRes] = useState<ExplainResult | null>(null);
   const [confirmed, setConfirmed] = useState<string[]>(initialConfirmed);
-  const live = useMemo(() => stemCoverage(text, concept.key_points), [text, concept.key_points]);
+  // words still being spoken count for the live meter too, so it reacts while you talk
+  const [spoken, setSpoken] = useState("");
+  const live = useMemo(
+    () => stemCoverage(spoken ? `${text} ${spoken}` : text, concept.key_points),
+    [text, spoken, concept.key_points],
+  );
 
   async function check() {
     setBusy(true);
@@ -91,6 +99,14 @@ export function ExplainBack({
           }
         }}
         placeholder={placeholder ?? th("explainPlaceholder")}
+      />
+      <VoiceButton
+        label={tv("explain")}
+        onInterim={setSpoken}
+        onText={(chunk) => {
+          setText((prev) => appendSpeech(prev, chunk));
+          setRes((r) => (r && !r.ok ? null : r));
+        }}
       />
       <IdeaMeter points={concept.key_points} live={live} confirmed={confirmed} compact={compactMeter} />
       <div className="flex flex-wrap items-center gap-3">

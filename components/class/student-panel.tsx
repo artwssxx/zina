@@ -4,9 +4,8 @@ import { ArrowRight, CheckCircle2, LogIn, RefreshCw, ShieldCheck } from "lucide-
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { SubjectIcon } from "@/components/site/hero-stairs";
+import { MONO, PANEL, SubjectIcon } from "@/components/progress/visuals";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/misc";
 import {
@@ -90,9 +89,14 @@ function JoinForm({ initialCode, compact }: { initialCode?: string; compact?: bo
   }
 
   return (
-    <Card className="p-5 sm:p-7">
-      <h2 className="text-xl font-bold tracking-tight">{t("joinTitle")}</h2>
-      <p className="mt-1 text-fg-muted">{t("joinSub")}</p>
+    <section
+      className={cn(
+        "rounded-2xl bg-card p-5 sm:p-7",
+        compact ? "border-[1.5px] border-line-strong" : "border-[1.5px] border-fg shadow-[6px_6px_0_0_var(--step)]",
+      )}
+    >
+      <h2 className="text-2xl">{t("joinTitle")}</h2>
+      <p className="mt-1.5 text-fg-muted">{t("joinSub")}</p>
       <form onSubmit={submit} className="mt-6 space-y-4">
         <div>
           <Label htmlFor="join-code">{t("code")}</Label>
@@ -131,7 +135,7 @@ function JoinForm({ initialCode, compact }: { initialCode?: string; compact?: bo
           )}
         </div>
       </form>
-    </Card>
+    </section>
   );
 }
 
@@ -196,34 +200,36 @@ function StudentClassCard({ link }: { link: ClassLink }) {
   };
 
   return (
-    <Card className="p-5 sm:p-7">
+    <section className={cn(PANEL, "p-5 sm:p-7")}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="truncate text-xl font-bold tracking-tight">{info?.meta.name ?? link.name}</h2>
-          {info?.meta.teacher_name && <p className="text-sm text-fg-muted">{t("teacherIs", { name: info.meta.teacher_name })}</p>}
+          <h2 className="truncate text-2xl">{info?.meta.name ?? link.name}</h2>
+          {info?.meta.teacher_name && <p className="mt-1 text-sm text-fg-muted">{t("teacherIs", { name: info.meta.teacher_name })}</p>}
         </div>
-        <span className="rounded-lg bg-bg-soft px-2.5 py-1 font-mono text-sm font-bold tracking-widest text-fg-muted">{link.code}</span>
+        <span className="rounded-md border-[1.5px] border-fg bg-accent px-2.5 py-1 font-mono text-sm font-bold tracking-widest text-[#2b1f00]">
+          {link.code}
+        </span>
       </div>
 
       {error && <ClassError code={error} onRetry={() => void sync(link)} className="mt-5" />}
 
       <div className="mt-6">
-        <p className="text-sm font-semibold">{t("coursesTitle")}</p>
+        <p className={cn(MONO, "text-fg-faint")}>{t("coursesTitle")}</p>
         {!info && !error ? (
           <Skeleton className="mt-3 h-16" />
         ) : info && info.courses.length === 0 ? (
           <p className="mt-2 text-sm text-fg-muted">{t("noCourses")}</p>
         ) : info ? (
-          <ul className="mt-3 divide-y divide-line rounded-xl border border-line">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-xl border-[1.5px] border-line-strong">
             {info.courses.map((c) => {
               const local = findLocalCopy(courses, c);
               return (
                 <li key={c.id} className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <SubjectIcon subject={c.subject} />
+                    <SubjectIcon subject={c.subject} size="sm" />
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{c.title}</p>
-                      <p className="text-xs text-fg-muted">{t("courseMeta", { concepts: c.concepts, tasks: c.tasks })}</p>
+                      <p className="font-mono text-[11px] text-fg-muted">{t("courseMeta", { concepts: c.concepts, tasks: c.tasks })}</p>
                     </div>
                   </div>
                   {local ? (
@@ -243,7 +249,7 @@ function StudentClassCard({ link }: { link: ClassLink }) {
         {startError && <ClassError code={startError} className="mt-3" />}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 rounded-xl bg-bg-soft p-4 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col gap-3 rounded-xl border-[1.5px] border-dashed border-line-strong bg-bg-soft p-4 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-start gap-2 text-sm">
           {syncedAt && !syncing ? (
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
@@ -259,13 +265,13 @@ function StudentClassCard({ link }: { link: ClassLink }) {
             <span className="mt-0.5 block text-xs text-fg-faint">{t("privacy")}</span>
           </p>
         </div>
-        <Button variant="outline" onClick={() => void sync(link)} disabled={syncing}>
+        <Button variant="secondary" onClick={() => void sync(link)} disabled={syncing}>
           <RefreshCw aria-hidden className={cn(syncing && "animate-spin")} /> {t("sync")}
         </Button>
       </div>
 
       {info?.meta.leaderboard_enabled && (
-        <div className="mt-6 space-y-4 border-t border-line pt-6">
+        <div className="mt-6 space-y-4 border-t-[1.5px] border-line-strong pt-6">
           <Switch checked={link.leaderboardOptIn} onChange={setOptIn} disabled={syncing} label={t("optIn")} desc={t("optInDesc")} />
           <ClassLeaderboard code={link.code} memberId={memberId} optedIn={link.leaderboardOptIn} version={boardVersion} />
         </div>
@@ -288,7 +294,7 @@ function StudentClassCard({ link }: { link: ClassLink }) {
           </Button>
         )}
       </div>
-    </Card>
+    </section>
   );
 }
 

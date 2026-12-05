@@ -1,21 +1,18 @@
 "use client";
 
 import {
-  ArrowRight, Award, Baby, Brain, Building2, CalendarDays, Check, Flame, Gauge, GraduationCap, History, Languages,
-  Library, Lock, MessageCircleQuestion, MessageSquareText, Pencil, ScrollText, Search, Snowflake, Swords, Undo2,
-  Users, WandSparkles, X, Zap, type LucideIcon,
+  ArrowRight, Award, Baby, Building2, Check, Flame, GraduationCap, Languages, Library, Lock, MessageCircleQuestion,
+  Pencil, ScrollText, Search, Snowflake, Swords, Undo2, Users, WandSparkles, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Chip, Progress } from "@/components/ui/misc";
-import { FloorGlyph } from "@/components/stairs";
 import {
   calibrationStats, dateOfKey, freezesLeft, lastDays, rubricOf, xpByDay,
 } from "@/components/progress/compute";
+import { CountUp, MONO, PANEL, StepBar } from "@/components/progress/visuals";
 import { useZina, type Counters } from "@/lib/store";
 import { BADGES, floorOf, floorProgress, XP_PER_FLOOR } from "@/lib/game";
 import { cn, daysBetween, todayKey } from "@/lib/utils";
@@ -39,14 +36,12 @@ const BADGE_META: Record<string, { icon: LucideIcon; progress?: (c: Counters, e:
 };
 
 export default function ProfilePage() {
-  const t = useTranslations("profile");
   return (
-    <div className="space-y-8 animate-fade-up">
-      <h1 className="sr-only">{t("title")}</h1>
+    <div className="space-y-12">
       <IdentityCard />
-      <StatsGrid />
+      <StatsStrip />
       <Badges />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Activity />
         <CalibrationSummary />
       </div>
@@ -86,98 +81,92 @@ function IdentityCard() {
   };
 
   return (
-    <Card className="overflow-hidden">
-      <div className="flex flex-col gap-6 p-5 sm:flex-row sm:items-center sm:p-7">
-        <div className="flex min-w-0 flex-1 items-center gap-4">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-primary-soft text-2xl font-extrabold text-primary">
-            {name ? name[0]!.toUpperCase() : <Users className="size-7" />}
-          </span>
-          <div className="min-w-0 flex-1">
-            {editing ? (
-              <form
-                className="flex items-center gap-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  save();
-                }}
-              >
-                <Input
-                  ref={inputRef}
-                  value={draft}
-                  maxLength={40}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
-                  placeholder={t("namePlaceholder")}
-                  aria-label={t("nameLabel")}
-                  className="max-w-xs text-lg font-bold"
-                />
-                <Button type="submit" size="icon" aria-label={tc("save")}>
-                  <Check />
-                </Button>
-                <Button type="button" size="icon" variant="ghost" onClick={() => setEditing(false)} aria-label={tc("cancel")}>
-                  <X />
-                </Button>
-              </form>
-            ) : (
-              <button
-                type="button"
-                onClick={startEdit}
-                className="group -ml-1 flex max-w-full items-center gap-2 rounded-lg px-1 text-left"
-                aria-label={t("editName")}
-              >
-                <span className={cn("truncate text-2xl font-extrabold tracking-tight", !name && "text-fg-faint")}>
-                  {name || t("namePlaceholder")}
-                </span>
-                <Pencil className="size-4 shrink-0 text-fg-faint transition-colors group-hover:text-primary" />
-              </button>
-            )}
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-fg-muted">
-              <CalendarDays className="size-4" />
-              {t("since", { date: format.dateTime(new Date(profile.created_at), { day: "numeric", month: "long", year: "numeric" }) })}
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 sm:w-[420px] sm:gap-3">
-          <div className="rounded-xl bg-bg-soft p-3">
-            <FloorGlyph floor={floor} className="size-8" />
-            <p className="mt-2 text-sm font-bold">{tc("floor", { n: floor })}</p>
-            <Progress value={floorProgress(xp)} tone="accent" className="mt-1.5 h-1.5" />
-            <p className="mt-1 text-[11px] tabular-nums text-fg-muted">
-              {inFloor}/{XP_PER_FLOOR} XP
-            </p>
-          </div>
-          <div className="rounded-xl bg-bg-soft p-3">
-            <span className="grid size-8 place-items-center rounded-xl bg-accent text-[#3d2c00]">
-              <Zap className="size-4" />
-            </span>
-            <p className="mt-2 text-xl font-extrabold leading-none tabular-nums">{xp}</p>
-            <p className="mt-1 text-[11px] text-fg-muted">{t("totalXp")}</p>
-          </div>
-          <div className="rounded-xl bg-bg-soft p-3">
-            <span
-              className={cn(
-                "grid size-8 place-items-center rounded-xl",
-                streak ? "bg-accent-soft text-[#9a5b00] dark:text-accent" : "bg-bg-sunk text-fg-faint",
-              )}
+    <section className="animate-fade-up overflow-hidden rounded-2xl border-[1.5px] border-fg bg-card shadow-[6px_6px_0_0_var(--step)]">
+      <div className="flex items-center gap-4 p-5 sm:gap-6 sm:p-7">
+        <span
+          className="grid size-16 shrink-0 -rotate-3 place-items-center rounded-xl border-[1.5px] border-fg bg-accent font-display text-3xl font-semibold text-[#2b1f00] shadow-[3px_3px_0_0_var(--step)] sm:size-20 sm:text-4xl"
+          aria-hidden
+        >
+          {name ? name[0]!.toUpperCase() : <Users className="size-8" />}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={cn(MONO, "text-fg-faint")}>{t("title")}</p>
+          {editing ? (
+            <form
+              className="mt-1.5 flex items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                save();
+              }}
             >
-              <Flame className="size-4" />
-            </span>
-            <p className="mt-2 text-xl font-extrabold leading-none tabular-nums">{streak}</p>
-            <p className="mt-1 text-[11px] text-fg-muted">{t("streakDays", { n: streak })}</p>
-            <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-info">
-              <Snowflake className="size-3" /> {freezes}
-            </p>
-          </div>
+              <Input
+                ref={inputRef}
+                value={draft}
+                maxLength={40}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
+                placeholder={t("namePlaceholder")}
+                aria-label={t("nameLabel")}
+                className="max-w-xs text-lg font-bold"
+              />
+              <Button type="submit" size="icon" aria-label={tc("save")}>
+                <Check />
+              </Button>
+              <Button type="button" size="icon" variant="ghost" onClick={() => setEditing(false)} aria-label={tc("cancel")}>
+                <X />
+              </Button>
+            </form>
+          ) : (
+            <div className="mt-1 flex min-w-0 items-center gap-1">
+              <h1 className={cn("truncate text-3xl sm:text-4xl", !name && "text-fg-faint")}>{name || t("namePlaceholder")}</h1>
+              <Button variant="ghost" size="icon-sm" onClick={startEdit} aria-label={t("editName")} className="shrink-0">
+                <Pencil />
+              </Button>
+            </div>
+          )}
+          <p className="mt-1.5 text-sm text-fg-muted">
+            {t("since", { date: format.dateTime(new Date(profile.created_at), { day: "numeric", month: "long", year: "numeric" }) })}
+          </p>
         </div>
       </div>
-    </Card>
+
+      <dl className="grid grid-cols-3 divide-x-[1.5px] divide-line-strong border-t-[1.5px] border-fg bg-bg-soft">
+        <div className="p-4 sm:p-6">
+          <dt className={cn(MONO, "text-fg-faint")}>{t("floorLabel")}</dt>
+          <dd className="mt-2">
+            <CountUp value={floor} className="font-display text-3xl font-semibold leading-none sm:text-4xl" />
+            <StepBar className="mt-3" value={floorProgress(xp)} max={1} segments={10} size="sm" label={tc("floor", { n: floor })} />
+            <p className={cn(MONO, "mt-1.5 text-fg-muted")}>
+              {inFloor}/{XP_PER_FLOOR}
+            </p>
+          </dd>
+        </div>
+        <div className="p-4 sm:p-6">
+          <dt className={cn(MONO, "text-fg-faint")}>{t("totalXp")}</dt>
+          <dd className="mt-2">
+            <CountUp value={xp} duration={900} className="font-display text-3xl font-semibold leading-none sm:text-4xl" />
+          </dd>
+        </div>
+        <div className="p-4 sm:p-6">
+          <dt className={cn(MONO, "flex items-center gap-1.5 text-fg-faint")}>
+            <Flame className={cn("size-3.5", streak > 0 && "text-error")} /> {t("streakLabel")}
+          </dt>
+          <dd className="mt-2">
+            <CountUp value={streak} className="font-display text-3xl font-semibold leading-none sm:text-4xl" />
+            <p className="mt-1.5 text-xs text-fg-muted">{t("streakDays", { n: streak })}</p>
+            <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-info" title={t("freezes", { n: freezes })}>
+              <Snowflake className="size-3" /> <span className="font-mono">{freezes}</span>
+            </p>
+          </dd>
+        </div>
+      </dl>
+    </section>
   );
 }
 
 /* ------------------------------------------------------------- stats */
 
-function StatsGrid() {
+function StatsStrip() {
   const t = useTranslations("profile.stats");
   const attempts = useZina((s) => s.attempts);
   const xpEvents = useZina((s) => s.xpEvents);
@@ -199,36 +188,77 @@ function StatsGrid() {
     };
   }, [attempts, xpEvents]);
 
-  const tiles = [
-    { key: "solved", icon: Check, value: String(s.solved), sub: null },
-    { key: "noHints", icon: GraduationCap, value: s.selfPct === null ? "—" : `${s.selfPct}%`, sub: t("noHintsSub") },
-    { key: "explanations", icon: MessageSquareText, value: String(s.explanations), sub: null },
-    { key: "rubric", icon: Brain, value: s.rubricAvg === null ? "—" : s.rubricAvg.toFixed(1), sub: s.rubricAvg === null ? t("rubricNone") : t("rubricOf") },
-  ] as const;
+  const tiles: { key: string; value: number | null; decimals?: number; suffix?: string; sub?: string }[] = [
+    { key: "solved", value: s.solved },
+    { key: "noHints", value: s.selfPct, suffix: "%", sub: t("noHintsSub") },
+    { key: "explanations", value: s.explanations },
+    { key: "rubric", value: s.rubricAvg, decimals: 1, sub: s.rubricAvg === null ? t("rubricNone") : t("rubricOf") },
+  ];
 
   return (
-    <section aria-labelledby="stats-title">
-      <h2 id="stats-title" className="text-lg font-bold">
+    <section aria-labelledby="stats-title" className="animate-fade-up" style={{ animationDelay: "60ms" }}>
+      <h2 id="stats-title" className="text-2xl">
         {t("title")}
       </h2>
-      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {tiles.map(({ key, icon: Icon, value, sub }) => (
-          <div key={key} className="rounded-2xl border border-line bg-card p-4 shadow-soft">
-            <div className="flex items-center gap-2 text-xs font-semibold text-fg-muted">
-              <Icon className="size-4 text-primary" /> {t(key)}
-            </div>
-            <p className="mt-2 text-2xl font-extrabold tabular-nums">
-              {value}
-              {sub && <span className="ml-1 text-sm font-semibold text-fg-faint">{sub}</span>}
-            </p>
+      <dl className={cn(PANEL, "mt-5 grid grid-cols-2 gap-[1.5px] overflow-hidden bg-line-strong lg:grid-cols-4")}>
+        {tiles.map(({ key, value, decimals, suffix, sub }) => (
+          <div key={key} className="bg-card p-4 sm:p-5">
+            <dt className={cn(MONO, "text-fg-faint")}>{t(key)}</dt>
+            <dd className="mt-2.5 flex flex-wrap items-baseline gap-x-1.5">
+              {value === null ? (
+                <span className="font-display text-3xl font-semibold leading-none text-fg-faint sm:text-4xl">—</span>
+              ) : (
+                <span className="font-display text-3xl font-semibold leading-none sm:text-4xl">
+                  <CountUp value={value} decimals={decimals} />
+                  {suffix && <span className="text-xl text-fg-faint">{suffix}</span>}
+                </span>
+              )}
+              {sub && <span className="text-xs font-semibold text-fg-faint">{sub}</span>}
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }
 
 /* ------------------------------------------------------------- badges */
+
+/** 8-point star from Samarkand tilework: two squares, one turned 45°. */
+const STAR = Array.from({ length: 16 }, (_, i) => {
+  const a = (Math.PI / 8) * i - Math.PI / 2;
+  const r = i % 2 === 0 ? 28 : 21.4;
+  return `${(32 + r * Math.cos(a)).toFixed(2)},${(32 + r * Math.sin(a)).toFixed(2)}`;
+}).join(" ");
+
+/** A stamped token: earned = saffron star on a hard ink shadow; locked = dashed outline waiting to be stamped. */
+function BadgeToken({ icon: Icon, earned, delay }: { icon: LucideIcon; earned: boolean; delay: number }) {
+  return (
+    <span
+      className={cn("relative grid size-20 shrink-0 place-items-center", earned ? "animate-pop" : "animate-fade-up")}
+      style={{ animationDelay: `${delay}ms` }}
+      aria-hidden
+    >
+      <svg viewBox="0 0 64 64" className={cn("absolute inset-0 size-full overflow-visible", earned && "-rotate-6")}>
+        {earned && <polygon points={STAR} transform="translate(3.5 3.5)" className="fill-step" />}
+        <polygon
+          points={STAR}
+          strokeLinejoin="round"
+          strokeWidth={earned ? 2 : 1.5}
+          strokeDasharray={earned ? undefined : "3.5 3"}
+          className={earned ? "fill-accent stroke-fg" : "fill-bg-soft stroke-line-strong"}
+        />
+        {earned && <circle cx={32} cy={32} r={14.5} fill="none" strokeWidth={1.2} className="stroke-fg/35" />}
+      </svg>
+      <Icon className={cn("relative size-7", earned ? "text-[#2b1f00]" : "text-fg-faint")} />
+      {!earned && (
+        <span className="absolute bottom-1 right-1 grid size-5 place-items-center rounded-md border-[1.5px] border-line-strong bg-card text-fg-muted">
+          <Lock className="size-3" />
+        </span>
+      )}
+    </span>
+  );
+}
 
 function Badges() {
   const t = useTranslations("profile.badges");
@@ -246,70 +276,52 @@ function Badges() {
   );
 
   return (
-    <section aria-labelledby="badges-title">
+    <section aria-labelledby="badges-title" className="animate-fade-up" style={{ animationDelay: "120ms" }}>
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h2 id="badges-title" className="text-lg font-bold">
+          <h2 id="badges-title" className="text-2xl">
             {t("title")}
           </h2>
-          <p className="mt-0.5 text-sm text-fg-muted">{t("caption")}</p>
+          <p className="mt-1.5 text-sm text-fg-muted">{t("caption")}</p>
         </div>
-        <Chip tone={count ? "accent" : "neutral"} className="shrink-0 px-3 py-1 text-sm tabular-nums">
-          <Award /> {t("earned", { n: count, total: BADGES.length })}
-        </Chip>
+        <p className="shrink-0 font-display text-2xl font-semibold leading-none">
+          <span className="sr-only">{t("earned", { n: count, total: BADGES.length })}</span>
+          <span aria-hidden>
+            {count}
+            <span className="text-fg-faint">/{BADGES.length}</span>
+          </span>
+        </p>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <ul className={cn(PANEL, "tile-pattern mt-5 grid grid-cols-2 gap-x-4 gap-y-9 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:grid-cols-4 xl:grid-cols-5")}>
         {sorted.map((b, i) => {
           const at = earned[b.key];
           const meta = BADGE_META[b.key] ?? { icon: Award };
-          const Icon = meta.icon;
           const prog = !at && meta.progress ? meta.progress(counters, extra) : null;
           const name = tg.has(`badges.${b.key}.name`) ? tg(`badges.${b.key}.name`) : b.key;
           const desc = tg.has(`badges.${b.key}.desc`) ? tg(`badges.${b.key}.desc`) : "";
           return (
-            <div
-              key={b.key}
-              className={cn(
-                "flex animate-fade-up gap-3 rounded-2xl border p-4",
-                at ? "border-accent/50 bg-accent-soft shadow-soft" : "border-line bg-bg-soft",
-              )}
-              style={{ animationDelay: `${i * 30}ms` }}
-            >
-              <span
-                className={cn(
-                  "relative grid size-12 shrink-0 place-items-center rounded-2xl",
-                  at ? "bg-accent text-[#3d2c00] shadow-[inset_0_-3px_0_0_rgba(0,0,0,0.12)]" : "bg-bg-sunk text-fg-faint",
-                )}
-              >
-                <Icon className="size-6" />
-                {!at && (
-                  <span className="absolute -bottom-1 -right-1 grid size-5 place-items-center rounded-full border border-line bg-card text-fg-muted">
-                    <Lock className="size-3" />
+            <li key={b.key} className="flex flex-col items-center text-center">
+              <BadgeToken icon={meta.icon} earned={!!at} delay={120 + i * 45} />
+              <p className={cn("mt-3 font-bold leading-snug", !at && "text-fg-muted")}>{name}</p>
+              {desc && <p className="mt-1 line-clamp-3 max-w-[16rem] text-xs leading-snug text-fg-muted">{desc}</p>}
+              {at ? (
+                <p className={cn(MONO, "mt-2 text-[#7a5600] dark:text-accent")}>
+                  {t("earnedAt", { date: format.dateTime(new Date(at), { day: "numeric", month: "short" }) })}
+                </p>
+              ) : prog ? (
+                <div className="mt-2.5 flex w-full max-w-36 items-center gap-2">
+                  <StepBar value={Math.min(prog[0], prog[1])} max={prog[1]} segments={Math.min(prog[1], 7)} size="sm" tone="primary" className="flex-1" label={name} />
+                  <span className={cn(MONO, "shrink-0 text-fg-muted")}>
+                    {Math.min(prog[0], prog[1])}/{prog[1]}
                   </span>
-                )}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className={cn("font-bold leading-snug", !at && "text-fg-muted")}>{name}</p>
-                <p className="mt-0.5 text-xs leading-snug text-fg-muted">{desc}</p>
-                {at ? (
-                  <p className="mt-1.5 text-xs font-semibold text-[#7a5600] dark:text-accent">
-                    {t("earnedAt", { date: format.dateTime(new Date(at), { day: "numeric", month: "long" }) })}
-                  </p>
-                ) : prog ? (
-                  <div className="mt-2 flex items-center gap-2">
-                    <Progress value={prog[1] ? Math.min(1, prog[0] / prog[1]) : 0} className="h-1.5" />
-                    <span className="shrink-0 text-[11px] font-semibold tabular-nums text-fg-muted">
-                      {Math.min(prog[0], prog[1])}/{prog[1]}
-                    </span>
-                  </div>
-                ) : (
-                  <p className="mt-1.5 text-xs text-fg-faint">{t("locked")}</p>
-                )}
-              </div>
-            </div>
+                </div>
+              ) : (
+                <p className={cn(MONO, "mt-2 text-fg-faint")}>{t("locked")}</p>
+              )}
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -333,57 +345,55 @@ function Activity() {
     const r = v / max;
     return r > 0.75 ? 4 : r > 0.5 ? 3 : r > 0.25 ? 2 : 1;
   };
-  const LV = ["bg-bg-sunk", "bg-accent/30", "bg-accent/55", "bg-accent/80", "bg-accent"];
+  const LV = ["bg-bg-sunk border-line", "bg-accent/30 border-accent/40", "bg-accent/55 border-accent/60", "bg-accent/80 border-fg/40", "bg-accent border-fg/70"];
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <CalendarDays className="size-5 text-primary" /> {t("title")}
-        </CardTitle>
-        <p className="text-sm text-fg-muted">
-          {t("summary", { n: active })} · <span className="tabular-nums">{t("xp", { xp: sum })}</span>
+    <section className={cn(PANEL, "p-5 sm:p-6")} aria-labelledby="activity-title">
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <h2 id="activity-title" className="text-xl">
+            {t("title")}
+          </h2>
+          <p className="mt-1.5 text-sm text-fg-muted">{t("summary", { n: active })}</p>
+        </div>
+        <p className="shrink-0 font-display text-2xl font-semibold leading-none">
+          <CountUp value={sum} />
+          <span className="ml-1 font-mono text-xs font-medium text-fg-faint">XP</span>
         </p>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
-          {days.map((d, i) => {
-            const v = values[i];
-            const date = dateOfKey(d);
-            const label = format.dateTime(date, { day: "numeric", month: "long" });
-            return (
-              <div key={d} className="flex flex-col items-center gap-1">
-                {i < 7 && (
-                  <span className="text-[10px] font-semibold uppercase text-fg-faint">
-                    {format.dateTime(date, { weekday: "short" })}
-                  </span>
+      </div>
+      <div className="mt-5 grid grid-cols-7 gap-1.5 sm:gap-2">
+        {days.map((d, i) => {
+          const v = values[i];
+          const date = dateOfKey(d);
+          const label = format.dateTime(date, { day: "numeric", month: "long" });
+          return (
+            <div key={d} className="flex flex-col items-center gap-1">
+              {i < 7 && <span className="font-mono text-[10px] uppercase text-fg-faint">{format.dateTime(date, { weekday: "short" })}</span>}
+              <div
+                title={t("dayXp", { date: label, xp: v })}
+                aria-label={t("dayXp", { date: label, xp: v })}
+                className={cn(
+                  "grid aspect-square w-full animate-pop place-items-center rounded-[5px] border font-mono text-[11px] font-semibold tabular-nums",
+                  LV[level(v)],
+                  level(v) >= 3 ? "text-[#2b1f00]" : "text-fg-faint",
+                  d === today && "outline-2 outline-offset-2 outline-fg",
                 )}
-                <div
-                  title={t("dayXp", { date: label, xp: v })}
-                  aria-label={t("dayXp", { date: label, xp: v })}
-                  className={cn(
-                    "grid aspect-square w-full animate-pop place-items-center rounded-lg text-[11px] font-bold tabular-nums",
-                    LV[level(v)],
-                    level(v) >= 3 ? "text-[#3d2c00]" : "text-fg-faint",
-                    d === today && "ring-2 ring-primary ring-offset-2 ring-offset-card",
-                  )}
-                  style={{ animationDelay: `${i * 25}ms` }}
-                >
-                  {date.getDate()}
-                </div>
+                style={{ animationDelay: `${i * 25}ms` }}
+              >
+                {date.getDate()}
               </div>
-            );
-          })}
-        </div>
-        <div className="mt-4 flex items-center justify-end gap-1.5 text-[11px] text-fg-faint">
-          {t("less")}
-          {LV.map((c) => (
-            <span key={c} className={cn("size-3 rounded-[4px]", c)} />
-          ))}
-          {t("more")}
-        </div>
-      </CardContent>
-    </Card>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-4 flex items-center justify-end gap-1.5 font-mono text-[11px] text-fg-faint">
+        {t("less")}
+        {LV.map((c) => (
+          <span key={c} className={cn("size-3 rounded-[3px] border", c)} />
+        ))}
+        {t("more")}
+      </div>
+    </section>
   );
 }
 
@@ -395,43 +405,39 @@ function CalibrationSummary() {
   const calibration = useZina((s) => s.calibration);
   const st = useMemo(() => calibrationStats(calibration), [calibration]);
   const cells = [
-    { key: "sureRight", cls: "bg-primary-soft text-primary" },
-    { key: "sureWrong", cls: "bg-error-soft text-error" },
-    { key: "unsureRight", cls: "bg-info-soft text-info" },
-    { key: "unsureWrong", cls: "bg-accent-soft text-[#7a5600] dark:text-accent" },
+    { key: "sureRight", tile: "border-primary/60 bg-primary-soft", ink: "text-primary" },
+    { key: "sureWrong", tile: "border-error bg-error-soft", ink: "text-error" },
+    { key: "unsureRight", tile: "border-info bg-info-soft", ink: "text-info" },
+    { key: "unsureWrong", tile: "border-accent bg-accent-soft", ink: "text-[#7a5600] dark:text-accent" },
   ] as const;
 
   return (
-    <Card className="flex flex-col">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Gauge className="size-5 text-primary" /> {t("title")}
-        </CardTitle>
-        <p className="text-sm text-fg-muted">{t("caption")}</p>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col">
-        {st.total === 0 ? (
-          <p className="rounded-xl bg-bg-soft p-4 text-sm text-fg-muted">{t("empty")}</p>
-        ) : (
-          <>
-            <div className="grid grid-cols-2 gap-2">
-              {cells.map(({ key, cls }) => (
-                <div key={key} className={cn("rounded-xl px-3 py-2.5", cls)}>
-                  <p className="text-xs font-bold leading-tight">{tq(`q.${key}.title`)}</p>
-                  <p className="mt-1 text-xl font-extrabold tabular-nums text-fg">{st[key]}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 text-sm font-semibold">{tq("score", { pct: st.match })}</p>
-            <p className="mt-1 text-sm text-fg-muted">{tq(`verdict.${st.verdict}`, { n: 5 })}</p>
-          </>
-        )}
-        <div className="flex-1" />
-        <Link href="/app/gaps" className={buttonVariants({ variant: "outline", className: "mt-5 self-start" })}>
-          {t("link")} <ArrowRight />
-        </Link>
-      </CardContent>
-    </Card>
+    <section className={cn(PANEL, "flex flex-col p-5 sm:p-6")} aria-labelledby="calib-title">
+      <h2 id="calib-title" className="text-xl">
+        {t("title")}
+      </h2>
+      <p className="mt-1.5 text-sm text-fg-muted">{t("caption")}</p>
+      {st.total === 0 ? (
+        <p className="mt-5 rounded-xl bg-bg-soft p-4 text-sm text-fg-muted">{t("empty")}</p>
+      ) : (
+        <>
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            {cells.map(({ key, tile, ink }, i) => (
+              <div key={key} className={cn("animate-pop rounded-lg border-[1.5px] px-3 py-2.5", tile)} style={{ animationDelay: `${i * 80}ms` }}>
+                <p className={cn("text-xs font-bold leading-tight", ink)}>{tq(`q.${key}.title`)}</p>
+                <CountUp value={st[key]} className="mt-1.5 block font-display text-2xl font-semibold leading-none" />
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm font-semibold">{tq("score", { pct: st.match })}</p>
+          <p className="mt-1 text-sm text-fg-muted">{tq(`verdict.${st.verdict}`, { n: 5 })}</p>
+        </>
+      )}
+      <div className="flex-1" />
+      <Link href="/app/gaps" className={buttonVariants({ variant: "secondary", className: "mt-6 self-start" })}>
+        {t("link")} <ArrowRight />
+      </Link>
+    </section>
   );
 }
 
@@ -454,42 +460,37 @@ function XpHistory() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <History className="size-5 text-primary" /> {t("title")}
-        </CardTitle>
-        <p className="text-sm text-fg-muted">{t("caption")}</p>
-      </CardHeader>
-      <CardContent>
-        {list.length === 0 ? (
-          <p className="rounded-xl bg-bg-soft p-4 text-sm text-fg-muted">{t("empty")}</p>
-        ) : (
-          <ul className="max-h-[480px] divide-y divide-line overflow-y-auto pr-1 scrollbar-thin">
-            {list.map((e) => {
-              const kind = tg.has(`xpKinds.${e.kind}`) ? tg(`xpKinds.${e.kind}`) : e.kind;
-              const detail = sub(e.label);
-              return (
-                <li key={e.id} className="flex items-center gap-3 py-2.5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-[#9a5b00] dark:text-accent">
-                    <Zap className="size-4" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">{kind}</p>
-                    <p className="truncate text-xs text-fg-muted">
-                      {detail ? `${detail} · ` : ""}
-                      {format.relativeTime(new Date(e.at), now)}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-accent px-2.5 py-0.5 text-sm font-extrabold tabular-nums text-[#3d2c00]">
-                    +{e.amount}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </CardContent>
-    </Card>
+    <section className={cn(PANEL, "p-5 sm:p-6")} aria-labelledby="history-title">
+      <h2 id="history-title" className="text-xl">
+        {t("title")}
+      </h2>
+      <p className="mt-1.5 text-sm text-fg-muted">{t("caption")}</p>
+      {list.length === 0 ? (
+        <p className="mt-5 rounded-xl bg-bg-soft p-4 text-sm text-fg-muted">{t("empty")}</p>
+      ) : (
+        <ul className="mt-4 max-h-[480px] divide-y divide-line overflow-y-auto border-t-[1.5px] border-line-strong pr-1 scrollbar-thin">
+          {list.map((e, i) => {
+            const kind = tg.has(`xpKinds.${e.kind}`) ? tg(`xpKinds.${e.kind}`) : e.kind;
+            const detail = sub(e.label);
+            return (
+              <li
+                key={e.id}
+                className={cn("flex items-center gap-4 py-3", i < 8 && "animate-fade-up")}
+                style={i < 8 ? { animationDelay: `${i * 40}ms` } : undefined}
+              >
+                <span className="w-14 shrink-0 rounded-md border-[1.5px] border-fg bg-accent py-0.5 text-center font-display text-sm font-semibold tabular-nums text-[#2b1f00]">
+                  +{e.amount}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{kind}</p>
+                  {detail && <p className="truncate text-xs text-fg-muted">{detail}</p>}
+                </div>
+                <span className={cn(MONO, "shrink-0 normal-case tracking-normal text-fg-faint")}>{format.relativeTime(new Date(e.at), now)}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }

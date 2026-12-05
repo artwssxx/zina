@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  ArrowRight, Baby, BrainCircuit, CheckCircle2, Circle, FlaskConical, Languages, Loader2, MessagesSquare, Swords,
+  ArrowRight, Baby, BrainCircuit, CheckCircle2, Circle, ClipboardCheck, FlaskConical, Languages, Loader2, MessagesSquare, Swords,
   Lightbulb, ListChecks,
 } from "lucide-react";
 import Link from "next/link";
@@ -136,6 +136,7 @@ function ThinkModes({ concept, course }: { concept: Concept; course: Course }) {
     { kind: "newbie", icon: Baby, tone: "text-[#b07a00] dark:text-accent" },
     { kind: "socratic", icon: MessagesSquare, tone: "text-primary" },
     { kind: "debate", icon: Swords, tone: "text-error" },
+    { kind: "peer", icon: ClipboardCheck, tone: "text-info" },
     ...(course.subject === "ai_prompting" || concept.tasks.some((x) => x.type === "prompt_lab")
       ? [{ kind: "prompt_lab", icon: FlaskConical, tone: "text-info" }]
       : []),
@@ -148,7 +149,7 @@ function ThinkModes({ concept, course }: { concept: Concept; course: Course }) {
           return (
             <Link
               key={m.kind}
-              href={`/app/dialog/${m.kind}/${concept.id}`}
+              href={m.kind === "peer" ? `/app/peer/${concept.id}` : `/app/dialog/${m.kind}/${concept.id}`}
               className="step-card group flex flex-col gap-2 rounded-xl bg-card p-4"
             >
               <span className="flex items-center justify-between">

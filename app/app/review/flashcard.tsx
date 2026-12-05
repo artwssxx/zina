@@ -1,13 +1,12 @@
 "use client";
 
-import { ArrowRight, Check, CircleDashed, EyeOff, Languages, RotateCcw, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, CircleDashed, EyeOff, Languages, ListChecks, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Chip } from "@/components/ui/misc";
 import { Label, Textarea } from "@/components/ui/input";
 import { Markdown } from "@/components/markdown";
-import { BoxStairs, SubjectIcon, useDayLabel } from "@/components/progress/visuals";
+import { BoxStairs, MONO, STAMP, SubjectIcon, useDayLabel } from "@/components/progress/visuals";
 import { coveredPoints, wordPairs, type ReviewItem } from "@/components/progress/compute";
 import { useZina } from "@/lib/store";
 import { isDue, onReview, XP } from "@/lib/game";
@@ -78,12 +77,15 @@ export function Flashcard({
       <style>{FLIP_CSS}</style>
       <article
         key={flipped ? "back" : "front"}
-        className={cn("overflow-hidden rounded-2xl border border-line bg-card shadow-lift", flipped ? "zina-flip" : "animate-fade-up")}
+        className={cn(
+          "overflow-hidden rounded-2xl border-[1.5px] border-fg bg-card shadow-[6px_6px_0_0_var(--step)]",
+          flipped ? "zina-flip" : "animate-fade-up",
+        )}
       >
-        <header className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
+        <header className="flex items-center gap-3 border-b-[1.5px] border-line-strong bg-bg-soft px-4 py-3 sm:px-6">
           <SubjectIcon subject={course.subject} size="sm" />
           <p className="min-w-0 flex-1 truncate text-sm font-semibold text-fg-muted">{course.title}</p>
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-fg-muted" title={t("boxHint")}>
+          <span className={cn(MONO, "inline-flex shrink-0 items-center gap-2 text-fg-muted")} title={t("boxHint")}>
             <BoxStairs box={box} />
             {t("box", { n: box })}
           </span>
@@ -91,18 +93,18 @@ export function Flashcard({
 
         {!flipped ? (
           <div className="p-5 sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">{t("front.kicker")}</p>
-            <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">{concept.title}</h2>
+            <p className={cn(MONO, "text-primary")}>{t("front.kicker")}</p>
+            <h2 className="mt-2.5 text-2xl leading-tight text-balance sm:text-3xl">{concept.title}</h2>
             <p className="mt-2 text-fg-muted">{t("front.question", { title: concept.title })}</p>
 
-            <div className="mt-5 flex items-center gap-3 rounded-xl border border-dashed border-line-strong bg-bg-soft p-3.5">
+            <div className="mt-5 flex items-center gap-3 rounded-xl border-[1.5px] border-dashed border-line-strong bg-bg-soft p-3.5">
               <EyeOff className="size-5 shrink-0 text-fg-faint" />
               <div className="flex-1 space-y-1.5" aria-hidden>
                 {Array.from({ length: Math.min(3, Math.max(1, concept.key_points.length)) }).map((_, i) => (
-                  <div key={i} className="h-2.5 rounded-full bg-line" style={{ width: `${90 - i * 18}%` }} />
+                  <div key={i} className="h-2.5 rounded-[3px] bg-line" style={{ width: `${90 - i * 18}%` }} />
                 ))}
               </div>
-              <span className="shrink-0 text-xs font-semibold text-fg-muted">
+              <span className={cn(MONO, "shrink-0 text-fg-muted")}>
                 {t("front.hidden", { n: concept.key_points.length || 1 })}
               </span>
             </div>
@@ -134,18 +136,18 @@ export function Flashcard({
           </div>
         ) : (
           <div className="p-5 sm:p-7">
-            <h2 className="text-2xl font-extrabold leading-tight tracking-tight">{concept.title}</h2>
+            <h2 className="text-2xl leading-tight text-balance sm:text-3xl">{concept.title}</h2>
 
             {recall.trim() ? (
-              <figure className="mt-4 rounded-xl border-l-3 border-primary bg-bg-soft p-3.5">
-                <figcaption className="text-xs font-bold uppercase tracking-wide text-fg-faint">{t("back.yourRecall")}</figcaption>
+              <figure className="mt-5 rounded-r-xl border-l-4 border-primary bg-bg-soft p-3.5">
+                <figcaption className={cn(MONO, "text-fg-faint")}>{t("back.yourRecall")}</figcaption>
                 <p className="mt-1 whitespace-pre-wrap text-[15px]">{recall}</p>
               </figure>
             ) : (
               <p className="mt-4 rounded-xl bg-bg-soft p-3.5 text-sm text-fg-muted">{t("back.noRecall")}</p>
             )}
 
-            <p className="mt-6 text-xs font-bold uppercase tracking-wide text-fg-faint">{t("back.keyPoints")}</p>
+            <p className={cn(MONO, "mt-7 text-fg-faint")}>{t("back.keyPoints")}</p>
             {concept.key_points.length ? (
               <ul className="mt-2 space-y-2">
                 {concept.key_points.map((kp, i) => {
@@ -154,18 +156,20 @@ export function Flashcard({
                     <li
                       key={kp.id}
                       className={cn(
-                        "flex animate-fade-up items-start gap-3 rounded-xl border p-3",
-                        hit ? "border-accent/50 bg-accent-soft" : "border-line",
+                        "flex animate-fade-up items-start gap-3 rounded-xl border-[1.5px] p-3",
+                        hit ? "border-fg bg-accent-soft" : "border-line-strong",
                       )}
                       style={{ animationDelay: `${120 + i * 70}ms` }}
                     >
                       <span
                         className={cn(
-                          "grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold",
-                          hit ? "bg-accent text-[#3d2c00]" : "bg-primary-soft text-primary",
+                          "grid size-6 shrink-0 place-items-center rounded-md font-mono text-xs font-semibold",
+                          hit
+                            ? "animate-step-in border-[1.5px] border-fg bg-accent text-[#2b1f00]"
+                            : "border border-line-strong bg-bg-soft text-fg-muted",
                         )}
                       >
-                        {hit ? <Check className="size-3.5" /> : i + 1}
+                        {hit ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
                       </span>
                       <Markdown className="min-w-0 flex-1 text-[15px] [&_p]:m-0">{kp.text}</Markdown>
                     </li>
@@ -177,14 +181,14 @@ export function Flashcard({
             )}
             {covered.size > 0 && (
               <p className="mt-2 flex items-center gap-1.5 text-xs text-fg-faint">
-                <Sparkles className="size-3.5 text-[#9a5b00] dark:text-accent" />
+                <ListChecks className="size-3.5 shrink-0" />
                 {t("back.matchNote", { n: covered.size, total: concept.key_points.length })}
               </p>
             )}
 
             {pairs.length > 0 && (
               <section className="mt-6">
-                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-fg-faint">
+                <p className={cn(MONO, "flex items-center gap-1.5 text-fg-faint")}>
                   <Languages className="size-3.5" /> {t("back.words")}
                 </p>
                 <p className="mt-0.5 text-xs text-fg-faint">{t("back.wordsHint")}</p>
@@ -205,8 +209,8 @@ export function Flashcard({
                         }
                         aria-pressed={open}
                         className={cn(
-                          "min-h-16 rounded-xl border px-3 py-2 text-left text-sm transition-colors",
-                          open ? "border-primary/40 bg-primary-soft" : "border-line bg-bg-soft hover:bg-bg-sunk",
+                          "min-h-16 rounded-lg border-[1.5px] px-3 py-2 text-left text-sm transition-colors",
+                          open ? "border-primary bg-primary-soft" : "border-line-strong bg-bg-soft hover:border-fg",
                         )}
                       >
                         <span className="block font-semibold">{p.left}</span>
@@ -221,14 +225,14 @@ export function Flashcard({
             )}
 
             {!result ? (
-              <section className="mt-7 rounded-xl bg-bg-soft p-4 sm:p-5">
-                <p className="font-bold">{t("grade.title")}</p>
+              <section className="mt-8 rounded-xl border-[1.5px] border-line-strong bg-bg-soft p-4 sm:p-5">
+                <p className="font-display text-lg font-semibold">{t("grade.title")}</p>
                 <p className="mt-0.5 text-sm text-fg-muted">{t("grade.honest")}</p>
                 <div className="mt-4 grid gap-2 sm:grid-cols-3">
                   <Button onClick={() => grade("yes")}>
                     <Check /> {t("grade.yes")}
                   </Button>
-                  <Button variant="secondary" className="bg-card" onClick={() => grade("partly")}>
+                  <Button variant="secondary" onClick={() => grade("partly")}>
                     <CircleDashed /> {t("grade.partly")}
                   </Button>
                   <Button variant="outline" onClick={() => grade("no")}>
@@ -238,11 +242,11 @@ export function Flashcard({
                 {liveMastery && isDue(liveMastery.due_at) && <p className="mt-3 text-xs leading-relaxed text-fg-faint">{t("grade.effect")}</p>}
               </section>
             ) : (
-              <section className="mt-7 animate-pop rounded-xl border border-line bg-bg-soft p-4 sm:p-5" aria-live="polite">
+              <section className="mt-8 animate-fade-up rounded-xl border-[1.5px] border-fg bg-bg-soft p-4 sm:p-5" aria-live="polite">
                 <div className="flex items-center gap-4">
                   <BoxStairs box={result.toBox} size={30} className="animate-step-in" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold">
+                    <p className="font-display text-lg font-semibold">
                       {!result.counted
                         ? t("result.practice")
                         : result.grade === "yes"
@@ -258,9 +262,9 @@ export function Flashcard({
                     </p>
                   </div>
                   {result.counted && result.grade === "yes" && (
-                    <Chip tone="accent" className="shrink-0 tabular-nums">
+                    <span className={STAMP} style={{ animationDelay: "200ms" }}>
                       +{XP.review} XP
-                    </Chip>
+                    </span>
                   )}
                 </div>
                 <Button className="mt-4 w-full sm:w-auto" onClick={() => onNext(result)}>

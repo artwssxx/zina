@@ -7,7 +7,7 @@
   "totalXp": "jami XP",
   "streakDays": "kun ketma-ket",
   "stats": {
-    "title": "Statistika",
+    "title": "Qanday fikrlaysan",
     "solved": "Yechilgan topshiriqlar",
     "noHints": "Yordamsiz",
     "noHintsSub": "yechimlar",
@@ -18,7 +18,7 @@
   },
   "badges": {
     "title": "Nishonlar",
-    "caption": "Nishonlar tezlik uchun emas, fikrlash uchun beriladi. Kulranglari — hali oldinda.",
+    "caption": "Nishonlar tezlik uchun emas, fikrlash uchun beriladi. Punktirlilari hali muhrini kutmoqda.",
     "earned": "{total} tadan {n} ta",
     "earnedAt": "Olingan: {date}",
     "locked": "Hali oldinda"
@@ -34,12 +34,15 @@
   "calibration": {
     "title": "Ishonch kalibrovkasi",
     "caption": "Ishonching natija bilan qanchalik mos keladi.",
-    "empty": "Hozircha ishonch tikishlari yo'q. Javobni tekshirishdan oldin tikish qil — bu yerda xaritang paydo bo'ladi.",
+    "empty": "Hozircha tikishlar yo'q. Javob tekshirilishidan oldin qanchalik ishonchingni belgila, xaritang shu yerda paydo bo'ladi.",
     "link": "Ishonch xaritasini ochish"
   },
   "history": {
     "title": "XP tarixi",
     "caption": "Oxirgi 30 ta hisoblash. Yordam XP ni kamaytirmaydi.",
-    "empty": "XP birinchi yechilgan topshiriqdan keyin paydo bo'ladi. Yordam hech qachon XP ni kamaytirmaydi."
-  }
+    "empty": "XP birinchi yechilgan topshiriqdan keyin paydo bo'ladi. Maslahatlar uni hech qachon kamaytirmaydi."
+  },
+  "floorLabel": "Qavat",
+  "streakLabel": "Ketma-ketlik",
+  "freezes": "{n, plural, =0 {Bu hafta muzlatish qolmadi} other {Bu hafta # ta muzlatish bor}}"
 }

@@ -1,1 +1,82 @@
-{}
+{
+  "title": "Ustoz bo'l",
+  "lead": "Boshqa birovning javobini rubrika bo'yicha baholab, so'ng bahoyingni Zina bahosi bilan solishtir. Ustoz nigohi keyin o'z javoblaringda ham ishlaydi.",
+  "back": "Kurs zinapoyasiga",
+  "step": "Qadam {n}",
+  "notFound": {
+    "title": "Mavzu topilmadi",
+    "body": "Bu kurs endi ushbu qurilmada yo'qqa o'xshaydi.",
+    "action": "Bosh sahifaga"
+  },
+  "intro": {
+    "title": "O'quvchi javobini tekshir",
+    "body": "Zina mavzu bo'yicha savol va o'quvchi javobini yozadi — kuchli joylari va bir-ikkita haqiqiy xatolari bilan. Ularni top va halol baho ber.",
+    "read": "Javobni o'qi",
+    "grade": "5 mezon bo'yicha bahola",
+    "compare": "Zina bilan solishtir",
+    "start": "Tekshirish uchun javob olish",
+    "xp": "Zina bilan {p}% dan yuqori moslik — +{n} XP"
+  },
+  "generating": "Zina savol va o'quvchi javobini yozmoqda…",
+  "question": "Savol",
+  "answer": "O'quvchi javobi",
+  "honest": "O'quv javobi: uni Zina baholashni mashq qilishing uchun yozdi. Bu haqiqiy o'quvchi emas.",
+  "rubric": {
+    "title": "Sening bahoying",
+    "scale": "0 — yo'q · 1 — qisman · 2 — to'liq"
+  },
+  "criteria": {
+    "accuracy": {
+      "name": "Aniqlik",
+      "hint": "Faktlarda xato va noto'g'ri tasavvur yo'q"
+    },
+    "reasoning": {
+      "name": "Mantiq",
+      "hint": "«Chunki / shuning uchun» bog'lanishlari, ro'yxat emas"
+    },
+    "evidence": {
+      "name": "Tayanch",
+      "hint": "Materialdan faktlar va misollar"
+    },
+    "own_words": {
+      "name": "O'z so'zlari",
+      "hint": "O'z so'zlari bilan tushuntirilgan, ko'chirilmagan"
+    },
+    "depth": {
+      "name": "Chuqurlik",
+      "hint": "Sabablar, oqibatlar, boshqa nuqtai nazar"
+    }
+  },
+  "levels": {
+    "0": "yo'q",
+    "1": "qisman",
+    "2": "to'liq"
+  },
+  "markAria": "{criterion}: 2 dan {v} — {level}",
+  "comment": {
+    "label": "O'quvchiga qanday maslahat berarding?",
+    "placeholder": "Bitta aniq maslahat: javob kuchliroq bo'lishi uchun nimani o'zgartirish kerak…"
+  },
+  "missingScores": "Yana {n, plural, one {# ta mezonni} other {# ta mezonni}} bahola",
+  "missingComment": "O'quvchiga kamida bitta maslahat yoz",
+  "compare": "Zina bilan solishtirish",
+  "comparing": "Zina baholarni solishtirmoqda…",
+  "result": {
+    "agreement": "Zina bilan moslik",
+    "high": "Ustoz nigohi! Deyarli Zina kabi baholading.",
+    "mid": "Yaqin. Qayerda farq qilganingizni va nega ekanini ko'r.",
+    "low": "Turlicha baholadingiz. Har bir mezon bo'yicha Zina dalillarini ko'rib chiq.",
+    "total": "Jami: sen {you}/10 · Zina {zina}/10",
+    "you": "Sen",
+    "zina": "Zina",
+    "match": "Mos keldi",
+    "softer": "{n} ga yumshoqroq",
+    "stricter": "{n} ga qattiqroq",
+    "yourAdvice": "Sening maslahating",
+    "zinaAdvice": "Zinaning asosiy maslahati",
+    "feedback": "Qanday baholading",
+    "xp": "Aniq baho uchun +{n} XP",
+    "xpMiss": "+{n} XP uchun kamida {p}% moslik kerak. Yana bir javobni sinab ko'r.",
+    "another": "Yana bitta javob"
+  }
+}
