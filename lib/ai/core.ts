@@ -30,6 +30,18 @@ function uniq(arr: (string | undefined)[]): string[] {
   return [...new Set(arr.filter((x): x is string => !!x))];
 }
 
+/* Circuit breaker: a model whose free-tier quota is exhausted (or that is overloaded) is skipped for a while,
+   so requests don't waste seconds on known-dead models. In-memory per server instance. */
+const benched = new Map<string, number>();
+function bench(id: string, ms: number) {
+  benched.set(id, Date.now() + ms);
+}
+function healthy(ids: string[]): string[] {
+  const now = Date.now();
+  const ok = ids.filter((id) => (benched.get(id) ?? 0) < now);
+  return ok.length ? ok : ids;
+}
+
 /** Ordered list of models to try. On quota (429) / unknown model we fall through to the next one:
  *  on the Gemini free tier every model has its own quota. */
 export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
@@ -41,9 +53,9 @@ export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
     });
     const ids =
       tier === "smart"
-        ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"])
-        : uniq([process.env.GEMINI_MODEL_FAST, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview", "gemini-3.6-flash", "gemini-flash-lite-latest", "gemini-3.5-flash"]);
-    return ids.map((id) => ({ id, model: google(id) }));
+        ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-3.5-flash", "gemini-3.7-flash", "gemini-flash-latest", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest"])
+        : uniq([process.env.GEMINI_MODEL_FAST, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.7-flash"]);
+    return healthy(ids).map((id) => ({ id, model: google(id) }));
   }
   if (p === "anthropic") {
     const anthropic = createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -104,11 +116,11 @@ export class AiError extends Error {
 
 function classify(e: unknown): AiError {
   const msg = e instanceof Error ? e.message : String(e);
-  if (/credit card|customer_verification|billing|insufficient|quota|credit balance/i.test(msg)) {
+  if (/exceeded your current quota|quota|rate limit|resource.?exhausted|429/i.test(msg)) return new AiError("ai_quota", msg);
+  if (/credit card|customer_verification|billing|insufficient|credit balance/i.test(msg)) {
     return new AiError("ai_billing", msg);
   }
   if (/No object generated|schema|parse|validation|JSON|did not match/i.test(msg)) return new AiError("ai_invalid", msg);
-  if (/quota|rate limit|resource.?exhausted|429/i.test(msg)) return new AiError("ai_quota", msg);
   if (/api key|API_KEY|unauthenticated|permission/i.test(msg)) return new AiError("ai_key", msg);
   return new AiError("ai_unavailable", msg);
 }
@@ -132,7 +144,27 @@ interface ObjOpts<S extends z.ZodType> {
  * and the first valid answer wins (free-tier models sometimes stall under load). A hard failure (quota, overload,
  * unknown model) starts the next model immediately.
  */
-function runChain<T>(
+async function runChain<T>(
+  chain: { id: string; model: LanguageModel }[],
+  call: (m: { id: string; model: LanguageModel }, signal: AbortSignal) => Promise<T>,
+  hedgeMs: number,
+  rebuild?: () => { id: string; model: LanguageModel }[],
+): Promise<T> {
+  const t0 = Date.now();
+  try {
+    return await runChainOnce(chain, call, hedgeMs);
+  } catch (e) {
+    const code = e instanceof AiError ? e.code : classify(e).code;
+    // free-tier overload spikes are short: one more pass after a pause, if there is time left
+    if ((code === "ai_unavailable" || code === "ai_quota") && Date.now() - t0 < 30_000 && rebuild) {
+      await new Promise((r) => setTimeout(r, 1500));
+      return runChainOnce(rebuild(), call, hedgeMs);
+    }
+    throw e;
+  }
+}
+
+function runChainOnce<T>(
   chain: { id: string; model: LanguageModel }[],
   call: (m: { id: string; model: LanguageModel }, signal: AbortSignal) => Promise<T>,
   hedgeMs: number,
@@ -171,7 +203,11 @@ function runChain<T>(
           clearTimeout(hedge);
           if (done) return;
           lastErr = e;
-          console.warn(`[zina ai] model=${m.id} failed: ${(e instanceof Error ? e.message : String(e)).slice(0, 180)}`);
+          const em = e instanceof Error ? e.message : String(e);
+          console.warn(`[zina ai] model=${m.id} failed: ${em.slice(0, 180)}`);
+          if (/exceeded your current quota|quota/i.test(em)) bench(m.id, 15 * 60_000);
+          else if (/high demand|overloaded|unavailable/i.test(em)) bench(m.id, 20_000);
+          else if (/not found|no longer available|not supported for generateContent/i.test(em)) bench(m.id, 60 * 60_000);
           const err = classify(e);
           if (err.code !== "ai_invalid" && !shouldFallThrough(e)) return finish(() => reject(err));
           startNext();
@@ -216,6 +252,7 @@ export async function aiObject<S extends z.ZodType>(opts: ObjOpts<S>): Promise<z
       throw lastErr;
     },
     opts.hedgeMs ?? (opts.tier === "smart" ? 20_000 : 9_000),
+    () => modelChain(opts.tier),
   );
 }
 
@@ -244,6 +281,7 @@ export async function aiText(opts: {
       return res.text;
     },
     9_000,
+    () => modelChain(opts.tier),
   );
 }
 
