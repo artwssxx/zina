@@ -48,5 +48,11 @@
     "review": "Review",
     "profile": "Profile"
   },
-  "pageMissing": "This page doesn't exist — but the staircase is still here."
+  "pageMissing": "This page doesn't exist — but the staircase is still here.",
+  "cloud": {
+    "idle": "Cloud",
+    "syncing": "Syncing…",
+    "synced": "Synced to the cloud",
+    "error": "Sync error"
+  }
 }

@@ -48,5 +48,11 @@
     "review": "Takror",
     "profile": "Profil"
   },
-  "pageMissing": "Bunday sahifa yo'q — lekin zinapoya joyida."
+  "pageMissing": "Bunday sahifa yo'q — lekin zinapoya joyida.",
+  "cloud": {
+    "idle": "Bulut",
+    "syncing": "Sinxronlanmoqda…",
+    "synced": "Bulut bilan sinxronlandi",
+    "error": "Sinxronlash xatosi"
+  }
 }

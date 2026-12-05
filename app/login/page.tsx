@@ -11,6 +11,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/misc";
 import { useHydrated, useZina } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { AuthForm } from "@/components/auth/auth-form";
+import { supabaseConfigured } from "@/lib/supabase";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
@@ -35,6 +37,18 @@ export default function LoginPage() {
               <p className="mt-0.5 text-fg-muted">{t("guest.body")}</p>
             </div>
           </div>
+
+          {supabaseConfigured() && (
+            <section className="mt-8 rounded-2xl border border-primary/30 bg-card p-5 shadow-soft sm:p-7">
+              <h2 className="text-lg font-bold">{t("account.loginTitle")}</h2>
+              <p className="mb-5 mt-1 text-sm text-fg-muted">{t("account.loginSub")}</p>
+              <AuthForm mode="login" />
+              <p className="mt-4 text-sm text-fg-muted">
+                {t("account.noAccount")}{" "}
+                <Link href="/signup" className="font-semibold text-primary underline-offset-4 hover:underline">{t("account.signupSubmit")}</Link>
+              </p>
+            </section>
+          )}
 
           <section className="mt-8 rounded-2xl border border-line bg-card p-5 shadow-soft sm:p-7" aria-labelledby="local-title">
             <h2 id="local-title" className="text-sm font-bold uppercase tracking-wide text-fg-faint">

@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpenCheck, CalendarCheck, Flame, Library, Map, Plus, Repeat, Settings, Sun, User, Users, Info, X,
+  BookOpenCheck, CalendarCheck, Cloud, CloudOff, Flame, Library, Map, Plus, Repeat, Settings, Sun, User, Users, Info, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,6 +15,7 @@ import { Progress, Skeleton } from "@/components/ui/misc";
 import { Celebrations } from "./celebrations";
 import { useHydrated, useZina } from "@/lib/store";
 import { ensureQuests, floorProgress, XP_PER_FLOOR } from "@/lib/game";
+import { startCloudSync, useAuth } from "@/lib/cloud-sync";
 import { SUBJECT_META } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
 
@@ -70,8 +71,9 @@ function Streak() {
 function GuestBanner() {
   const t = useTranslations("common");
   const [hidden, setHidden] = useState(true);
+  const authStatus = useAuth((s) => s.status);
   useEffect(() => setHidden(sessionStorage.getItem("zina-guest-ok") === "1"), []);
-  if (hidden) return null;
+  if (hidden || authStatus === "signed_in" || authStatus === "loading") return null;
   return (
     <div className="flex items-center gap-2 border-b border-line bg-info-soft px-4 py-2 text-xs text-fg md:text-sm">
       <Info className="size-4 shrink-0 text-info" />
@@ -129,7 +131,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const hydrated = useHydrated();
   useEffect(() => {
-    if (hydrated) ensureQuests();
+    if (!hydrated) return;
+    ensureQuests();
+    startCloudSync();
   }, [hydrated]);
 
   return (
@@ -167,6 +171,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Logo className="[&_span:last-child]:text-lg" />
           </Link>
           <div className="flex-1" />
+          {hydrated && <CloudBadge />}
           {hydrated && <Streak />}
           {hydrated && (
             <span className="hidden items-center gap-1 rounded-xl bg-bg-soft px-2.5 py-1.5 text-sm font-bold tabular-nums md:inline-flex">
@@ -199,6 +204,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
       <Celebrations />
     </div>
+  );
+}
+
+function CloudBadge() {
+  const t = useTranslations("common");
+  const auth = useAuth();
+  if (auth.status !== "signed_in") return null;
+  return (
+    <Link href="/app/settings" title={t(`cloud.${auth.sync}`)} className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-fg-muted hover:bg-bg-soft">
+      {auth.sync === "error" ? <CloudOff className="size-4 text-error" /> : <Cloud className={cn("size-4", auth.sync === "syncing" ? "animate-pulse text-primary" : "text-primary")} />}
+      <span className="hidden max-w-36 truncate lg:inline">{auth.email}</span>
+    </Link>
   );
 }
 

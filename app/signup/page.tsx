@@ -15,6 +15,8 @@ import { Skeleton } from "@/components/ui/misc";
 import type { Locale } from "@/i18n/config";
 import { useHydrated, useZina } from "@/lib/store";
 import type { Profile } from "@/lib/types";
+import { AuthForm } from "@/components/auth/auth-form";
+import { supabaseConfigured } from "@/lib/supabase";
 
 export default function SignupPage() {
   const t = useTranslations("auth");
@@ -62,6 +64,15 @@ export default function SignupPage() {
               <p className="mt-0.5 text-fg-muted">{t("guest.body")}</p>
             </div>
           </div>
+
+          {supabaseConfigured() && (
+            <section className="mt-8 rounded-2xl border border-primary/30 bg-card p-5 shadow-soft sm:p-8">
+              <h2 className="text-lg font-bold">{t("account.signupTitle")}</h2>
+              <p className="mb-5 mt-1 text-sm text-fg-muted">{t("account.signupSub")}</p>
+              <AuthForm mode="signup" name={name.trim() || undefined} />
+            </section>
+          )}
+          {supabaseConfigured() && <p className="mt-8 text-center text-sm font-semibold text-fg-faint">{t("account.orGuest")}</p>}
 
           {!hydrated ? (
             <div className="mt-8 space-y-4">

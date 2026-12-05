@@ -1,5 +1,7 @@
 "use client";
 
+import { AccountCard } from "@/components/auth/account-card";
+
 import {
   AlertTriangle,
   Check,
@@ -209,6 +211,7 @@ export default function SettingsPage() {
       <p className="mt-2 text-fg-muted">{t("sub")}</p>
 
       <div className="mt-8 space-y-5">
+        <AccountCard />
         <Section id="s-profile" title={t("profile.title")} sub={t("profile.sub")}>
           <p className="mb-2 text-sm font-semibold">{t("profile.name")}</p>
           <NameField />
