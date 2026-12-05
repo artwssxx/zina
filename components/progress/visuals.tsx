@@ -16,7 +16,7 @@ export function tintVars(subject: Subject | string): React.CSSProperties {
 }
 
 export const TINT_BG = "bg-[var(--tint)] dark:bg-[var(--tint-dark)]";
-export const TINT_INK = "text-[var(--ink)] dark:text-[color-mix(in_srgb,var(--ink)_45%,white)]";
+export const TINT_INK = "text-[color:var(--ink)] dark:text-[color:color-mix(in_srgb,var(--ink)_45%,white)]";
 
 export function SubjectIcon({ subject, className, size = "md" }: { subject: Subject | string; className?: string; size?: "sm" | "md" | "lg" }) {
   const meta = SUBJECT_META[subject as Subject] ?? SUBJECT_META.other;
@@ -67,7 +67,7 @@ export function FloorStairs({
               className={cn(
                 "relative w-full overflow-hidden rounded-t-lg rounded-b-sm animate-step-in",
                 done && "bg-accent",
-                current && "bg-accent-soft ring-2 ring-accent animate-glow",
+                current && "bg-accent-soft outline-2 outline-accent animate-glow",
                 !done && !current && "border border-dashed border-line-strong bg-bg-soft",
               )}
               style={{ height: h, animationDelay: `${i * 70}ms`, opacity: done ? 0.55 + (i / count) * 0.45 : 1 }}

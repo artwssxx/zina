@@ -154,7 +154,7 @@ export function HintLadder({
             >
               {gateThink ? (
                 <>
-                  <Timer /> {t("thinkTimer", { s: left })}
+                  <Timer /> {t("thinkShort", { s: left })}
                 </>
               ) : gateExplain ? (
                 <>
@@ -165,6 +165,7 @@ export function HintLadder({
               )}
             </Button>
           )}
+          {gateThink && <p className="text-center text-xs text-fg-muted">{t("thinkTimer", { s: left })}</p>}
           {gateThink && (
             <div className="h-1 overflow-hidden rounded-full bg-bg-sunk">
               <div className="h-full bg-primary/50 transition-[width] duration-1000 ease-linear" style={{ width: `${((THINK_SECONDS - left) / THINK_SECONDS) * 100}%` }} />

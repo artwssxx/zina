@@ -248,7 +248,8 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
             clearInterval(poll);
           }
         }, 300);
-        pending.finally(() => clearInterval(poll));
+        const stop = () => clearInterval(poll);
+        pending.then(stop, stop);
       }
       const r = await pending;
       setLastRun(r);

@@ -1,1 +1,116 @@
-{}
+{
+  "title": "Gap map",
+  "subtitle": "Where your staircase is solid and where the steps wobble. Not a grade — a map of where to go next.",
+  "course": "Course",
+  "empty": {
+    "title": "The map is empty for now",
+    "body": "Create a course and solve a few tasks — your strong spots, traps and what's still unclear will show up here.",
+    "cta": "Create a course"
+  },
+  "stats": {
+    "mastered": "Topics climbed",
+    "strength": "Knowledge strength",
+    "due": "Due for review",
+    "traps": "Traps found"
+  },
+  "table": {
+    "title": "Concept staircase",
+    "legend": "Topic steps: 1 — studied, 2 — a task solved, 3 — all tasks solved.",
+    "concept": "Topic",
+    "mastery": "Strength",
+    "box": "Box",
+    "weak": "Weak spot",
+    "traps": "{n, plural, one {# trap} other {# traps}}",
+    "boxN": "Box {n}",
+    "dueNow": "time to review",
+    "notStarted": "not in review yet"
+  },
+  "noConcepts": "This course has no ready topics yet.",
+  "steps": {
+    "0": "Not started",
+    "1": "Studied",
+    "2": "Some tasks solved",
+    "3": "Fully climbed"
+  },
+  "actions": {
+    "review": "Review",
+    "explain": "Explain it to me…",
+    "newbie": "Explain to a newbie"
+  },
+  "muddy": {
+    "title": "Still unclear",
+    "caption": "Your notes on what's still fuzzy. Coming back to them is the shortest way up.",
+    "empty": "Your “still unclear” notes will appear here once you leave them in course topics.",
+    "explain": "Work through it"
+  },
+  "rubric": {
+    "title": "Thinking criteria",
+    "caption": "Average rubric scores (0–2) across all checked answers in this course.",
+    "empty": "The rubric appears after your first thinking tasks: explain, compare, argue…",
+    "weakest": "Weakest",
+    "basedOn": "{n, plural, one {Based on # answer} other {Based on # answers}}",
+    "accuracy": "Accuracy",
+    "reasoning": "Reasoning",
+    "evidence": "Evidence",
+    "own_words": "Own words",
+    "depth": "Depth",
+    "tips": {
+      "accuracy": "Before answering, check the key facts against the material.",
+      "reasoning": "Say the links out loud: “because… so… therefore…”.",
+      "evidence": "Back your point with an example or a quote from the text.",
+      "own_words": "Retell it in your own words — the way you would explain it to a friend, not in textbook phrases.",
+      "depth": "After answering, ask yourself “so what follows from this?” — and add one more step."
+    }
+  },
+  "traps": {
+    "title": "Typical traps",
+    "caption": "Misconceptions you fell into while solving tasks. Knowing your trap is half the battle.",
+    "empty": "No traps yet — or the tasks of this course are still ahead."
+  },
+  "calibration": {
+    "kicker": "Metacognition",
+    "title": "Calibration map",
+    "caption": "Before an answer is checked, you bet on how sure you are. Here you see whether your confidence matches the outcome — whether you know what you know.",
+    "scopeAll": "All courses",
+    "scopeCourse": "This course",
+    "emptyTitle": "No bets yet",
+    "emptyBody": "Before checking an answer, mark how sure you are. Zina compares the bet with the result and shows where you overestimate yourself — and where you know more than you think.",
+    "levels": {
+      "guess": "Guessing",
+      "think": "I think so",
+      "sure": "Sure"
+    },
+    "correct": "Right",
+    "wrong": "Wrong",
+    "sure": "Sure",
+    "unsure": "Unsure",
+    "q": {
+      "sureRight": {
+        "title": "Know it & sure",
+        "body": "Solid steps — you can lean on them."
+      },
+      "sureWrong": {
+        "title": "Danger zone",
+        "body": "Sure, but wrong. The sneakiest gaps — worth double-checking."
+      },
+      "unsureRight": {
+        "title": "Hidden knowledge",
+        "body": "Unsure, but right. Trust yourself a bit more."
+      },
+      "unsureWrong": {
+        "title": "Growth zone",
+        "body": "You honestly doubted — and rightly so. This is where growth starts."
+      }
+    },
+    "score": "Your confidence matched the outcome in {pct}% of bets.",
+    "bets": "{n, plural, one {(# bet)} other {(# bets)}}",
+    "sureAcc": "When you are sure, you are right {pct}% of the time.",
+    "unsureAcc": "When you are unsure — {pct}% of the time.",
+    "verdict": {
+      "few": "Not much data yet — after {n} bets the picture gets sharper.",
+      "danger": "You are often sure where you are wrong. Before answering, ask yourself: “how do I know this?”",
+      "hidden": "You know more than you think. Trust your reasoning more boldly.",
+      "good": "Your confidence is well calibrated: you can feel where you know and where you don't."
+    }
+  }
+}

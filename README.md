@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zina — учись думать, а не запоминать
 
-## Getting Started
+Универсальная платформа самостоятельного обучения (SDG 4). Пользователь загружает **любой** учебный материал —
+историю, литературу, право, экономику, философию, AI-промптинг, языки, математику, естественные науки,
+программирование, — и Zina строит из него **лестницу понятий и задач**, которые заставляют рассуждать,
+связывать, аргументировать и объяснять своими словами. Zina **никогда не выдаёт готовый ответ**: только вопросы,
+намёки и разборы ПОХОЖИХ задач.
 
-First, run the development server:
+Хакатон TRIZology (Mars × Sport Up), Ташкент, 2026.
+
+## Запуск
 
 ```bash
+npm install
+cp .env.example .env.local   # заполните ключи
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Переменные окружения
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Переменная | Зачем |
+|---|---|
+| `GEMINI_API_KEY` | Ключ Google AI Studio (бесплатный tier). Провайдер по умолчанию. |
+| `ANTHROPIC_API_KEY` | Опционально: Claude (Sonnet для генерации, Haiku для проверок). Включается, если нет ключа Gemini или `AI_PROVIDER=anthropic`. |
+| `AI_PROVIDER` | Опционально: `google` / `anthropic` / `gateway` — принудительный выбор провайдера. |
+| `GEMINI_MODEL_SMART`, `GEMINI_MODEL_FAST` | Опционально: свои модели Gemini (по умолчанию `gemini-flash-latest` и `gemini-flash-lite-latest` с цепочкой запасных моделей при 429). |
+| `ZINA_SECRET` | Секрет сервера для шифрования ответов к задачам (AES-256-GCM). |
+| `BLOB_READ_WRITE_TOKEN` | Приватное хранилище Vercel Blob: библиотека, классы, кеш примеров. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Архитектура
 
-## Learn More
+- **Next.js 16 (App Router) + TypeScript + Tailwind v4**, lucide-react, next-intl (ru / uz / en, язык в cookie).
+  Шрифты Onest и JetBrains Mono, KaTeX для формул, Mermaid для схем, Pyodide (CDN) для Python-задач.
+- **AI только на сервере** (`app/api/*`), через Vercel AI SDK: строгий JSON по zod-схемам (structured output),
+  1 повтор при невалидном ответе, цепочка запасных моделей при исчерпании квоты, честные ошибки в UI.
+  - `build/outline` — материал → предмет + 3–6 понятий (объяснение, ключевые идеи со «стеммами», типичные ошибки,
+    вопрос-догадка, спорный тезис, «обратный ответ»).
+  - `build/tasks` — задачи по детерминированному плану типов для предмета (минимум половина — задачи мышления),
+    подсказки 3 уровня × 2 вида, похожая задача с разбором, эталонные пункты рубрики.
+  - `check` — детерминированно для numeric / mcq / order / match, тесты Pyodide для Python, рубрика из 5 критериев
+    (accuracy, reasoning, evidence, own_words, depth) для задач мышления + детерминированная проверка «своими словами»
+    (n-gram overlap с материалом и прошлыми ответами AI).
+  - `explanation` (check_explanation), `hint` (адаптивный выбор вида подсказки + leak_guard), `explain` (8 способов
+    объяснения), `dialog` (новичок / Сократ / дебаты + steelman + вердикт), `prompt-lab`, `judge`, `similar`, `translate`.
+- **Секреты задач никогда не попадают к клиенту в открытом виде**: ответы, рубрика и похожая задача шифруются
+  ключом сервера (AES-256-GCM, AAD = id задачи) и хранятся у клиента как непрозрачный токен; проверяет только сервер.
+- **Local-first («Гостевой режим»)**: прогресс, курсы, попытки, mastery, XP, значки, квесты хранятся в браузере
+  (zustand + localStorage), режим явно помечен в UI. Экспорт/импорт прогресса — в настройках.
+  Общие данные — библиотека и классы — в приватном Vercel Blob через серверные маршруты.
+- Простой rate limit на AI-эндпоинты по id пользователя.
 
-To learn more about Next.js, take a look at the following resources:
+## Методы, которых нет в обычном чат-боте
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Ставка уверенности + карта калибровки** — перед проверкой ученик ставит «угадываю / думаю, да / уверен»;
+   карта 2×2 показывает «опасную зону» (уверен, но ошибся) и «скрытое знание».
+2. **Сначала догадка → «Было / Стало»** — pre-test перед объяснением, в конце — сравнение первой догадки с
+   объяснением своими словами и рефлексия «что изменилось в моём понимании».
+3. **Живой счётчик идей** — ключевые идеи понятия скрыты и «загораются» ступеньками, пока ученик объясняет
+   своими словами (мгновенно по стеммам, затем подтверждение AI). Вставка длинного текста отключена.
+4. **Лестница подсказок** — 3 уровня × 11 видов (сократический вопрос, фокус, декомпозиция, аналогия, контрпример,
+   контраст, чужая перспектива, зеркало ошибки, начало фразы, опора в тексте, похожий пример), адаптивный выбор вида,
+   «пауза на подумать» перед первой подсказкой и обязательное «что я понял своими словами» перед следующей ступенькой.
+5. **Честный выход через затухающий пример** — разбор ПОХОЖЕЙ задачи, где каждый следующий шаг ученик сначала
+   пишет сам, затем сравнивает; потом возврат к своей задаче с чистого листа.
+6. **Steelman перед дебатами** — прежде чем спорить, перескажи позицию оппонента так, чтобы он «подписался» (0–100%).
+7. **Обратный вопрос** — ответ известен, придумай вопрос; оценивается уровень: вспомнить / понять / глубоко.
+8. **Найди в тексте** — в задачах-аргументах ученик отмечает в материале предложения-опоры.
+9. **Объясни новичку** (ребёнок 10 лет / одноклассник / скептик), **Сократ** (только вопросы),
+   **Найди ошибку другого ученика** (ошибка из типичных заблуждений понятия), **Самое мутное** (exit ticket).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Сделано / Roadmap
 
-## Deploy on Vercel
+Сделано: лендинг, загрузка (текст, .txt/.md/.pdf, 6 примеров), построение пути с определением предмета, 18 типов
+задач, рубрика, лестница подсказок, check_explanation, leak_guard, 8 способов объяснения, новичок / Сократ / дебаты /
+промпт-лаборатория, повторение (Leitner), «Сегодня» с квестами и серией, XP и этажи с анимацией, значки, карта
+пробелов с картой калибровки, профиль, библиотека, класс с картой застреваний и opt-in лидербордом, перевод курса,
+pricing, три языка интерфейса, тёмная тема.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Roadmap: аккаунты Supabase (Auth + Postgres с RLS) с синхронизацией local-first данных, вход через Google,
+серверная история попыток для учителя, офлайн-режим.

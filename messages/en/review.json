@@ -1,1 +1,86 @@
-{}
+{
+  "title": "Review",
+  "subtitle": "Leitner flashcards: what you remember comes back less often, what you forgot comes back sooner. Recall first, then check.",
+  "todayKicker": "For today",
+  "dueCount": "{n, plural, one {# topic to review} other {# topics to review}}",
+  "minutes": "≈ {n} min",
+  "fromCourses": "from {n} courses",
+  "start": "Start",
+  "pickManually": "Pick a topic myself",
+  "interleaving": "Topics are mixed — across courses and out of order. This is interleaving: your brain first has to recognise which idea is being asked, and memory gets stronger.",
+  "leave": "Leave",
+  "cardOf": "{n} / {total}",
+  "box": "Box {n}",
+  "boxHint": "Leitner box: the higher it is, the less often the topic comes back",
+  "front": {
+    "kicker": "Recall without hints",
+    "question": "What is the key idea of “{title}”? What matters most about it?",
+    "hidden": "{n, plural, one {# idea hidden} other {# ideas hidden}}",
+    "label": "Your answer from memory",
+    "placeholder": "A couple of sentences in your own words — what do you remember…",
+    "why": "Trying to recall — even unsuccessfully — strengthens memory more than rereading. Ctrl+Enter flips the card.",
+    "flip": "Flip the card",
+    "blank": "I can't recall"
+  },
+  "back": {
+    "yourRecall": "You recalled",
+    "noRecall": "It didn't come back today — that happens. Read the key ideas carefully: next time will be easier.",
+    "keyPoints": "Key ideas",
+    "matchNote": "Your answer seems to touch {n} of {total}. This is only a word-match hint — you do the grading.",
+    "words": "Word cards",
+    "wordsHint": "Pairs from tasks you have already solved. Tap a card to test yourself."
+  },
+  "grade": {
+    "title": "How well did you recall it?",
+    "honest": "Be honest: that way the topic comes back exactly when you need it.",
+    "yes": "Remembered",
+    "partly": "Partly",
+    "no": "Didn't",
+    "effect": "“Remembered” moves the topic one box up and gives +10 XP. “Partly” and “Didn't” send it back to box 1 — we'll review it tomorrow."
+  },
+  "result": {
+    "up": "Box {from} → {to}",
+    "reset": "Back to box 1",
+    "next": "Next review: {when}",
+    "practice": "That was practice",
+    "practiceNote": "The schedule doesn't change and no XP is given — just a warm-up for your memory."
+  },
+  "next": "Next",
+  "finish": "Finish",
+  "summary": {
+    "title": "Review complete",
+    "body": "{n, plural, one {You went through # card} other {You went through # cards}}",
+    "climbed": "{n, plural, one {# topic climbed higher} other {# topics climbed higher}}",
+    "practice": "Practice",
+    "nextDue": "Next review: {when}",
+    "tip": "What didn't come back returns tomorrow. Open the gap map to work through those topics.",
+    "again": "Again"
+  },
+  "empty": {
+    "title": "All caught up for today",
+    "titleNone": "Nothing to review yet",
+    "body": "Next review: {when}. Memory grows stronger when you have had time to forget a little.",
+    "noneScheduled": "Review shows up once you solve the first tasks in a course.",
+    "practice": "Practice anyway",
+    "practiceNote": "Practice doesn't change the schedule and gives no XP."
+  },
+  "practice": {
+    "title": "Practice",
+    "body": "Pick any topic or take a random mix. The schedule stays the same.",
+    "mix": "Mix of {n}",
+    "close": "Close",
+    "none": "No ready topics in your courses yet.",
+    "dueChip": "due",
+    "banner": "Practice mode: schedule and XP stay unchanged."
+  },
+  "boxes": {
+    "title": "Your boxes",
+    "caption": "Each topic lives in one of four boxes. Remember it and it climbs higher and comes back less often.",
+    "every": "{n, plural, =1 {every day} other {every # days}}"
+  },
+  "noCourses": {
+    "title": "Nothing to review yet",
+    "body": "Create a course and solve the first tasks — Zina will work out when it's time to review.",
+    "cta": "Create a course"
+  }
+}

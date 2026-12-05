@@ -1,1 +1,270 @@
-{}
+{
+  "backToCourse": "Kursga qaytish",
+  "modesLabel": "Fikrlash rejimlari",
+  "startOver": "Qaytadan boshlash",
+  "notFound": {
+    "title": "Tushuncha topilmadi",
+    "body": "Ehtimol, u boshqa brauzerda yaratilgan yoki o'chirilgan. Kurslaring shu brauzerda saqlanadi.",
+    "action": "Bosh sahifaga"
+  },
+  "badKind": {
+    "title": "Bunday rejim yo'q",
+    "body": "Yuqoridagi to'rtta fikrlash rejimidan birini tanla."
+  },
+  "modes": {
+    "newbie": {
+      "name": "Yangi boshlovchiga tushuntir",
+      "line": "Sen o'rgatasan, Zina esa sarosimadagi o'quvchini o'ynaydi. U tushunsa, demak, sen mavzuni chindan tushungansan."
+    },
+    "socratic": {
+      "name": "Sokratcha suhbat",
+      "line": "Zina faqat savol beradi. Xulosaga o'z mulohazalaring orqali kelasan."
+    },
+    "debate": {
+      "name": "Bahs",
+      "line": "Zina bir pozitsiyani himoya qiladi. Avval uni tushun, keyin bahslash. G'alaba emas, argumentlar sifati muhim."
+    },
+    "prompt_lab": {
+      "name": "Prompt laboratoriyasi",
+      "line": "Haqiqiy AI'dan o'z prompting bilan aniq natija ol. Uni charxlash uchun uchta urinish bor."
+    }
+  },
+  "chat": {
+    "zina": "Zina",
+    "you": "Sen",
+    "typing": "Zina o'ylayapti…",
+    "send": "Yuborish",
+    "hint": "Enter — yuborish · Shift+Enter — yangi qator",
+    "conclusion": "Sening xulosang"
+  },
+  "ideas": {
+    "title": "Tushuntirilgan g'oyalar",
+    "titleSocratic": "Sen yetib kelgan g'oyalar",
+    "count": "{n} / {total}",
+    "idea": "{n}-g'oya",
+    "locked": "{n}-g'oya — hali tushuntirilmagan",
+    "lockedSocratic": "{n}-g'oya — hali topilmagan",
+    "show": "Ko'rsatish",
+    "hint": "Aniq tushuntirilgan har bir g'oya bitta zinani yoritadi.",
+    "hintSocratic": "G'oyaga o'zing yetib kelganingda zina yonadi.",
+    "all": "Barcha g'oyalar tushuntirildi. Ajoyib tushuntirish!",
+    "allSocratic": "Barcha asosiy g'oyalarga o'zing yetib kelding."
+  },
+  "newbie": {
+    "pickTitle": "Kimga tushuntirasan?",
+    "pickBody": "Zina sarosimadagi o'quvchini o'ynaydi. U hech narsani tushuntirmaydi — bu sening vazifang. Tushunarli bo'lgan har bir g'oya bitta zinani yoritadi.",
+    "difficulty": "Qiyinlik",
+    "levels": {
+      "kid": {
+        "name": "Bola, 10 yosh",
+        "desc": "Oddiy so'zlar va ko'p «nega?». Har qanday atama u uchun devor.",
+        "need": "Oddiy so'zlar va hayotiy misol kerak bo'ladi",
+        "placeholder": "Oddiy so'zlar bilan, 10 yoshli bolaga tushuntirgandek yoz…",
+        "role": "Zina — qiziquvchan 10 yoshli bola. Atamalarsiz gapir yoki har birini tushuntir."
+      },
+      "classmate": {
+        "name": "Sinfdosh",
+        "desc": "Darsni qoldirgan. Asoslarni biladi, lekin g'oyalar orasidagi bog'lanish va misollar kerak.",
+        "need": "G'oyalar orasidagi bog'lanish va misollar kerak bo'ladi",
+        "placeholder": "Darsni qoldirgan sinfdoshingga tushuntir…",
+        "role": "Zina — darsni qoldirgan sinfdosh. G'oyalar bir-biri bilan qanday bog'langanini ko'rsat."
+      },
+      "skeptic": {
+        "name": "Skeptik (bahslashadi)",
+        "desc": "Har bir fikrga shubha qiladi, dalil va qarshi misollar so'raydi.",
+        "need": "Argumentlar va dalillar kerak bo'ladi",
+        "placeholder": "Skeptikni ishontir: fikr, sabab, dalil…",
+        "role": "Zina — xushmuomala skeptik. Har bir fikrga sabab va dalil kerak."
+      }
+    },
+    "statusPassed": "Tushundi",
+    "statusProgress": "Jarayonda",
+    "statusTried": "Urinib ko'rilgan",
+    "start": "Boshlash",
+    "continue": "Davom etish",
+    "howItWorks": "Senda {n} ta tushuntirish bor. Zina xatoni to'g'rilamaydi va javobni aytmaydi — faqat hali tushunarsiz narsalar haqida so'raydi.",
+    "changeLevel": "Tinglovchini almashtirish",
+    "roleTitle": "Rol:",
+    "turn": "Tushuntirish {n} / {total}",
+    "lastTurn": "Oxirgi tushuntirish — hammasini jamla",
+    "passedTitle": "Yangi boshlovchi tushundi!",
+    "failedTitle": "Oz qoldi! U hali biroz chalkashib turibdi",
+    "ideasSummary": "Tushuntirilgan g'oyalar: {n} / {total}",
+    "whyLabel": "Nega",
+    "masteryBonus": "Bu tushuncha bo'yicha o'zlashtirish bonusi ochildi",
+    "repeat": "Bu tushuncha uchun bu darajadan allaqachon o'tgansan, shuning uchun XP ikki marta hisoblanmaydi. Qiyinroq tinglovchini sinab ko'rasanmi?",
+    "failedNext": "Hali yopiq zinalarga qara — aynan o'sha yerga misol yoki «chunki» qo'shish kerak.",
+    "tryAgain": "Yana urinib ko'rish",
+    "tryAnother": "Boshqa daraja"
+  },
+  "socratic": {
+    "rule": "Zina hech narsani ta'kidlamaydi — faqat so'raydi",
+    "introTitle": "Savollar orqali o'zing o'ylab top",
+    "introBody": "Zina hech narsa aytib bermaydi. U 5–7 ta savol beradi: ular seni hozirgi fikringdan asosiy g'oyalarga olib boradi. Oxirida xulosani o'zing shakllantirasan.",
+    "introPoint1": "Halol javob ber, hatto «ishonchim komil emas» bo'lsa ham",
+    "introPoint2": "Nega shunday o'ylashingni ayt — fikrlash aynan shu yerda",
+    "introPoint3": "Oxirida — o'z so'zlaring bilan o'z xulosang",
+    "start": "Suhbatni boshlash",
+    "progress": "Qadam {n} / {total}",
+    "progressDone": "Suhbat tugadi",
+    "progressConclude": "Oxirgi qadam — sening xulosang",
+    "progressLabel": "Suhbat jarayoni",
+    "conclusionDot": "Xulosa",
+    "placeholder": "Javobing — va nega shunday deb o'ylaysan…",
+    "readyToConclude": "Xulosa qilishga tayyorman",
+    "notYet": "Savollarga qaytish",
+    "concludeTitle": "Xulosani o'zing shakllantir",
+    "concludeHint": "2–4 gapda: endi nima deb o'ylaysan va nega?",
+    "concludePlaceholder": "Demak, men shunday xulosaga keldim:…",
+    "concludeSend": "Xulosani yuborish",
+    "feedbackTitle": "Zina sening xulosang haqida",
+    "doneTitle": "Xulosaga o'zing yetib kelding",
+    "doneBody": "{n} ta javob — har bir qadam sening o'z mulohazang edi.",
+    "again": "Yangi suhbat",
+    "nextDebate": "Endi bahsni sinab ko'r",
+    "whyTitle": "Nega faqat savollar?",
+    "whyBody": "O'zing o'ylab topgan narsa eshitganingdan ancha uzoq esda qoladi. Savollar mulohazalar zanjirini o'zing qurishga majbur qiladi."
+  },
+  "debate": {
+    "positionLabel": "Zinaning pozitsiyasi",
+    "positionLabelTopic": "Zina mavzuning asosiy g'oyasini himoya qiladi",
+    "positionNote": "Zina uni jiddiy himoya qiladi. Sening maqsading — g'alaba qozonish emas, yaxshi asoslash.",
+    "howTitle": "Bahs qanday o'tadi",
+    "stages": {
+      "position": "Pozitsiya",
+      "steelman": "Po'lat odam",
+      "rounds": "3 raund",
+      "verdict": "Baho"
+    },
+    "stageHints": {
+      "position": "Zina o'z fikrini aytadi va bahsni argument bilan ochadi.",
+      "steelman": "Sen uning fikrini shunday qayta aytasanki, u ostiga imzo chekardi.",
+      "rounds": "Uchta yurish: fikr, sabab, dalil.",
+      "verdict": "Argumentlaring sifati tahlili."
+    },
+    "notVictory": "Bu yerda hech kim g'olib bo'lmaydi. G'alaba emas, argumentlar sifati muhim.",
+    "accept": "Chaqiruvni qabul qilish",
+    "openingTyping": "Zina argument tayyorlayapti…",
+    "steelmanStep": "Bahsdan oldin",
+    "steelmanTitle": "«Po'lat odam»: Zinaning fikrini eng kuchli shaklda bayon qil",
+    "steelmanBody": "Zinaning pozitsiyasini o'z so'zlaring bilan shunchalik kuchli va adolatli qayta aytki, u ostiga imzo chekadigan bo'lsin.",
+    "steelmanWhy": "Nega: tushunmagan narsang bilan bahslasha olmaysan. Aks holda haqiqiy g'oya bilan emas, qo'rqinchoq bilan bahslashasan.",
+    "steelmanLabel": "Zinaning fikri sening so'zlaring bilan",
+    "steelmanPlaceholder": "Zina shunday hisoblaydi:… chunki… va uning eng kuchli argumenti —…",
+    "steelmanCheck": "Zina imzo chekarmidi?",
+    "steelmanRecheck": "Qayta tekshirish",
+    "attempt": "Urinish {n} / {total}",
+    "measuring": "Zina sening bayoningni o'qiyapti…",
+    "gaugeLabel": "Zina bunga imzo chekarmidi?",
+    "gaugeFair": "adolatli",
+    "gaugeSr": "Zina {n}% imzo chekardi",
+    "fair": "Adolatli! Zina imzo chekardi — sen uning fikrini tushunding.",
+    "notFair": "Hali emas — Zina bunga to'liq imzo chekmasdi.",
+    "missing": "Nima zaiflashgan yoki tushib qolgan",
+    "tryN": "{n}-urinish: {v}%",
+    "canContinue": "Davom etsang bo'ladi, lekin nima yetishmaganini yodda tut.",
+    "toDebate": "Bahsga o'tish",
+    "steelmanShort": "Po'lat odam:",
+    "steelmanSummary": "Zina {n}% imzo chekardi.",
+    "round": "Raund {n} / {total}",
+    "roundHint": "Fikr → chunki → materialdan dalil",
+    "placeholder": "Argumenting: Zinaning daliliga javob ber, keyin o'zingnikini keltir…",
+    "roundsDone": "Uchta raund tugadi",
+    "roundsDoneBody": "Endi kim yutganiga emas, qanchalik yaxshi asoslaganingga qaraymiz.",
+    "getVerdict": "Bahoni ko'rish",
+    "weighing": "Zina argumentlarni tarozida tortyapti…",
+    "verdictTitle": "Baho: g'alaba emas, argumentlar sifati",
+    "verdictNote": "G'olib yo'q. Zina qanday mulohaza yuritganingga qaradi.",
+    "criteria": {
+      "reasoning": "Mantiq",
+      "evidence": "Dalillar",
+      "responsiveness": "Javob qaytarish"
+    },
+    "criteriaHint": {
+      "reasoning": "Mulohazang qadamlari bir-biriga bog'langanmi?",
+      "evidence": "Materialga tayandingmi?",
+      "responsiveness": "Zinaning haqiqiy dalillariga javob berdingmi?"
+    },
+    "xpHint": "Mantiq 2/2 bo'lsa, +{n} XP beriladi. Keyingi safar har bir fikrni «chunki» bilan bog'la.",
+    "strongest": "Eng kuchli argumenting",
+    "weakest": "Eng zaif joy",
+    "deeper": "Chuqurroq o'ylash uchun bitta savol",
+    "again": "Yangi bahs",
+    "nextNewbie": "Yangi boshlovchiga tushuntir"
+  },
+  "lab": {
+    "sandbox": "Haqiqiy AI bilan mashq maydoni",
+    "goalTitle": "Kerakli natija",
+    "fromCourse": "Kursingdan",
+    "changeGoal": "Maqsadni almashtirish",
+    "criteria": "Muvaffaqiyat mezonlari",
+    "pickTitle": "Maqsadni tanla",
+    "pickBody": "Bu natijani haqiqiy AI'dan olishing kerak. Zina AI javobini emas, sening promptingni baholaydi.",
+    "presets": {
+      "checklist": {
+        "name": "Chek-list",
+        "goal": "«{topic}» mavzusi bo'yicha imtihonga tayyorlanish uchun 5 bandli chek-list olish",
+        "c1": "Aynan 5 ta band",
+        "c2": "Har bir band — aniq harakat",
+        "c3": "Barcha bandlar «{topic}» haqida"
+      },
+      "kid": {
+        "name": "12 yoshli uchun",
+        "goal": "«{topic}» mavzusi bo'yicha 12 yoshli bola uchun 80 so'zdan qisqa tushuntirish olish",
+        "c1": "80 so'zdan kam",
+        "c2": "Tushuntirilmagan atamalar yo'q",
+        "c3": "Bitta hayotiy misol"
+      },
+      "table": {
+        "name": "Taqqoslash jadvali",
+        "goal": "«{topic}» mavzusidagi ikki g'oyani taqqoslovchi jadval olish",
+        "c1": "Javob — jadval",
+        "c2": "Kamida 3 ta taqqoslash mezoni",
+        "c3": "Ikkala g'oya ham «{topic}» mavzusidan"
+      }
+    },
+    "promptLabel": "Sening prompting",
+    "improveLabel": "Promptni yaxshila",
+    "improveHint": "Pastda oldingi prompting. Yaxshilash uchun savol nimaga ishora qilsa, o'shani o'zgartir.",
+    "attempt": "Urinish {n} / {total}",
+    "attemptShort": "{n}-urinish",
+    "placeholder": "AI uchun prompt yoz. Aniq nima kerak? Kim uchun? Qanday formatda? Nimadan qochish kerak?",
+    "run": "Promptni ishga tushirish",
+    "runHint": "Ctrl+Enter — ishga tushirish",
+    "finish": "Yakunlash",
+    "running": "AI javob beryapti, Zina promptingni baholayapti…",
+    "yourPrompt": "Sening prompting",
+    "output": "Haqiqiy AI javobi",
+    "rubricTitle": "Prompt bahosi",
+    "rubric": {
+      "goal": "Maqsad",
+      "context": "Kontekst",
+      "format": "Format",
+      "constraints": "Cheklovlar",
+      "examples": "Misollar"
+    },
+    "rubricHint": {
+      "goal": "aniq nima olmoqchi ekaning",
+      "context": "kim uchun va nima allaqachon ma'lum",
+      "format": "javob shakli: ro'yxat, jadval, hajm",
+      "constraints": "uzunlik, ohang, nimadan qochish kerak",
+      "examples": "namuna yoki uslub misoli"
+    },
+    "improved": "Oldingisidan yaxshiroq",
+    "reached": "Maqsadga erishildi",
+    "notReached": "Maqsadga hali erishilmadi",
+    "strongest": "Eng kuchli qismi",
+    "improveQuestion": "Yaxshilash uchun savol",
+    "scoreLine": "Urinishlar bo'yicha baho",
+    "scoreAxis": "Urinish",
+    "scorePoint": "{n}-urinish: 10 dan {v}",
+    "scoreEmpty": "Hali urinishlar yo'q",
+    "checklistTitle": "Kuchli promptda nima bor",
+    "noAnswers": "Zina promptni sen uchun yozmaydi — uni o'zing yaxshilashingga yordam beradigan bitta savol beradi.",
+    "doneTitle": "Laboratoriya yakunlandi",
+    "doneBody": "Eng yaxshi prompt: {best}/10, {n} ta urinishda.",
+    "bestHigh": "10 dan 9+ — bu prompt-muhandis darajasi.",
+    "bestLow": "Har bir urinish tayyor shablondan ko'ra ko'proq o'rgatadi. Yangi maqsad bilan qayt.",
+    "again": "Yangi laboratoriya"
+  }
+}

@@ -184,9 +184,38 @@ const GenTaskSchema = z.object({
 });
 type GenTask = z.infer<typeof GenTaskSchema>;
 
-const ConceptTasksSchema = z.object({
-  tasks: z.array(GenTaskSchema.extend({ type: z.enum(["short", "numeric", "mcq", "order", "match", "code", "open", "why_chain", "argument", "compare", "source_analysis", "what_if", "find_error", "explain_levels", "concept_map", "predict", "debate", "prompt_lab"]) })),
-});
+const TYPE_ENUM = z.enum(["short", "numeric", "mcq", "order", "match", "code", "open", "why_chain", "argument", "compare", "source_analysis", "what_if", "find_error", "explain_levels", "concept_map", "predict", "debate", "prompt_lab"]);
+
+/** Only the fields a type needs — keeps the JSON schema small (Gemini limits schema complexity). */
+const TYPE_FIELDS: Record<TaskType, (keyof GenTask)[]> = {
+  short: ["accepted_answers"],
+  numeric: ["numeric_value", "tolerance", "unit"],
+  mcq: ["options", "correct_indices", "multiple"],
+  order: ["sequence"],
+  match: ["pairs"],
+  code: ["function_name", "starter_code", "tests", "reference_solution"],
+  open: [],
+  why_chain: ["start_event", "chain_length", "reference_chain"],
+  argument: ["question"],
+  compare: ["item_a", "item_b"],
+  source_analysis: ["source_fragment", "source_attribution"],
+  what_if: ["scenario"],
+  find_error: ["flawed_answer", "misconception_index", "error_explanation"],
+  explain_levels: ["term"],
+  concept_map: ["nodes", "edges"],
+  predict: ["setup", "question", "reveal", "expected"],
+  debate: ["topic", "ai_position", "opening_argument"],
+  prompt_lab: ["goal", "success_criteria"],
+};
+
+function tasksSchemaFor(types: TaskType[]) {
+  const keys = new Set<string>(["prompt", "hints", "similar_task", "reference_points"]);
+  for (const t of types) for (const k of TYPE_FIELDS[t]) keys.add(k as string);
+  const mask = Object.fromEntries([...keys].map((k) => [k, true])) as Record<string, true>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const picked = (GenTaskSchema as any).pick(mask) as typeof GenTaskSchema;
+  return z.object({ tasks: z.array(picked.extend({ type: TYPE_ENUM })) });
+}
 
 export interface TaskSecrets {
   type: TaskType;
@@ -218,7 +247,7 @@ export async function buildConceptTasks(input: {
     tier: "smart",
     locale: input.locale,
     name: "concept_tasks",
-    schema: ConceptTasksSchema,
+    schema: tasksSchemaFor(types),
     maxOutputTokens: 7000,
     prompt: `Course: "${input.courseTitle}" (subject: ${input.subject}).
 Concept: "${concept.title}"

@@ -96,11 +96,14 @@ export function IdeaMeter({
   points,
   covered,
   tone = "newbie",
+  variant = "panel",
   className,
 }: {
   points: KeyPoint[];
   covered: number[];
   tone?: "newbie" | "socratic";
+  /** compact = expandable strip (mobile); panel = full side panel (desktop) */
+  variant?: "compact" | "panel";
   className?: string;
 }) {
   const t = useTranslations("dialog.ideas");
@@ -110,14 +113,13 @@ export function IdeaMeter({
   const title = t(tone === "socratic" ? "titleSocratic" : "title");
   const all = n === points.length;
 
-  return (
-    <>
-      {/* mobile / tablet: compact, expandable */}
-      <details className={cn("group rounded-2xl border border-line bg-card px-4 py-3 shadow-soft lg:hidden", className)}>
+  if (variant === "compact")
+    return (
+      <details className={cn("group rounded-2xl border border-line bg-card px-4 py-2 shadow-soft", className)}>
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
           <IdeaStairs total={points.length} covered={set} size="sm" />
           <span className="min-w-0 flex-1">
-            <span className="block text-xs font-bold uppercase tracking-wide text-fg-faint">{title}</span>
+            <span className="block text-[11px] font-bold uppercase tracking-wide text-fg-faint">{title}</span>
             <span className="text-sm font-bold tabular-nums" aria-live="polite">
               {t("count", { n, total: points.length })}
             </span>
@@ -125,33 +127,30 @@ export function IdeaMeter({
           <span className="text-xs font-semibold text-primary">{t("show")}</span>
           <ChevronDown className="size-4 text-fg-muted transition-transform group-open:rotate-180" />
         </summary>
-        <div className="mt-3 pb-1">
+        <div className="mt-2 pb-2">
           <IdeaList points={points} covered={set} tone={tone} />
         </div>
       </details>
+    );
 
-      {/* desktop: side panel */}
-      <section
-        className={cn("hidden rounded-2xl border border-line bg-card p-5 shadow-soft lg:block", className)}
-        aria-label={title}
-      >
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{title}</p>
-            <p className="mt-1 text-3xl font-extrabold tabular-nums" aria-live="polite">
-              {n}
-              <span className="text-lg text-fg-faint">/{points.length}</span>
-            </p>
-          </div>
-          <IdeaStairs total={points.length} covered={set} />
+  return (
+    <section className={cn("rounded-2xl border border-line bg-card p-5 shadow-soft", className)} aria-label={title}>
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{title}</p>
+          <p className="mt-1 text-3xl font-extrabold tabular-nums" aria-live="polite">
+            {n}
+            <span className="text-lg text-fg-faint">/{points.length}</span>
+          </p>
         </div>
-        <p className={cn("mt-2 text-sm", all ? "font-semibold text-primary" : "text-fg-muted")}>
-          {all ? t(tone === "socratic" ? "allSocratic" : "all") : t(tone === "socratic" ? "hintSocratic" : "hint")}
-        </p>
-        <div className="mt-4">
-          <IdeaList points={points} covered={set} tone={tone} />
-        </div>
-      </section>
-    </>
+        <IdeaStairs total={points.length} covered={set} />
+      </div>
+      <p className={cn("mt-2 text-sm", all ? "font-semibold text-primary" : "text-fg-muted")}>
+        {all ? t(tone === "socratic" ? "allSocratic" : "all") : t(tone === "socratic" ? "hintSocratic" : "hint")}
+      </p>
+      <div className="mt-4">
+        <IdeaList points={points} covered={set} tone={tone} />
+      </div>
+    </section>
   );
 }

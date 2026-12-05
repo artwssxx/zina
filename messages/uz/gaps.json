@@ -1,1 +1,116 @@
-{}
+{
+  "title": "Bo'shliqlar xaritasi",
+  "subtitle": "Zinapoyaning qayeri mustahkam, qayerda pog'onalar chayqalmoqda. Bu baho emas — keyin qayerga borishni ko'rsatuvchi xarita.",
+  "course": "Kurs",
+  "empty": {
+    "title": "Xarita hozircha bo'sh",
+    "body": "Kurs yarat va bir nechta topshiriq yech — bu yerda kuchli tomonlaring, tuzoqlar va hali tushunarsiz narsalar paydo bo'ladi.",
+    "cta": "Kurs yaratish"
+  },
+  "stats": {
+    "mastered": "O'tilgan mavzular",
+    "strength": "Bilim mustahkamligi",
+    "due": "Takrorlash uchun",
+    "traps": "Topilgan tuzoqlar"
+  },
+  "table": {
+    "title": "Tushunchalar zinapoyasi",
+    "legend": "Mavzu pog'onalari: 1 — o'rganildi, 2 — topshiriq yechildi, 3 — barcha topshiriqlar yechildi.",
+    "concept": "Mavzu",
+    "mastery": "Mustahkamlik",
+    "box": "Quti",
+    "weak": "Zaif joy",
+    "traps": "{n} ta tuzoq",
+    "boxN": "{n}-quti",
+    "dueNow": "takrorlash vaqti",
+    "notStarted": "hali takrorlashda emas"
+  },
+  "noConcepts": "Bu kursda hali tayyor mavzular yo'q.",
+  "steps": {
+    "0": "Hali boshlanmagan",
+    "1": "O'rganildi",
+    "2": "Yechilgan topshiriqlar bor",
+    "3": "To'liq o'tildi"
+  },
+  "actions": {
+    "review": "Takrorlash",
+    "explain": "Menga tushuntir…",
+    "newbie": "Yangi boshlovchiga tushuntir"
+  },
+  "muddy": {
+    "title": "Hali tushunarsiz",
+    "caption": "Noaniq qolgan narsalar haqidagi qaydlaring. Ularga qaytish — yuqoriga eng qisqa yo'l.",
+    "empty": "Kurs mavzularida «hali tushunarsiz» qaydlarini qoldirsang, ular shu yerda paydo bo'ladi.",
+    "explain": "Tahlil qilish"
+  },
+  "rubric": {
+    "title": "Fikrlash mezonlari",
+    "caption": "Ushbu kursdagi barcha tekshirilgan javoblar bo'yicha o'rtacha rubrika baholari (0–2).",
+    "empty": "Rubrika birinchi fikrlash topshiriqlaridan keyin paydo bo'ladi: tushuntirish, taqqoslash, dalillash…",
+    "weakest": "Eng zaif",
+    "basedOn": "{n} ta javob asosida",
+    "accuracy": "Aniqlik",
+    "reasoning": "Mantiq",
+    "evidence": "Tayanch",
+    "own_words": "O'z so'zlari",
+    "depth": "Chuqurlik",
+    "tips": {
+      "accuracy": "Javob berishdan oldin asosiy faktlarni material bilan solishtir.",
+      "reasoning": "Bog'lanishlarni ayt: «chunki… demak… shuning uchun…».",
+      "evidence": "Fikringni matndan misol yoki iqtibos bilan mustahkamla.",
+      "own_words": "Darslik iboralari bilan emas, do'stingga tushuntirgandek o'z so'zlaring bilan ayt.",
+      "depth": "Javobdan keyin o'zingdan so'ra: «bundan nima kelib chiqadi?» — va yana bir qadam yoz."
+    }
+  },
+  "traps": {
+    "title": "Odatiy tuzoqlar",
+    "caption": "Topshiriqlarda tushib qolgan xato g'oyalaring. O'z tuzog'ingni bilish — g'alabaning yarmi.",
+    "empty": "Hozircha birorta tuzoq yo'q — yoki bu kurs topshiriqlari hali oldinda."
+  },
+  "calibration": {
+    "kicker": "Metabilish",
+    "title": "Ishonch xaritasi",
+    "caption": "Javobni tekshirishdan oldin qanchalik ishonching borligiga tikasan. Bu yerda ishonching natija bilan mos kelishini ko'rasan: bilganingni bilasanmi.",
+    "scopeAll": "Barcha kurslar",
+    "scopeCourse": "Shu kurs",
+    "emptyTitle": "Hozircha tikishlar yo'q",
+    "emptyBody": "Javobni tekshirishdan oldin qanchalik ishonching borligini belgila. Zina tikishni natija bilan solishtiradi va qayerda o'zingni ortiqcha baholashingni, qayerda o'ylaganingdan ko'proq bilishingni ko'rsatadi.",
+    "levels": {
+      "guess": "Taxmin qilyapman",
+      "think": "Shunday deb o'ylayman",
+      "sure": "Ishonchim komil"
+    },
+    "correct": "To'g'ri",
+    "wrong": "Xato",
+    "sure": "Ishonchim komil",
+    "unsure": "Shubhalandim",
+    "q": {
+      "sureRight": {
+        "title": "Bilaman va ishonaman",
+        "body": "Mustahkam pog'onalar — ularga tayanish mumkin."
+      },
+      "sureWrong": {
+        "title": "Xavfli zona",
+        "body": "Ishonching komil edi, lekin xato qilding. Eng ayyor bo'shliqlar — ularni qayta tekshir."
+      },
+      "unsureRight": {
+        "title": "Yashirin bilim",
+        "body": "Shubhalanding, lekin to'g'ri chiqding. O'zingga biroz ko'proq ishon."
+      },
+      "unsureWrong": {
+        "title": "O'sish zonasi",
+        "body": "Halol shubhalanding — va bejiz emas. O'sish shu yerdan boshlanadi."
+      }
+    },
+    "score": "Ishonch tikishlarning {pct}% qismida natija bilan mos keldi.",
+    "bets": "({n} ta tikish)",
+    "sureAcc": "Ishonching komil bo'lganda {pct}% hollarda to'g'ri chiqasan.",
+    "unsureAcc": "Shubhalanganingda — {pct}% hollarda to'g'ri.",
+    "verdict": {
+      "few": "Hozircha ma'lumot kam — {n} ta tikishdan keyin manzara aniqroq bo'ladi.",
+      "danger": "Ko'pincha xato qilgan joyingda ishonching komil bo'ladi. Javobdan oldin o'zingdan so'ra: «buni qayerdan bilaman?»",
+      "hidden": "Sen o'ylaganingdan ko'proq bilasan. Fikrlashingga dadilroq ishon.",
+      "good": "Ishonching yaxshi kalibrlangan: qayerda bilishing va qayerda bilmasligingni sezasan."
+    }
+  }
+}

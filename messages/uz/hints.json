@@ -28,10 +28,11 @@
   "explainOk": "Qabul qilindi — zina ochildi",
   "explainNo": "Hozircha yetarli emas — batafsilroq aytib ko'r",
   "thinkFirst": "Avval o'zing o'ylab ko'r",
-  "thinkTimer": "Zina {s} soniyadan so'ng yoki birinchi urinishdan keyin ochiladi",
+  "thinkTimer": "Avval o'zing o'yla: zina {s} soniyadan so'ng yoki birinchi urinishdan keyin ochiladi",
   "honestExit": "Halol chiqish",
   "honestExitBody": "O'XSHASH topshiriqni qadamma-qadam ko'rib chiqamiz, keyin o'zingnikiga — toza varaqdan qaytamiz.",
   "honestExitLocked": "3 ta ishora yoki 3 ta urinishdan keyin ochiladi",
   "fallback": "Shartni qayta o'qi va materialda topshiriqning asosiy tushunchasi haqida gapirilgan xatboshini top. U yerda nima sabab va oqibat bilan bog'langan?",
-  "ownWords": "Matnning nusxasiga o'xshaydi ({p}% moslik). O'z so'zlaring bilan qayta ayt — fikr shunda mustahkamlanadi."
+  "ownWords": "Matnning nusxasiga o'xshaydi ({p}% moslik). O'z so'zlaring bilan qayta ayt — fikr shunda mustahkamlanadi.",
+  "thinkShort": "Yana {s} soniya o'yla"
 }

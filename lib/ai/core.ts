@@ -14,7 +14,7 @@ const LOCALE_NAME: Record<Locale, string> = {
   en: "English",
 };
 
-type Provider = "google" | "anthropic" | "gateway";
+type Provider = "google" | "anthropic" | "gateway" | "none";
 
 /** Gemini (free tier) is the default. Claude is used only when explicitly configured. */
 export function provider(): Provider {
@@ -22,7 +22,8 @@ export function provider(): Provider {
   if (forced) return forced;
   if (process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY) return "google";
   if (process.env.ANTHROPIC_API_KEY) return "anthropic";
-  return "gateway";
+  if (process.env.AI_GATEWAY_API_KEY) return "gateway";
+  return "none";
 }
 
 function uniq(arr: (string | undefined)[]): string[] {
@@ -33,14 +34,15 @@ function uniq(arr: (string | undefined)[]): string[] {
  *  on the Gemini free tier every model has its own quota. */
 export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
   const p = provider();
+  if (p === "none") throw new AiError("ai_key", "No AI provider key configured (GEMINI_API_KEY)");
   if (p === "google") {
     const google = createGoogleGenerativeAI({
       apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY,
     });
     const ids =
       tier === "smart"
-        ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"])
-        : uniq([process.env.GEMINI_MODEL_FAST, "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"]);
+        ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"])
+        : uniq([process.env.GEMINI_MODEL_FAST, "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-flash-latest"]);
     return ids.map((id) => ({ id, model: google(id) }));
   }
   if (p === "anthropic") {
@@ -59,12 +61,25 @@ export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
   return ids.map((id) => ({ id, model: gateway(id) }));
 }
 
+/** Per-model thinking settings: keep latency low and avoid options a model doesn't support. */
+function thinkingOpts(id: string, tier: Tier) {
+  const p = provider();
+  if (p !== "google" && !id.startsWith("google/")) return { reasoning: "none" as const };
+  if (/2\.5/.test(id)) {
+    return { providerOptions: { google: { thinkingConfig: { thinkingBudget: tier === "smart" ? 1024 : 0 } } } };
+  }
+  // "*-latest" aliases reject MINIMAL; explicit 3.x models accept it and answer in ~2s
+  const level = /latest/.test(id) ? "low" : tier === "smart" ? "low" : "minimal";
+  return { providerOptions: { google: { thinkingConfig: { thinkingLevel: level as "low" | "minimal" } } } };
+}
+
 function shouldFallThrough(e: unknown): boolean {
   const msg = e instanceof Error ? e.message : String(e);
+  if (e instanceof Error && (e.name === "AbortError" || e.name === "TimeoutError" || /aborted|timeout/i.test(msg))) return true;
   const status = (e as { statusCode?: number })?.statusCode;
   return (
     status === 429 || status === 404 || status === 503 || status === 500 ||
-    /quota|rate limit|resource.?exhausted|not found|not supported|overloaded|unavailable|high demand/i.test(msg)
+    /quota|rate limit|resource.?exhausted|not found|not supported|overloaded|unavailable|high demand|thinking|invalid argument/i.test(msg)
   );
 }
 
@@ -114,7 +129,7 @@ interface ObjOpts<S extends z.ZodType> {
 export async function aiObject<S extends z.ZodType>(opts: ObjOpts<S>): Promise<z.infer<S>> {
   const chain = modelChain(opts.tier);
   let lastErr: unknown;
-  for (const { model } of chain) {
+  for (const { id, model } of chain) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const res = await generateText({
@@ -124,12 +139,14 @@ export async function aiObject<S extends z.ZodType>(opts: ObjOpts<S>): Promise<z
           output: Output.object({ schema: opts.schema, name: opts.name }),
           maxOutputTokens: opts.maxOutputTokens ?? 4000,
           temperature: opts.temperature ?? (attempt === 0 ? 0.7 : 0.4),
-          reasoning: opts.tier === "smart" ? "low" : "minimal",
+          ...thinkingOpts(id, opts.tier),
           maxRetries: 1,
+          abortSignal: AbortSignal.timeout(opts.tier === "smart" ? 55_000 : 25_000),
         });
         return res.output as z.infer<S>;
       } catch (e) {
         lastErr = e;
+        console.warn(`[zina ai] ${opts.name ?? "object"} model=${id} attempt=${attempt} failed: ${(e instanceof Error ? e.message : String(e)).slice(0, 200)}`);
         const err = classify(e);
         if (err.code === "ai_invalid") continue; // retry same model once
         if (shouldFallThrough(e)) break; // next model
@@ -151,7 +168,7 @@ export async function aiText(opts: {
 }): Promise<string> {
   const chain = modelChain(opts.tier);
   let lastErr: unknown;
-  for (const { model } of chain) {
+  for (const { id, model } of chain) {
     try {
       const res = await generateText({
         model,
@@ -159,8 +176,9 @@ export async function aiText(opts: {
         ...(opts.messages ? { messages: opts.messages } : { prompt: opts.prompt ?? "" }),
         maxOutputTokens: opts.maxOutputTokens ?? 1200,
         temperature: opts.temperature ?? 0.7,
-        reasoning: "minimal",
+        ...thinkingOpts(id, "fast"),
         maxRetries: 1,
+        abortSignal: AbortSignal.timeout(25_000),
       });
       return res.text;
     } catch (e) {

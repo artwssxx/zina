@@ -31,7 +31,7 @@ function View({ task, value, onChange, disabled }: TaskViewProps<A>) {
                 onChange({ ...v, flagged: f, error: f.map((k) => sentences[k]).join(" ") || v.error });
               }}
               className={cn(
-                "mr-1 rounded-md px-0.5 text-left transition-colors",
+                "mr-1 inline rounded-md px-0.5 text-left transition-colors [box-decoration-break:clone]",
                 flagged.includes(i) ? "bg-error-soft text-fg underline decoration-error decoration-wavy decoration-2 underline-offset-4" : "hover:bg-card",
               )}
             >

@@ -3,7 +3,7 @@
 import { ArrowRight, FileText, Landmark, Sparkles, ShieldCheck, Languages, Percent, Code2, Upload, X, Wand2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea, Label } from "@/components/ui/input";
 import { AiErrorNote, Chip } from "@/components/ui/misc";
@@ -63,6 +63,13 @@ export default function NewCoursePage() {
   const [error, setError] = useState<string | null>(null);
   const [drag, setDrag] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [aiReady, setAiReady] = useState(true);
+  useEffect(() => {
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((h: { ai_configured: boolean }) => setAiReady(!!h.ai_configured))
+      .catch(() => {});
+  }, []);
 
   const existingSample = (id: SampleId) =>
     Object.values(useZina.getState().courses).find((c) => c.sample_id === id && c.locale === locale);
@@ -131,6 +138,8 @@ export default function NewCoursePage() {
         <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">{t("title")}</h1>
         <p className="mt-2 max-w-2xl text-fg-muted">{t("subtitle")}</p>
       </div>
+
+      {!aiReady && <AiErrorNote className="mb-6" code="ai_key" />}
 
       <section className="mb-8">
         <div className="mb-3 flex items-center justify-between gap-3">

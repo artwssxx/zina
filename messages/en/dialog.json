@@ -1,1 +1,270 @@
-{}
+{
+  "backToCourse": "Back to course",
+  "modesLabel": "Thinking modes",
+  "startOver": "Start over",
+  "notFound": {
+    "title": "Concept not found",
+    "body": "It may have been created in another browser or removed. Your courses are stored in this browser.",
+    "action": "Go to Today"
+  },
+  "badKind": {
+    "title": "There's no such mode",
+    "body": "Pick one of the four thinking modes above."
+  },
+  "modes": {
+    "newbie": {
+      "name": "Explain to a newbie",
+      "line": "You teach, Zina plays a confused learner. If they get it, you truly understand it."
+    },
+    "socratic": {
+      "name": "Socratic dialog",
+      "line": "Zina only asks questions. You reach the conclusion through your own reasoning."
+    },
+    "debate": {
+      "name": "Debate",
+      "line": "Zina defends a position. First understand it, then argue. Quality counts, not victory."
+    },
+    "prompt_lab": {
+      "name": "Prompt lab",
+      "line": "Get a specific result from a real AI with your prompt. Three tries to sharpen it."
+    }
+  },
+  "chat": {
+    "zina": "Zina",
+    "you": "You",
+    "typing": "Zina is thinking…",
+    "send": "Send",
+    "hint": "Enter to send · Shift+Enter for a new line",
+    "conclusion": "Your conclusion"
+  },
+  "ideas": {
+    "title": "Ideas explained",
+    "titleSocratic": "Ideas you reached",
+    "count": "{n} of {total}",
+    "idea": "Idea {n}",
+    "locked": "Idea {n} — not explained yet",
+    "lockedSocratic": "Idea {n} — not reached yet",
+    "show": "Show",
+    "hint": "Each idea you make clear lights up a step.",
+    "hintSocratic": "Steps light up when you reach an idea yourself.",
+    "all": "All the ideas are explained. Great teaching!",
+    "allSocratic": "You reached every key idea on your own."
+  },
+  "newbie": {
+    "pickTitle": "Who will you explain it to?",
+    "pickBody": "Zina will play a confused learner. She won't explain anything: that's your job. Each idea you make clear lights up a step.",
+    "difficulty": "Difficulty",
+    "levels": {
+      "kid": {
+        "name": "Kid, 10 years old",
+        "desc": "Tiny words and lots of “but why?”. Any term is a wall for them.",
+        "need": "You'll need simple words and an everyday example",
+        "placeholder": "Explain in simple words, as if to a 10-year-old…",
+        "role": "Zina is a curious 10-year-old. Avoid terms, or explain every one of them."
+      },
+      "classmate": {
+        "name": "Classmate",
+        "desc": "Missed the lesson. Knows the basics, but needs the connections and examples.",
+        "need": "You'll need links between ideas and examples",
+        "placeholder": "Explain it to a classmate who missed the lesson…",
+        "role": "Zina is a classmate who missed the lesson. Show how the ideas connect."
+      },
+      "skeptic": {
+        "name": "Skeptic (argues)",
+        "desc": "Doubts every claim and asks for proof and counterexamples.",
+        "need": "You'll need arguments and evidence",
+        "placeholder": "Convince the skeptic: claim, reason, evidence…",
+        "role": "Zina is a polite skeptic. Every claim needs a reason and evidence."
+      }
+    },
+    "statusPassed": "Understood",
+    "statusProgress": "In progress",
+    "statusTried": "Tried",
+    "start": "Start",
+    "continue": "Continue",
+    "howItWorks": "You have {n} explanations. Zina never corrects you or gives the answer. She only asks about what is still unclear.",
+    "changeLevel": "Change listener",
+    "roleTitle": "Role:",
+    "turn": "Explanation {n} of {total}",
+    "lastTurn": "Last explanation: pull it all together",
+    "passedTitle": "They got it!",
+    "failedTitle": "Almost! They're still a little lost",
+    "ideasSummary": "Ideas explained: {n} of {total}",
+    "whyLabel": "Why",
+    "masteryBonus": "Mastery bonus for this concept unlocked",
+    "repeat": "You've already passed this level for this concept, so XP isn't counted twice. Try a tougher listener?",
+    "failedNext": "Look at the steps that are still locked: that's where to add an example or a “because”.",
+    "tryAgain": "Try again",
+    "tryAnother": "Try another level"
+  },
+  "socratic": {
+    "rule": "Zina never states — only asks",
+    "introTitle": "Think it through with questions",
+    "introBody": "Zina won't tell you anything. She'll ask 5–7 questions that lead from what you already think to the key ideas. At the end, you formulate the conclusion yourself.",
+    "introPoint1": "Answer honestly, even if it's “I'm not sure”",
+    "introPoint2": "Say why you think so: that's where the thinking happens",
+    "introPoint3": "At the end: your own conclusion, in your own words",
+    "start": "Start the dialog",
+    "progress": "Step {n} of {total}",
+    "progressDone": "Dialog complete",
+    "progressConclude": "Final step: your conclusion",
+    "progressLabel": "Dialog progress",
+    "conclusionDot": "Conclusion",
+    "placeholder": "Your answer, and why you think so…",
+    "readyToConclude": "I'm ready to conclude",
+    "notYet": "Back to the questions",
+    "concludeTitle": "Formulate your conclusion yourself",
+    "concludeHint": "In 2–4 sentences: what do you think now, and why?",
+    "concludePlaceholder": "So I've come to the conclusion that…",
+    "concludeSend": "Submit conclusion",
+    "feedbackTitle": "Zina on your conclusion",
+    "doneTitle": "You reached the conclusion yourself",
+    "doneBody": "{n, plural, one {# answer} other {# answers}}: every step was your own reasoning.",
+    "again": "New dialog",
+    "nextDebate": "Now try a debate",
+    "whyTitle": "Why only questions?",
+    "whyBody": "What you figure out yourself stays with you far longer than what you are told. Questions make you build the chain of reasoning on your own."
+  },
+  "debate": {
+    "positionLabel": "Zina takes the position",
+    "positionLabelTopic": "Zina defends the key idea of this topic",
+    "positionNote": "Zina will defend it seriously. Your goal isn't to win, but to argue well.",
+    "howTitle": "How the debate goes",
+    "stages": {
+      "position": "Position",
+      "steelman": "Steelman",
+      "rounds": "3 rounds",
+      "verdict": "Verdict"
+    },
+    "stageHints": {
+      "position": "Zina states her view and opens with an argument.",
+      "steelman": "You restate her view so well that she'd sign it.",
+      "rounds": "Three turns: claim, reason, evidence.",
+      "verdict": "A look at the quality of your arguments."
+    },
+    "notVictory": "Nobody wins here. What counts is the quality of your arguments, not victory.",
+    "accept": "Accept the challenge",
+    "openingTyping": "Zina is preparing her argument…",
+    "steelmanStep": "Before the debate",
+    "steelmanTitle": "Steelman: state Zina's view at its strongest",
+    "steelmanBody": "Restate Zina's position in your own words, so strongly and fairly that she would sign under it.",
+    "steelmanWhy": "Why: you can't argue against what you haven't understood. Otherwise you're fighting a scarecrow, not the real idea.",
+    "steelmanLabel": "Zina's view, in your words",
+    "steelmanPlaceholder": "Zina believes that… because… and her strongest argument is…",
+    "steelmanCheck": "Would Zina sign it?",
+    "steelmanRecheck": "Check again",
+    "attempt": "Try {n} of {total}",
+    "measuring": "Zina is reading your version…",
+    "gaugeLabel": "Would Zina sign this?",
+    "gaugeFair": "fair",
+    "gaugeSr": "Zina would sign at {n}%",
+    "fair": "Fair! Zina would sign this: you've understood her view.",
+    "notFair": "Not yet. Zina wouldn't quite sign this.",
+    "missing": "What got weaker or went missing",
+    "tryN": "try {n}: {v}%",
+    "canContinue": "You can move on, but keep in mind what was missing.",
+    "toDebate": "On to the debate",
+    "steelmanShort": "Steelman:",
+    "steelmanSummary": "Zina would sign at {n}%.",
+    "round": "Round {n} of {total}",
+    "roundHint": "Claim → because → evidence from the material",
+    "placeholder": "Your argument: answer Zina's point, then give your own…",
+    "roundsDone": "Three rounds done",
+    "roundsDoneBody": "Now let's look at how well you argued, not at who won.",
+    "getVerdict": "See the verdict",
+    "weighing": "Zina is weighing the arguments…",
+    "verdictTitle": "Verdict: quality of arguments, not victory",
+    "verdictNote": "There's no winner. Zina looked at how you reasoned.",
+    "criteria": {
+      "reasoning": "Reasoning",
+      "evidence": "Evidence",
+      "responsiveness": "Responsiveness"
+    },
+    "criteriaHint": {
+      "reasoning": "Do the steps of your logic connect?",
+      "evidence": "Did you rely on the material?",
+      "responsiveness": "Did you answer Zina's actual points?"
+    },
+    "xpHint": "Reasoning at 2/2 earns +{n} XP. Next time, link each claim to a “because”.",
+    "strongest": "Your strongest argument",
+    "weakest": "Weakest spot",
+    "deeper": "One question to go deeper",
+    "again": "New debate",
+    "nextNewbie": "Explain it to a newbie"
+  },
+  "lab": {
+    "sandbox": "Sandbox with a real AI",
+    "goalTitle": "Target result",
+    "fromCourse": "From your course",
+    "changeGoal": "Change goal",
+    "criteria": "Success criteria",
+    "pickTitle": "Choose a goal",
+    "pickBody": "You need to get this result from a real AI. Zina grades your prompt, not the AI's answer.",
+    "presets": {
+      "checklist": {
+        "name": "Checklist",
+        "goal": "Get a 5-item checklist for preparing for an exam on “{topic}”",
+        "c1": "Exactly 5 items",
+        "c2": "Each item is a concrete action",
+        "c3": "Every item is about “{topic}”"
+      },
+      "kid": {
+        "name": "For a 12-year-old",
+        "goal": "Get an explanation of “{topic}” for a 12-year-old in under 80 words",
+        "c1": "Under 80 words",
+        "c2": "No unexplained terms",
+        "c3": "One everyday example"
+      },
+      "table": {
+        "name": "Comparison table",
+        "goal": "Get a table comparing two ideas from “{topic}”",
+        "c1": "The answer is a table",
+        "c2": "At least 3 comparison criteria",
+        "c3": "Both ideas come from “{topic}”"
+      }
+    },
+    "promptLabel": "Your prompt",
+    "improveLabel": "Improve your prompt",
+    "improveHint": "Your previous prompt is below. Change what the question to improve points at.",
+    "attempt": "Attempt {n} of {total}",
+    "attemptShort": "Attempt {n}",
+    "placeholder": "Write a prompt for the AI. What exactly do you need? Who is it for? In what format? What to avoid?",
+    "run": "Run the prompt",
+    "runHint": "Ctrl+Enter to run",
+    "finish": "Finish",
+    "running": "The AI is answering, Zina is grading your prompt…",
+    "yourPrompt": "Your prompt",
+    "output": "Real AI output",
+    "rubricTitle": "Prompt rubric",
+    "rubric": {
+      "goal": "Goal",
+      "context": "Context",
+      "format": "Format",
+      "constraints": "Constraints",
+      "examples": "Examples"
+    },
+    "rubricHint": {
+      "goal": "what exactly you want to get",
+      "context": "who it's for and what's already known",
+      "format": "the shape of the answer: list, table, length",
+      "constraints": "length, tone, what to avoid",
+      "examples": "a sample or reference style"
+    },
+    "improved": "Better than last time",
+    "reached": "Target reached",
+    "notReached": "Target not reached yet",
+    "strongest": "Strongest part",
+    "improveQuestion": "A question to improve it",
+    "scoreLine": "Score by attempt",
+    "scoreAxis": "Attempt",
+    "scorePoint": "attempt {n}: {v} of 10",
+    "scoreEmpty": "No attempts yet",
+    "checklistTitle": "What a strong prompt has",
+    "noAnswers": "Zina won't write the prompt for you: she asks one question that helps you improve it yourself.",
+    "doneTitle": "Lab complete",
+    "doneBody": "Best prompt: {best}/10 in {n, plural, one {# attempt} other {# attempts}}.",
+    "bestHigh": "9+ out of 10: that's prompt-engineer level.",
+    "bestLow": "Each attempt teaches more than a ready-made template. Come back with a new goal.",
+    "again": "New lab"
+  }
+}

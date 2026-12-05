@@ -28,10 +28,11 @@
   "explainOk": "Accepted — next step unlocked",
   "explainNo": "Not quite yet — try saying a bit more",
   "thinkFirst": "Think on your own first",
-  "thinkTimer": "The step unlocks in {s}s — or after your first attempt",
+  "thinkTimer": "Think on your own first: the step unlocks in {s}s or after your first attempt",
   "honestExit": "Honest exit",
   "honestExitBody": "We'll walk through a SIMILAR task step by step, then return to yours with a clean slate.",
   "honestExitLocked": "Unlocks after 3 hints or 3 attempts",
   "fallback": "Re-read the task and find the paragraph in the material about the task's key concept. What is linked by cause and effect there?",
-  "ownWords": "This looks copied from the text ({p}% overlap). Retell it in your own words — that's how the idea sticks."
+  "ownWords": "This looks copied from the text ({p}% overlap). Retell it in your own words — that's how the idea sticks.",
+  "thinkShort": "Think {s}s more"
 }

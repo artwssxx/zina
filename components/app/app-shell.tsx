@@ -193,7 +193,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold", isActive(path, href) ? "text-primary" : "text-fg-muted")}
           >
             <Icon className="size-5" />
-            {t(`nav.${key}`)}
+            {t(`navShort.${key}`)}
           </Link>
         ))}
       </nav>

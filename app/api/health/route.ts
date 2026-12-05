@@ -9,6 +9,8 @@ export async function GET() {
       ? !!(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY)
       : p === "anthropic"
         ? !!process.env.ANTHROPIC_API_KEY
-        : !!(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL);
+        : p === "gateway"
+          ? !!process.env.AI_GATEWAY_API_KEY || process.env.AI_PROVIDER === "gateway"
+          : false;
   return NextResponse.json({ provider: p, ai_configured: configured, storage: blobEnabled(), sealing: !!process.env.ZINA_SECRET });
 }

@@ -1,1 +1,45 @@
-{}
+{
+  "title": "Profil",
+  "namePlaceholder": "Isming nima?",
+  "nameLabel": "Ism",
+  "editName": "Ismni o'zgartirish",
+  "since": "{date} dan beri zinapoyada",
+  "totalXp": "jami XP",
+  "streakDays": "kun ketma-ket",
+  "stats": {
+    "title": "Statistika",
+    "solved": "Yechilgan topshiriqlar",
+    "noHints": "Yordamsiz",
+    "noHintsSub": "yechimlar",
+    "explanations": "Qabul qilingan tushuntirishlar",
+    "rubric": "O'rtacha rubrika",
+    "rubricOf": "/ 10",
+    "rubricNone": "hali yo'q"
+  },
+  "badges": {
+    "title": "Nishonlar",
+    "caption": "Nishonlar tezlik uchun emas, fikrlash uchun beriladi. Kulranglari — hali oldinda.",
+    "earned": "{total} tadan {n} ta",
+    "earnedAt": "Olingan: {date}",
+    "locked": "Hali oldinda"
+  },
+  "activity": {
+    "title": "2 haftalik faollik",
+    "summary": "{n} ta faol kun",
+    "xp": "{xp} XP",
+    "dayXp": "{date}: {xp} XP",
+    "less": "kamroq",
+    "more": "ko'proq"
+  },
+  "calibration": {
+    "title": "Ishonch kalibrovkasi",
+    "caption": "Ishonching natija bilan qanchalik mos keladi.",
+    "empty": "Hozircha ishonch tikishlari yo'q. Javobni tekshirishdan oldin tikish qil — bu yerda xaritang paydo bo'ladi.",
+    "link": "Ishonch xaritasini ochish"
+  },
+  "history": {
+    "title": "XP tarixi",
+    "caption": "Oxirgi 30 ta hisoblash. Yordam XP ni kamaytirmaydi.",
+    "empty": "XP birinchi yechilgan topshiriqdan keyin paydo bo'ladi. Yordam hech qachon XP ni kamaytirmaydi."
+  }
+}

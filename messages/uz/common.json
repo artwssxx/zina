@@ -40,5 +40,13 @@
     "ai_prompting": "AI-prompting",
     "other": "Boshqa"
   },
-  "beta": "beta"
+  "beta": "beta",
+  "navShort": {
+    "today": "Bugun",
+    "new": "Yangi",
+    "gaps": "Bo'shliqlar",
+    "review": "Takror",
+    "profile": "Profil"
+  },
+  "pageMissing": "Bunday sahifa yo'q — lekin zinapoya joyida."
 }

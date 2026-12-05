@@ -40,5 +40,13 @@
     "ai_prompting": "AI prompting",
     "other": "Other"
   },
-  "beta": "beta"
+  "beta": "beta",
+  "navShort": {
+    "today": "Today",
+    "new": "New",
+    "gaps": "Gaps",
+    "review": "Review",
+    "profile": "Profile"
+  },
+  "pageMissing": "This page doesn't exist — but the staircase is still here."
 }

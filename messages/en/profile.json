@@ -1,1 +1,45 @@
-{}
+{
+  "title": "Profile",
+  "namePlaceholder": "What's your name?",
+  "nameLabel": "Name",
+  "editName": "Edit name",
+  "since": "On the staircase since {date}",
+  "totalXp": "total XP",
+  "streakDays": "{n, plural, one {day in a row} other {days in a row}}",
+  "stats": {
+    "title": "Stats",
+    "solved": "Tasks solved",
+    "noHints": "Without hints",
+    "noHintsSub": "of solves",
+    "explanations": "Explanations accepted",
+    "rubric": "Average rubric",
+    "rubricOf": "/ 10",
+    "rubricNone": "none yet"
+  },
+  "badges": {
+    "title": "Badges",
+    "caption": "Badges reward thinking, not speed. Grey ones are still ahead.",
+    "earned": "{n} of {total}",
+    "earnedAt": "Earned {date}",
+    "locked": "Still ahead"
+  },
+  "activity": {
+    "title": "Last 2 weeks",
+    "summary": "{n, plural, one {# active day} other {# active days}}",
+    "xp": "{xp} XP",
+    "dayXp": "{date}: {xp} XP",
+    "less": "less",
+    "more": "more"
+  },
+  "calibration": {
+    "title": "Confidence calibration",
+    "caption": "How well your confidence matches the outcome.",
+    "empty": "No confidence bets yet. Bet before checking an answer — and your map will appear here.",
+    "link": "Open the calibration map"
+  },
+  "history": {
+    "title": "XP history",
+    "caption": "Your last 30 rewards. Hints never cost XP.",
+    "empty": "XP shows up after your first solved task. Hints never cost XP."
+  }
+}

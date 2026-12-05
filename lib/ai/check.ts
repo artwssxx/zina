@@ -35,7 +35,7 @@ const RubricSchema = z.object({
     .string()
     .describe("ONE question that pushes the learner's thinking further; never contains the answer"),
   where_to_look: z.string().describe("if weak: where in the material/condition to look again, without the answer"),
-  misconception_index: z.number().int().describe("index of the concept misconception visible in the answer, or -1"),
+  misconception_index: z.number().int().describe("index of a concept misconception the learner HOLDS (believes) in this answer, or -1. A misconception the learner correctly refutes does not count."),
 });
 
 export async function checkAnswer(input: {
@@ -199,7 +199,7 @@ Each criterion 0-2. strongest_part must be specific. one_question_to_go_deeper m
   const total = scores.accuracy + scores.reasoning + scores.evidence + scores.own_words + scores.depth;
   const threshold = RUBRIC_THRESHOLD[task.type] ?? 6;
   const correct = total >= threshold && scores.accuracy >= 1;
-  const mis = input.concept.misconceptions[r.misconception_index];
+  const mis = correct ? undefined : input.concept.misconceptions[r.misconception_index];
   return {
     correct,
     score: total / 10,

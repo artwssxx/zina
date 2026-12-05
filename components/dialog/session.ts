@@ -4,8 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { GraduationCap, MessageCircleQuestion, Scale, FlaskConical, type LucideIcon } from "lucide-react";
 import { ApiError } from "@/lib/api";
 import { useZina } from "@/lib/store";
-import type { DialogKind, DialogMessage, DialogSession } from "@/lib/types";
+import type { Concept, Course, DialogKind, DialogMessage, DialogSession, Locale } from "@/lib/types";
 import { uid } from "@/lib/utils";
+
+export interface ModeProps {
+  course: Course;
+  concept: Concept;
+  locale: Locale;
+}
 
 export const DIALOG_KINDS: DialogKind[] = ["newbie", "socratic", "debate", "prompt_lab"];
 

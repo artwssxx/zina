@@ -20,7 +20,7 @@ export function StepMeter({ steps, className, size = 28 }: { steps: number; clas
             width={sw - 1.5}
             height={sh - 1.5}
             rx={2.5}
-            className={cn("transition-colors duration-500", filled ? "fill-accent" : "fill-bg-sunk stroke-line-strong")}
+            className={cn("transition-colors duration-500", filled ? "fill-accent" : "fill-line stroke-line-strong")}
             strokeWidth={filled ? 0 : 1}
           />
         );

@@ -50,7 +50,7 @@ export function MaterialPanel({
                         type="button"
                         onClick={() => onToggle(s)}
                         className={cn(
-                          "mr-1 rounded px-0.5 text-left transition-colors",
+                          "mr-1 inline rounded px-0.5 text-left transition-colors [box-decoration-break:clone]",
                           on ? "bg-accent/45 text-fg" : "hover:bg-accent-soft",
                         )}
                       >

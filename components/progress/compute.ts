@@ -48,6 +48,7 @@ export interface NextStep {
 /** First concept (bottom-up) that is not fully climbed yet. */
 export function nextStep(course: Course, attempts: Attempts, notes: Notes): NextStep | null {
   for (const c of orderedConcepts(course)) {
+    if (c.status === "error") continue;
     const steps = stepsOf(attempts, notes, c);
     if (steps < 3) {
       const taskIndex = c.tasks.findIndex((t) => {
