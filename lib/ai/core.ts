@@ -20,7 +20,7 @@ type Provider = "google" | "anthropic" | "gateway" | "none";
 export function provider(): Provider {
   const forced = process.env.AI_PROVIDER as Provider | undefined;
   if (forced) return forced;
-  if (process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY) return "google";
+  if (process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GEMINI_API_KEYS) return "google";
   if (process.env.ANTHROPIC_API_KEY) return "anthropic";
   if (process.env.AI_GATEWAY_API_KEY) return "gateway";
   return "none";
@@ -48,14 +48,18 @@ export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
   const p = provider();
   if (p === "none") throw new AiError("ai_key", "No AI provider key configured (GEMINI_API_KEY)");
   if (p === "google") {
-    const google = createGoogleGenerativeAI({
-      apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY,
-    });
+    // Several free-tier keys may be given (GEMINI_API_KEYS="k1,k2"): each key has its own daily quota.
+    const keys = uniq(
+      [process.env.GEMINI_API_KEY, process.env.GOOGLE_GENERATIVE_AI_API_KEY, ...(process.env.GEMINI_API_KEYS ?? "").split(",")].map((k) => k?.trim()),
+    );
+    const providers = keys.map((apiKey) => createGoogleGenerativeAI({ apiKey }));
     const ids =
       tier === "smart"
         ? uniq([process.env.GEMINI_MODEL_SMART, "gemini-3.5-flash", "gemini-3.7-flash", "gemini-flash-latest", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest"])
         : uniq([process.env.GEMINI_MODEL_FAST, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.7-flash"]);
-    return healthy(ids).map((id) => ({ id, model: google(id) }));
+    const all = providers.flatMap((g, ki) => ids.map((id) => ({ id: ki ? `${id}#k${ki}` : id, model: g(id) })));
+    const ok = healthy(all.map((m) => m.id));
+    return all.filter((m) => ok.includes(m.id));
   }
   if (p === "anthropic") {
     const anthropic = createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -74,7 +78,8 @@ export function modelChain(tier: Tier): { id: string; model: LanguageModel }[] {
 }
 
 /** Per-model thinking settings: keep latency low and avoid options a model doesn't support. */
-function thinkingOpts(id: string, tier: Tier) {
+function thinkingOpts(rawId: string, tier: Tier) {
+  const id = rawId.split("#")[0];
   const p = provider();
   if (p !== "google" && !id.startsWith("google/")) return { reasoning: "none" as const };
   if (/2\.5/.test(id)) {

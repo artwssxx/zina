@@ -21,9 +21,10 @@ npm run dev
 | Переменная | Зачем |
 |---|---|
 | `GEMINI_API_KEY` | Ключ Google AI Studio (бесплатный tier). Провайдер по умолчанию. |
+| `GEMINI_API_KEYS` | Опционально: несколько ключей через запятую — у каждого своя дневная квота; при исчерпании Zina переключается на следующий. |
 | `ANTHROPIC_API_KEY` | Опционально: Claude (Sonnet для генерации, Haiku для проверок). Включается, если нет ключа Gemini или `AI_PROVIDER=anthropic`. |
 | `AI_PROVIDER` | Опционально: `google` / `anthropic` / `gateway` — принудительный выбор провайдера. |
-| `GEMINI_MODEL_SMART`, `GEMINI_MODEL_FAST` | Опционально: свои модели Gemini (по умолчанию `gemini-flash-latest` и `gemini-flash-lite-latest` с цепочкой запасных моделей при 429). |
+| `GEMINI_MODEL_SMART`, `GEMINI_MODEL_FAST` | Опционально: свои модели Gemini (по умолчанию `gemini-3.5-flash` / `gemini-3.5-flash-lite` с цепочкой запасных моделей: hedging через 20 с, circuit breaker для моделей с исчерпанной квотой, повторный проход при перегрузке). |
 | `ZINA_SECRET` | Секрет сервера для шифрования ответов к задачам (AES-256-GCM). |
 | `BLOB_READ_WRITE_TOKEN` | Приватное хранилище Vercel Blob: библиотека, классы, кеш примеров. |
 
