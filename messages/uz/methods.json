@@ -1,1 +1,54 @@
-{}
+{
+  "ideaMeter": {
+    "title": "Asosiy g'oyalar",
+    "count": "{total} tadan {done}",
+    "warm": "Iliqroq… bu g'oyaga yaqinsan",
+    "hidden": "{n}-g'oya — hali ochilmagan"
+  },
+  "pasteBlocked": "Uzun matnni joylash o'chirilgan: bu yerda o'z so'zlaring muhim. O'zing qanday tushunsang, shunday yoz.",
+  "misconceptionSeen": "Keng tarqalgan xatoga o'xshaydi",
+  "firstGuess": {
+    "badge": "Avval taxmin",
+    "body": "O'qishdan OLDIN qanday o'ylasang, shunday javob ber. Xato qilish mumkin va kerak — shunda miya to'g'ri javobni yaxshiroq eslab qoladi.",
+    "placeholder": "Mening taxminim…",
+    "save": "Taxminni saqlab, o'qish",
+    "skip": "O'tkazib yuborish"
+  },
+  "reverse": {
+    "title": "Teskari savol",
+    "body": "Javob ma'lum. Unga savol o'ylab top — «bu nima» emas, «nega» yoki «qanday» yaxshiroq.",
+    "answerIs": "Javob",
+    "placeholder": "Mening savolim…",
+    "check": "Savolni baholash",
+    "notFits": "Bu javob savolingga mos kelmaydi",
+    "levels": {
+      "recall": "Eslash",
+      "understanding": "Tushunish",
+      "deep": "Chuqur"
+    }
+  },
+  "muddiest": {
+    "title": "Nima hali ham eng noaniq?",
+    "body": "Bir gap: hozircha nima tushunarsiz. Bu bo'shliqlar xaritasiga (sinfda bo'lsang, o'qituvchiga ham) tushadi.",
+    "placeholder": "Hali tushunmayapman, nega…",
+    "save": "Saqlash",
+    "saved": "Bo'shliqlar xaritasiga saqlandi"
+  },
+  "beforeAfter": {
+    "title": "Edi → Bo'ldi",
+    "before": "Men o'ylardim",
+    "after": "Endi o'ylayman",
+    "reflect": "Tushunishimda nima o'zgardi?"
+  },
+  "confidence": {
+    "title": "Ishonch tikishi",
+    "body": "Javobingga qanchalik ishonasan? Halol baho nimani bilishingni anglashga o'rgatadi.",
+    "levels": {
+      "1": "Taxmin qilaman",
+      "2": "Menimcha, ha",
+      "3": "Ishonchim komil"
+    },
+    "honest": "Halol baho"
+  },
+  "thinkTimer": "O'ylash uchun pauza"
+}

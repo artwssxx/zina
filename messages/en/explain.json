@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Explain it to me…",
+  "modes": {
+    "newbie": "like I'm new",
+    "analogy": "with an analogy",
+    "story": "with a story",
+    "steps": "step by step",
+    "mistake": "via a common mistake",
+    "exam": "like on an exam",
+    "diagram": "as a diagram",
+    "local": "with a local example"
+  },
+  "nowYou": "Now you",
+  "oneSentence": "Explain it in one or two sentences, in your own words…",
+  "accepted": "Accepted! +5 XP for explaining in your own words."
+}

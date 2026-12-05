@@ -1,1 +1,54 @@
-{}
+{
+  "ideaMeter": {
+    "title": "Key ideas",
+    "count": "{done} of {total}",
+    "warm": "Warmer… you're close to this idea",
+    "hidden": "Idea {n} — not unlocked yet"
+  },
+  "pasteBlocked": "Pasting long text is off here: your own words matter. Write it the way you understand it.",
+  "misconceptionSeen": "Looks like a common mistake",
+  "firstGuess": {
+    "badge": "Guess first",
+    "body": "Answer what you think BEFORE reading. Being wrong is fine and useful — your brain remembers the right answer better afterwards.",
+    "placeholder": "My guess…",
+    "save": "Save my guess and read",
+    "skip": "Skip"
+  },
+  "reverse": {
+    "title": "Reverse question",
+    "body": "The answer is known. Invent a question for it — “why” or “how” beats “what is”.",
+    "answerIs": "Answer",
+    "placeholder": "My question…",
+    "check": "Rate my question",
+    "notFits": "This answer doesn't fit your question",
+    "levels": {
+      "recall": "Recall",
+      "understanding": "Understand",
+      "deep": "Deep"
+    }
+  },
+  "muddiest": {
+    "title": "What's still the muddiest?",
+    "body": "One sentence: what's still unclear. It goes to your gap map (and to your teacher if you're in a class).",
+    "placeholder": "I still don't get why…",
+    "save": "Save",
+    "saved": "Saved to the gap map"
+  },
+  "beforeAfter": {
+    "title": "Then → Now",
+    "before": "I used to think",
+    "after": "Now I think",
+    "reflect": "What changed in my understanding?"
+  },
+  "confidence": {
+    "title": "Confidence bet",
+    "body": "How sure are you? Honest self-assessment teaches you to know what you know.",
+    "levels": {
+      "1": "Guessing",
+      "2": "I think so",
+      "3": "Sure"
+    },
+    "honest": "Honest bet"
+  },
+  "thinkTimer": "Thinking pause"
+}

@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Menga tushuntir…",
+  "modes": {
+    "newbie": "yangi boshlovchiga",
+    "analogy": "o'xshatish orqali",
+    "story": "hikoya orqali",
+    "steps": "qadamma-qadam",
+    "mistake": "keng tarqalgan xato orqali",
+    "exam": "imtihondagidek",
+    "diagram": "sxema bilan",
+    "local": "mahalliy misolda"
+  },
+  "nowYou": "Endi sen",
+  "oneSentence": "Bir-ikki gap bilan o'z so'zlaring bilan tushuntir…",
+  "accepted": "Qabul qilindi! O'z so'zlaring bilan tushuntirish uchun +5 XP."
+}

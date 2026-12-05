@@ -76,3 +76,8 @@ solved self +30; 1 hint +20; 2 hints +15; 3 hints/walkthrough +10; own-words exp
 criterion at 2/2 +10; newbie understood +25; Socratic to the end +15; debate with reasoning ≥ 2 +20; prompt improved
 in prompt_lab +15; scheduled review +10. Hints never cost XP. Floors every 200 XP. Leaderboard ONLY inside a class,
 opt-in, weekly, by XP from independent work. No global ranking.
+
+## Zustand gotcha (v5)
+Never select a NEW object/array in `useZina(...)` (e.g. `useZina((s) => ({a: s.a, b: s.b}))` or `.map/.filter` inside the
+selector) — it causes an infinite render loop. Select primitives/existing references separately, or wrap with
+`useShallow` from `zustand/react/shallow`, or compute derived arrays with `useMemo` outside the selector.

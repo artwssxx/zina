@@ -1,1 +1,51 @@
-{}
+{
+  "staircase": "Tushunchalar zinapoyasi",
+  "bottomUp": "pastdan yuqoriga",
+  "tasksN": "{n} ta topshiriq",
+  "conceptsN": "{n} ta tushuncha",
+  "tasksError": "Topshiriqlar qurilmadi",
+  "tasksBuilding": "Topshiriqlar qurilmoqda…",
+  "tasksBuildingLong": "Zina bu zina uchun topshiriqlar tayyorlamoqda. Hozircha tushuntirishni o'qib, birinchi taxminni qilish mumkin.",
+  "selfSolved": "O'zim!",
+  "inProgress": "Jarayonda · ishoralar: {n}",
+  "sample": "Namuna",
+  "thinkingShare": "{p}% — fikrlash topshiriqlari",
+  "stepsDone": "{total} tadan {done} ta zina",
+  "stepN": "{n}-zina",
+  "tabs": {
+    "understand": "Tushunish",
+    "tasks": "Topshiriqlar",
+    "think": "Fikrlash"
+  },
+  "toTasks": "Topshiriqlarga",
+  "yourGuess": "Birinchi taxmining",
+  "guessCompare": "uni o'qiganing bilan solishtir",
+  "ownWordsTitle": "O'z so'zlaring bilan tushuntir",
+  "ownWordsBody": "Asosiy g'oyalar ularni tushuntirganingda yonadi. Matn yashirin — uni o'z so'zlaring bilan «ochish» kerak.",
+  "ownWordsContext": "Tushunchaning asosiy fikrini o'z so'zlaring bilan tushuntir",
+  "ownWordsCheck": "Tushuntirishni tekshirish",
+  "ownWordsPlaceholder": "Bu tushunchani sinfdoshingga qanday tushuntirarding? O'z so'zlaring bilan, nusxa ko'chirmasdan.",
+  "modes": {
+    "newbie": {
+      "title": "Yangi boshlovchiga tushuntir",
+      "body": "Zina bola, sinfdosh yoki skeptik rolini o'ynaydi. Tushunadigan qilib tushuntir."
+    },
+    "socratic": {
+      "title": "Suqrot",
+      "body": "Faqat savollar — birorta ham tasdiq yo'q. Xulosani o'zing shakllantirasan."
+    },
+    "debate": {
+      "title": "Bahs",
+      "body": "Zina sen bilan bahslashadi. Avval uning pozitsiyasini halol qayta ayt — keyin rad et."
+    },
+    "prompt_lab": {
+      "title": "Prompt-laboratoriya",
+      "body": "AI'dan kerakli natijaga erish va promptingni 3 urinishda yaxshila."
+    }
+  },
+  "delete": "Kursni o'chirish",
+  "deleteConfirm": "Kurs va undagi barcha natijalar shu brauzerdan o'chirilsinmi?",
+  "translate": "Kursni tarjima qilish",
+  "translating": "Tarjima qilinmoqda… {done}/{total}",
+  "translateBody": "Kurs «{from}» tilida, interfeys esa «{to}». Kurs materiallarini tarjima qilaylikmi?"
+}

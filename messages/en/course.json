@@ -1,1 +1,51 @@
-{}
+{
+  "staircase": "Concept staircase",
+  "bottomUp": "bottom to top",
+  "tasksN": "{n, plural, one {# task} other {# tasks}}",
+  "conceptsN": "{n, plural, one {# concept} other {# concepts}}",
+  "tasksError": "Tasks failed to build",
+  "tasksBuilding": "Building tasks…",
+  "tasksBuildingLong": "Zina is preparing tasks for this step. Meanwhile, read the explanation and make your first guess.",
+  "selfSolved": "Solo!",
+  "inProgress": "In progress · hints: {n}",
+  "sample": "Example",
+  "thinkingShare": "{p}% thinking tasks",
+  "stepsDone": "{done} of {total} steps",
+  "stepN": "Step {n}",
+  "tabs": {
+    "understand": "Understand",
+    "tasks": "Tasks",
+    "think": "Think"
+  },
+  "toTasks": "Go to tasks",
+  "yourGuess": "Your first guess",
+  "guessCompare": "compare it with what you read",
+  "ownWordsTitle": "Explain in your own words",
+  "ownWordsBody": "Key ideas light up as you explain them. The text is hidden — you have to “unlock” it in your own words.",
+  "ownWordsContext": "Explain the main idea of the concept in your own words",
+  "ownWordsCheck": "Check my explanation",
+  "ownWordsPlaceholder": "How would you explain this concept to a classmate? In your own words, no copying.",
+  "modes": {
+    "newbie": {
+      "title": "Explain to a newbie",
+      "body": "Zina plays a kid, a classmate or a skeptic. Explain so they get it."
+    },
+    "socratic": {
+      "title": "Socrates",
+      "body": "Only questions — not a single statement. You'll draw the conclusion yourself."
+    },
+    "debate": {
+      "title": "Debate",
+      "body": "Zina argues with you. First restate her position fairly — then rebut it."
+    },
+    "prompt_lab": {
+      "title": "Prompt lab",
+      "body": "Get the result you need from an AI and improve your prompt in 3 tries."
+    }
+  },
+  "delete": "Delete course",
+  "deleteConfirm": "Delete this course and all its progress from this browser?",
+  "translate": "Translate course",
+  "translating": "Translating… {done}/{total}",
+  "translateBody": "The course is in {from}, the interface is in {to}. Translate the course content?"
+}

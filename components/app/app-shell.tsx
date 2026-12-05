@@ -6,7 +6,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { LangSwitch } from "@/components/lang-switch";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -93,7 +93,9 @@ function GuestBanner() {
 function CourseList() {
   const t = useTranslations("common");
   const path = usePathname();
-  const courses = useZina((s) => s.courseOrder.map((id) => s.courses[id]).filter(Boolean));
+  const order = useZina((s) => s.courseOrder);
+  const all = useZina((s) => s.courses);
+  const courses = useMemo(() => order.map((id) => all[id]).filter(Boolean), [order, all]);
   if (!courses.length) return null;
   return (
     <div className="mt-6">

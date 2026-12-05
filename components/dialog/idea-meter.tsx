@@ -1,0 +1,157 @@
+"use client";
+
+import { Check, ChevronDown, Lock } from "lucide-react";
+import { useTranslations } from "next-intl";
+import type { KeyPoint } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+const BLUR_WIDTHS = [86, 68, 92, 58, 78, 72];
+
+/** Ascending bars — one per idea; lit ones turn accent (the Zina staircase). */
+export function IdeaStairs({
+  total,
+  covered,
+  size = "md",
+  className,
+}: {
+  total: number;
+  covered: Set<number>;
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const maxH = size === "sm" ? 26 : 46;
+  const minH = size === "sm" ? 7 : 10;
+  const w = size === "sm" ? 9 : 14;
+  return (
+    <div className={cn("flex items-end", size === "sm" ? "gap-[3px]" : "gap-1", className)} aria-hidden>
+      {Array.from({ length: total }, (_, i) => {
+        const lit = covered.has(i);
+        const h = total <= 1 ? maxH : minH + ((maxH - minH) * i) / (total - 1);
+        return (
+          <div
+            key={`${i}-${lit ? "on" : "off"}`}
+            className={cn(
+              "rounded-[4px] transition-colors duration-500",
+              lit ? "animate-step-in bg-accent" : "border border-line-strong bg-bg-sunk",
+            )}
+            style={{ width: w, height: h }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function IdeaList({ points, covered, tone }: { points: KeyPoint[]; covered: Set<number>; tone: "newbie" | "socratic" }) {
+  const t = useTranslations("dialog.ideas");
+  const n = points.length;
+  const step = n > 1 ? Math.min(14, 72 / (n - 1)) : 0;
+  return (
+    // bottom-up: idea 1 is the lowest step
+    <ol className="flex flex-col-reverse gap-2">
+      {points.map((p, i) => {
+        const lit = covered.has(i);
+        return (
+          <li key={`${p.id}-${lit ? "on" : "off"}`} style={{ marginLeft: i * step }}>
+            {lit ? (
+              <div className="flex animate-fade-up items-start gap-2.5 rounded-xl border border-accent/50 bg-accent-soft px-3 py-2.5">
+                <span className="mt-0.5 grid size-6 shrink-0 animate-pop place-items-center rounded-full bg-accent text-[#3d2c00]">
+                  <Check className="size-3.5" strokeWidth={3} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-[#7a5600] dark:text-accent">
+                    {t("idea", { n: i + 1 })}
+                  </p>
+                  <p className="text-sm leading-snug text-fg">{p.text}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-start gap-2.5 rounded-xl border border-dashed border-line-strong bg-bg-soft px-3 py-2.5">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-bg-sunk text-fg-faint">
+                  <Lock className="size-3" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-fg-muted">
+                    {t(tone === "socratic" ? "lockedSocratic" : "locked", { n: i + 1 })}
+                  </p>
+                  <div aria-hidden className="mt-1.5 select-none space-y-1 blur-[1.5px]">
+                    <div className="h-2 rounded bg-fg-faint/30" style={{ width: `${BLUR_WIDTHS[i % BLUR_WIDTHS.length]}%` }} />
+                    <div className="h-2 rounded bg-fg-faint/20" style={{ width: `${BLUR_WIDTHS[(i + 3) % BLUR_WIDTHS.length] - 25}%` }} />
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/**
+ * Live "ideas explained" meter: the concept's key points as steps that light up when covered.
+ * Key point text is shown only after it was covered (otherwise it would be a cheat sheet).
+ */
+export function IdeaMeter({
+  points,
+  covered,
+  tone = "newbie",
+  className,
+}: {
+  points: KeyPoint[];
+  covered: number[];
+  tone?: "newbie" | "socratic";
+  className?: string;
+}) {
+  const t = useTranslations("dialog.ideas");
+  if (!points.length) return null;
+  const set = new Set(covered);
+  const n = covered.filter((i) => i >= 0 && i < points.length).length;
+  const title = t(tone === "socratic" ? "titleSocratic" : "title");
+  const all = n === points.length;
+
+  return (
+    <>
+      {/* mobile / tablet: compact, expandable */}
+      <details className={cn("group rounded-2xl border border-line bg-card px-4 py-3 shadow-soft lg:hidden", className)}>
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+          <IdeaStairs total={points.length} covered={set} size="sm" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-bold uppercase tracking-wide text-fg-faint">{title}</span>
+            <span className="text-sm font-bold tabular-nums" aria-live="polite">
+              {t("count", { n, total: points.length })}
+            </span>
+          </span>
+          <span className="text-xs font-semibold text-primary">{t("show")}</span>
+          <ChevronDown className="size-4 text-fg-muted transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="mt-3 pb-1">
+          <IdeaList points={points} covered={set} tone={tone} />
+        </div>
+      </details>
+
+      {/* desktop: side panel */}
+      <section
+        className={cn("hidden rounded-2xl border border-line bg-card p-5 shadow-soft lg:block", className)}
+        aria-label={title}
+      >
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide text-fg-faint">{title}</p>
+            <p className="mt-1 text-3xl font-extrabold tabular-nums" aria-live="polite">
+              {n}
+              <span className="text-lg text-fg-faint">/{points.length}</span>
+            </p>
+          </div>
+          <IdeaStairs total={points.length} covered={set} />
+        </div>
+        <p className={cn("mt-2 text-sm", all ? "font-semibold text-primary" : "text-fg-muted")}>
+          {all ? t(tone === "socratic" ? "allSocratic" : "all") : t(tone === "socratic" ? "hintSocratic" : "hint")}
+        </p>
+        <div className="mt-4">
+          <IdeaList points={points} covered={set} tone={tone} />
+        </div>
+      </section>
+    </>
+  );
+}

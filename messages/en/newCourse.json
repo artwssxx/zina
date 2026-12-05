@@ -1,1 +1,33 @@
-{}
+{
+  "title": "New course",
+  "subtitle": "Paste or upload any learning material — a lesson, chapter, article or notes. Zina builds a staircase of concepts and tasks from it that make you think.",
+  "samplesTitle": "Try an example",
+  "samplesNote": "Short texts with well-established facts",
+  "samples": {
+    "silk_road": "The Great Silk Road",
+    "prompting": "Writing good AI prompts",
+    "sources": "How to check sources",
+    "present_perfect": "Present Perfect",
+    "percent": "Percentages",
+    "python_loops": "Loops in Python"
+  },
+  "open": "Open",
+  "ownTitle": "Your material",
+  "courseLanguage": "Course language:",
+  "pasteLabel": "Learning material",
+  "placeholder": "Paste the text of a lesson, chapter or article here — any subject: history, law, economics, literature, languages, math…",
+  "chars": "{n} characters",
+  "materialLanguage": "Material language",
+  "auto": "Detect automatically",
+  "otherLang": "Other",
+  "upload": ".txt, .md, .pdf file",
+  "build": "Build my staircase",
+  "languageNote": "Tasks, hints and feedback will be in the interface language: {lang}. The material can be in any language.",
+  "stages": {
+    "read": "Reading the material…",
+    "subject": "Detecting the subject and key concepts…",
+    "concepts": "Building the concept steps…",
+    "tasks": "Preparing thinking tasks…"
+  },
+  "buildingNote": "This usually takes 15–40 seconds. Tasks appear as soon as they're ready."
+}

@@ -1,1 +1,33 @@
-{}
+{
+  "title": "Yangi kurs",
+  "subtitle": "Istalgan o'quv materialini joylang yoki yuklang — dars, bob, maqola, konspekt. Zina undan fikrlashga undaydigan tushunchalar va topshiriqlar zinapoyasini quradi.",
+  "samplesTitle": "Namunada sinab ko'ring",
+  "samplesNote": "Tekshirilgan faktlarga ega qisqa matnlar",
+  "samples": {
+    "silk_road": "Buyuk ipak yo'li",
+    "prompting": "AI uchun yaxshi so'rov yozish",
+    "sources": "Manbalarni qanday tekshirish",
+    "present_perfect": "Present Perfect",
+    "percent": "Foizlar",
+    "python_loops": "Python'da sikllar"
+  },
+  "open": "Ochish",
+  "ownTitle": "O'z materialing",
+  "courseLanguage": "Kurs tili:",
+  "pasteLabel": "O'quv materiali",
+  "placeholder": "Bu yerga dars, bob yoki maqola matnini joylang — istalgan fan bo'yicha: tarix, huquq, iqtisodiyot, adabiyot, tillar, matematika…",
+  "chars": "{n} belgi",
+  "materialLanguage": "Material tili",
+  "auto": "Avtomatik aniqlash",
+  "otherLang": "Boshqa",
+  "upload": ".txt, .md, .pdf fayl",
+  "build": "Zinapoya qurish",
+  "languageNote": "Topshiriqlar, ishoralar va fikr-mulohazalar interfeys tilida bo'ladi: {lang}. Material istalgan tilda bo'lishi mumkin.",
+  "stages": {
+    "read": "Materialni o'qiyapman…",
+    "subject": "Fan va asosiy tushunchalarni aniqlayapman…",
+    "concepts": "Tushunchalar zinalarini quryapman…",
+    "tasks": "Fikrlash topshiriqlarini tayyorlayapman…"
+  },
+  "buildingNote": "Odatda bu 15–40 soniya oladi. Topshiriqlar tayyor bo'lishi bilan paydo bo'ladi."
+}
