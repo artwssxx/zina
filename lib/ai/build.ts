@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { aiObject, clip } from "./core";
+import { AiError, aiObject, clip } from "./core";
 import { seal } from "@/lib/seal";
 import { HINT_KINDS, SUBJECTS, type Hint, type HintKind, type Locale, type Subject, type Task, type TaskType } from "@/lib/types";
 import { shuffle, uid } from "@/lib/utils";
@@ -184,7 +184,6 @@ const GenTaskSchema = z.object({
 });
 type GenTask = z.infer<typeof GenTaskSchema>;
 
-const TYPE_ENUM = z.enum(["short", "numeric", "mcq", "order", "match", "code", "open", "why_chain", "argument", "compare", "source_analysis", "what_if", "find_error", "explain_levels", "concept_map", "predict", "debate", "prompt_lab"]);
 
 /** Only the fields a type needs — keeps the JSON schema small (Gemini limits schema complexity). */
 const TYPE_FIELDS: Record<TaskType, (keyof GenTask)[]> = {
@@ -208,13 +207,17 @@ const TYPE_FIELDS: Record<TaskType, (keyof GenTask)[]> = {
   prompt_lab: ["goal", "success_criteria"],
 };
 
+/** One slot per task, each with the REQUIRED fields of its own type (no unions — Gemini-friendly). */
 function tasksSchemaFor(types: TaskType[]) {
-  const keys = new Set<string>(["prompt", "hints", "similar_task", "reference_points"]);
-  for (const t of types) for (const k of TYPE_FIELDS[t]) keys.add(k as string);
-  const mask = Object.fromEntries([...keys].map((k) => [k, true])) as Record<string, true>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const picked = (GenTaskSchema as any).pick(mask) as typeof GenTaskSchema;
-  return z.object({ tasks: z.array(picked.extend({ type: TYPE_ENUM })) });
+  const shape: Record<string, z.ZodTypeAny> = {};
+  types.forEach((t, i) => {
+    const keys = ["prompt", "hints", "similar_task", "reference_points", ...(TYPE_FIELDS[t] as string[])];
+    const mask = Object.fromEntries(keys.map((k) => [k, true])) as Record<string, true>;
+    const req = Object.fromEntries((TYPE_FIELDS[t] as string[]).map((k) => [k, true])) as Record<string, true>;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    shape[`task_${i + 1}`] = (GenTaskSchema as any).pick(mask).required(req).describe(`task ${i + 1}: type "${t}"`);
+  });
+  return z.object(shape);
 }
 
 export interface TaskSecrets {
@@ -241,15 +244,19 @@ export async function buildConceptTasks(input: {
   concept: ConceptInput;
   types: TaskType[];
 }): Promise<Task[]> {
-  const { concept, types } = input;
-  const guide = types.map((t, i) => `Task ${i + 1}: type="${t}". ${TYPE_GUIDE[t]}`).join("\n");
-  const out = await aiObject({
-    tier: "smart",
-    locale: input.locale,
-    name: "concept_tasks",
-    schema: tasksSchemaFor(types),
-    maxOutputTokens: 7000,
-    prompt: `Course: "${input.courseTitle}" (subject: ${input.subject}).
+  const { concept } = input;
+  const tasks: Task[] = [];
+  let missing = [...input.types];
+  for (let round = 0; round < 2 && missing.length; round++) {
+    const types = missing;
+    const guide = types.map((t, i) => `task_${i + 1}: type="${t}". ${TYPE_GUIDE[t]}`).join("\n");
+    const out = (await aiObject({
+      tier: "smart",
+      locale: input.locale,
+      name: "concept_tasks",
+      schema: tasksSchemaFor(types),
+      maxOutputTokens: 7000,
+      prompt: `Course: "${input.courseTitle}" (subject: ${input.subject}).
 Concept: "${concept.title}"
 Explanation: ${concept.explanation}
 Key points:
@@ -257,7 +264,7 @@ ${concept.key_points.map((k, i) => `${i + 1}. ${k.text}`).join("\n")}
 Misconceptions (0-based):
 ${concept.misconceptions.map((m, i) => `${i}. ${m.text}`).join("\n")}
 
-Create exactly ${types.length} tasks in this order:
+Create exactly ${types.length} task(s):
 ${guide}
 
 Rules:
@@ -265,46 +272,46 @@ Rules:
 - Ground every fact in the material below; do not invent facts, dates or numbers.
 - The task prompt never contains the answer. Hints never contain the answer either: they ask, point, decompose or show a SIMILAR case.
 - Hint kinds: socratic (guiding question), focus (look at paragraph/date/word), decompose (2-3 sub-questions), analogy, counterexample, contrast, perspective (how would a merchant/ruler/author see it), misconception_mirror (show a common mistake and ask why it's wrong), scaffold (a sentence starter like "The main reason was …, because …"), source_pointer (a short quote from the material to lean on), similar_example (ONLY level 3: a solved SIMILAR case). Use 2 different kinds per level.
-- Only fill the type-specific fields relevant to each task's type; leave other optional fields out.
 - Write everything the learner sees in the output language.
 
 MATERIAL:
 """
 ${clip(input.material, 9000)}
 """`,
-  });
-
-  const tasks: Task[] = [];
-  const used = new Set<number>();
-  types.forEach((type, i) => {
-    let j = out.tasks.findIndex((t, k) => t.type === type && !used.has(k));
-    if (j < 0 && out.tasks[i] && !used.has(i)) j = i;
-    if (j < 0) return;
-    used.add(j);
-    const g = out.tasks[j];
-    const norm = normalizeTask(type, g, concept);
-    if (!norm) return;
-    const id = uid("t");
-    tasks.push({
-      id,
-      concept_id: concept.id,
-      type,
-      prompt: g.prompt,
-      payload: norm.payload,
-      hints: normalizeHints(g.hints),
-      sealed: seal(
-        {
-          type,
-          reference_points: g.reference_points ?? [],
-          similar_task: g.similar_task,
-          answer: norm.answer,
-        } satisfies TaskSecrets,
+    })) as Record<string, GenTask | undefined>;
+    const stillMissing: TaskType[] = [];
+    types.forEach((type, i) => {
+      const g = out[`task_${i + 1}`];
+      const norm = g ? normalizeTask(type, g, concept) : null;
+      if (!g || !norm) {
+        console.warn(`[zina build] invalid ${type} task (round ${round})`);
+        stillMissing.push(type);
+        return;
+      }
+      const id = uid("t");
+      tasks.push({
         id,
-      ),
+        concept_id: concept.id,
+        type,
+        prompt: g.prompt,
+        payload: norm.payload,
+        hints: normalizeHints(g.hints ?? []),
+        sealed: seal(
+          {
+            type,
+            reference_points: g.reference_points ?? [],
+            similar_task: g.similar_task,
+            answer: norm.answer,
+          } satisfies TaskSecrets,
+          id,
+        ),
+      });
     });
-  });
-  if (!tasks.length) throw new Error("No valid tasks generated");
-  return tasks;
+    missing = stillMissing;
+  }
+  if (!tasks.length) throw new AiError("ai_invalid", "No valid tasks generated");
+  // keep the planned order
+  return input.types.flatMap((t) => tasks.filter((x) => x.type === t)).filter((x, i, arr) => arr.indexOf(x) === i);
 }
 
 function normalizeHints(hints: GenTask["hints"]): Hint[] {
